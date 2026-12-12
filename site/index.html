@@ -48,6 +48,7 @@ footer ul{overflow:visible;padding-left:18px;list-style:disc}
 footer li{display:list-item;border:0;padding:2px 0;cursor:auto}
 footer li:hover{background:none}
 footer a{color:var(--ink)}
+.tiles{filter:grayscale(1) contrast(.9) brightness(1.05)}.tiles.dark{filter:grayscale(1) invert(1) brightness(.85) contrast(.9)}
 .leaflet-container{font:14px/1.4 Archivo,system-ui,sans-serif;background:var(--sea)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
 .leaflet-popup-content b{font-weight:800}
@@ -84,7 +85,7 @@ footer a{color:var(--ink)}
 <li>Vrachtwagen: afsluitingen die alleen voor vrachtwagens gelden (vehicleType lorry), uit <em>actueel_beeld</em> en <em>tijdelijke_verkeersmaatregelen_afsluitingen</em>.</li>
 <li>Wegnummer (A/N) is afgeleid uit de naam van het dichtstbijzijnde meettraject en ontbreekt soms.</li>
 </ul>
-<p>Bron: <a href="https://opendata.ndw.nu/">NDW open data</a>. Kaart: &copy; OpenStreetMap-bijdragers, &copy; CARTO.</p>
+<p>Bron: <a href="https://opendata.ndw.nu/">NDW open data</a>. Kaart: &copy; OpenStreetMap-bijdragers.</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="app.js"></script>
