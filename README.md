@@ -1,0 +1,23 @@
+# Files voor vrachtwagens
+
+Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen in Nederland, met apart de afsluitingen die alleen voor vrachtwagens gelden.
+
+## Hoe het werkt
+- Elke 10 minuten draait een GitHub-taak (`.github/workflows/update.yml`).
+- Die haalt vier bestanden op bij [NDW open data](https://opendata.ndw.nu/) (DATEX II v3):
+  `reistijden_meetgegevens`, `reistijden_configuratie_meetlocaties`, `actueel_beeld` en `tijdelijke_verkeersmaatregelen_afsluitingen`.
+- `scripts/compute.js` rekent daaruit de files uit (trajecten waar je nu minstens 1,5x zo lang over doet als normaal) en verzamelt de meldingen.
+- Het resultaat (`site/data.json`) wordt samen met de pagina op GitHub Pages gezet.
+- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn.
+
+## Instellen (eenmalig)
+1. Repository op **public** zetten (gratis GitHub Pages werkt alleen bij publieke repositories).
+2. Settings > Pages > Source: **GitHub Actions**.
+3. Actions > "Files bijwerken" > Run workflow.
+
+Let op: GitHub zet geplande taken stil als er 60 dagen niets aan de repository verandert. Dan krijg je een mail en zet je hem met één klik weer aan.
+
+## Lokaal draaien
+```
+node scripts/build.js   # schrijft site/data.json (Node 20+)
+```
