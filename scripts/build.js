@@ -20,6 +20,7 @@ async function get(name) {
   const out = compute(T);
   if (out.stats.meas < 1000) throw new Error("te weinig reistijden (" + out.stats.meas + "), NDW-bestand lijkt kapot");
   const dest = path.join(__dirname, "..", "site", "data.json");
-  fs.writeFileSync(dest, JSON.stringify(out));
+  fs.writeFileSync(dest + ".tmp", JSON.stringify(out));
+  fs.renameSync(dest + ".tmp", dest);
   console.log(`klaar: ${out.files.length} files, ${out.inc.length} meldingen, stand ${out.gen}`);
 })().catch(e => { console.error(e); process.exit(1); });

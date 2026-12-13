@@ -21,3 +21,10 @@ Let op: GitHub zet geplande taken stil als er 60 dagen niets aan de repository v
 ```
 node scripts/build.js   # schrijft site/data.json (Node 20+)
 ```
+
+## Eigen server (aanbevolen)
+GitHub start geplande taken niet betrouwbaar. Op een eigen Ubuntu-server (22.04/24.04) ververst de site elke 2 minuten:
+```
+curl -fsSL https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/deploy/setup.sh | bash
+```
+Het script installeert Node, Caddy (automatisch https via sslip.io) en twee systemd-timers (data elke 2 min, code elk uur). Logboek: `journalctl -u files-update -n 30`.
