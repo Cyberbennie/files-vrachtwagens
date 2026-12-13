@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installeert de file-website op een verse Ubuntu-server (22.04 of 24.04).
-# Gebruik (als root):  curl -fsSL https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/deploy/setup.sh | bash
+# Gebruik (als root):  curl -fsSL https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/deploy/setup.sh | DOMAIN=jouwdomein.nl bash
+# DOMAIN is optioneel; zonder domein krijg je een adres als 1-2-3-4.sslip.io
 set -euo pipefail
 REPO=https://github.com/Cyberbennie/files-vrachtwagens
 DIR=/opt/files-vrachtwagens
@@ -64,8 +65,10 @@ systemctl enable --now files-update.timer files-code.timer
 echo "== 4/5 Webserver met https instellen"
 IP=$(curl -4 -fsS https://api.ipify.org || hostname -I | awk '{print $1}')
 HOST="${IP//./-}.sslip.io"
+SITES="$HOST"
+if [ -n "${DOMAIN:-}" ]; then SITES="$DOMAIN, www.$DOMAIN, $HOST"; fi
 cat > /etc/caddy/Caddyfile <<CADDY
-$HOST {
+$SITES {
 	root * $DIR/site
 	file_server
 	encode gzip
@@ -80,4 +83,5 @@ if [ -s "$DIR/site/data.json" ]; then echo "Gegevens staan klaar."; else echo "L
 
 echo
 echo "KLAAR. Je website: https://$HOST/"
+if [ -n "${DOMAIN:-}" ]; then echo "Zodra de DNS van $DOMAIN naar $IP wijst, werkt ook: https://$DOMAIN/"; fi
 echo "(Het https-certificaat wordt de eerste minuut nog aangemaakt.)"
