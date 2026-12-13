@@ -13,11 +13,14 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-header{border-top:10px solid var(--ink);padding:14px 16px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:end;max-width:1600px;margin:0 auto}
-h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;grid-column:1/-1}
+header{border-top:10px solid var(--ink);padding:14px 16px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end;max-width:1600px;margin:0 auto}
+h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;grid-column:1}
 h1 b{color:var(--red);font-weight:800}
 .when{grid-column:1/-1;color:var(--grey);font-size:14px;margin:0}
 .when strong{color:var(--ink)}
+.lang{grid-column:2;grid-row:1;align-self:start;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--grey)}
+.lang select{font:600 15px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:2px;padding:6px 8px;min-height:44px;cursor:pointer}
+.lang select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);max-width:1600px;margin:0 auto;border-top:3px solid var(--ink);height:calc(100vh - 130px);min-height:520px}
 #map{height:100%;background:var(--sea)}
 aside{display:flex;flex-direction:column;border-left:1px solid var(--line);height:100%;overflow:hidden}
@@ -60,34 +63,36 @@ footer a{color:var(--ink)}
 </head>
 <body>
 <header>
+<label class="lang"><span id="lang-l">Taal</span><select id="lang"></select></label>
 <h1 id="title">Actuele files en meldingen</h1>
 <p class="when" id="when">Gegevens laden…</p>
 </header>
 <main>
-<div id="map" role="region" aria-label="Kaart van Nederland met files en meldingen"></div>
+<div id="map" role="region" aria-label="Kaart van Nederland met files en meldingen" data-i="map"></div>
 <aside>
 <nav role="tablist">
-<button role="tab" id="t-files" aria-selected="true">Files<span id="c-files"></span></button>
-<button role="tab" id="t-inc" aria-selected="false">Ongeval &amp; pech<span id="c-inc"></span></button>
-<button role="tab" id="t-dicht" aria-selected="false">Afgesloten<span id="c-dicht"></span></button>
-<button role="tab" id="t-lorry" aria-selected="false">Vrachtwagen<span id="c-lorry"></span></button>
+<button role="tab" id="t-files" aria-selected="true"><b id="l-files" style="font-weight:inherit">Files</b><span id="c-files"></span></button>
+<button role="tab" id="t-inc" aria-selected="false"><b id="l-inc" style="font-weight:inherit">Ongeval &amp; pech</b><span id="c-inc"></span></button>
+<button role="tab" id="t-dicht" aria-selected="false"><b id="l-dicht" style="font-weight:inherit">Afgesloten</b><span id="c-dicht"></span></button>
+<button role="tab" id="t-lorry" aria-selected="false"><b id="l-lorry" style="font-weight:inherit">Vrachtwagen</b><span id="c-lorry"></span></button>
 </nav>
-<div class="tools"><label><input type="checkbox" id="hw"> Alleen A- en N-wegen</label><span id="sum"></span></div>
+<div class="tools"><label><input type="checkbox" id="hw"> <span id="hw-l">Alleen A- en N-wegen</span></label><span id="sum"></span></div>
 <ul id="list"></ul>
 </aside>
 </main>
 <footer>
-<p class="note">De gegevens worden elke paar minuten bij NDW opgehaald; deze pagina kijkt elke 2 minuten of er nieuwe zijn. De files zijn berekend uit de NDW-reistijden (trajecten waar je nu minstens anderhalf keer zo lang over doet als normaal). Dat is een eigen berekening, geen officiële filelijst, en kan dus afwijken van de ANWB of de VID.</p>
-<h2>Hoe het werkt</h2>
-<ul>
+<p class="note" id="note">De gegevens worden elke paar minuten bij NDW opgehaald; deze pagina kijkt elke 2 minuten of er nieuwe zijn. De files zijn berekend uit de NDW-reistijden (trajecten waar je nu minstens anderhalf keer zo lang over doet als normaal). Dat is een eigen berekening, geen officiële filelijst, en kan dus afwijken van de ANWB of de VID.</p>
+<h2 id="how">Hoe het werkt</h2>
+<ul id="how-list">
 <li>Files: trajecten uit <em>reistijden_meetgegevens</em> (DATEX II v3) met actuele reistijd vs. normale reistijd. Aangrenzende trajecten zijn samengevoegd tot één file; overlappende routes tellen één keer.</li>
 <li>Ongeval &amp; pech en Afgesloten: uit <em>actueel_beeld</em>, alleen meldingen die nu gelden.</li>
 <li>Vrachtwagen: afsluitingen die alleen voor vrachtwagens gelden (vehicleType lorry), uit <em>actueel_beeld</em> en <em>tijdelijke_verkeersmaatregelen_afsluitingen</em>.</li>
 <li>Wegnummer (A/N) is afgeleid uit de naam van het dichtstbijzijnde meettraject en ontbreekt soms.</li>
 </ul>
-<p>Bron: <a href="https://opendata.ndw.nu/">NDW open data</a>. Kaart: &copy; OpenStreetMap-bijdragers.</p>
+<p id="source">Bron: <a href="https://opendata.ndw.nu/">NDW open data</a>. Kaart: &copy; OpenStreetMap-bijdragers.</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
