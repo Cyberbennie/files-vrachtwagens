@@ -7,8 +7,8 @@ DIR=/opt/files-vrachtwagens
 
 echo "== 1/5 Pakketten installeren"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -q
-apt-get install -y -q git curl ca-certificates nodejs caddy
+apt-get -o DPkg::Lock::Timeout=600 update -q
+apt-get -o DPkg::Lock::Timeout=600 install -y -q git curl ca-certificates nodejs caddy
 
 echo "== 2/5 Code ophalen"
 id files >/dev/null 2>&1 || useradd --system --home "$DIR" --shell /usr/sbin/nologin files
