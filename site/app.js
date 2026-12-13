@@ -14,7 +14,7 @@ groups = {
   files: D.files.map((f,i) => ({...f, k:'f'+i})),
   inc: D.inc.filter(x => ['Ongeval','Gestrand voertuig','File / stilstaand verkeer','Obstakel op de weg'].includes(x.t)),
   dicht: D.inc.filter(x => x.t === 'Afsluiting' && !x.lorry),
-  lorry: D.inc.filter((x,i,arr) => x.lorry && arr.findIndex(y => y.lorry && y.st===x.st && y.sub===x.sub && y.p[0]===x.p[0] && y.p[1]===x.p[1]) === i)
+  lorry: D.inc.filter(x => x.lorry)
 };
 ['inc','dicht','lorry'].forEach(g => groups[g].forEach((x,i) => x.k = g+i));
 const nFiles = groups.files.length;
@@ -50,6 +50,7 @@ function incHtml(x){
   if (x.lorry) parts.push('<span class="tag">Alleen voor vrachtwagens</span>');
   if (x.cause) parts.push(esc(x.cause));
   if (x.com) parts.push(esc(x.com));
+  if (x.both) parts.push('In beide richtingen');
   if (x.slip) parts.push('Op een op- of afrit');
   parts.push('Sinds ' + esc(x.st ? fmtDT(x.st) : 'onbekend') + (x.en ? ' tot ' + esc(fmtDT(x.en)) : ''));
   return parts.join('<br>');
@@ -87,7 +88,7 @@ function rowFile(f){
 function rowInc(x){
   const since = x.st ? 'sinds ' + fmtDT(x.st) : '';
   const until = x.en ? 'tot ' + fmtDT(x.en) : '';
-  return `<li tabindex="0" data-k="${x.k}"><div class="big" style="font-size:15px">${esc(x.st ? fmtT(x.st) : '')}<small>${esc(x.st ? new Date(x.st).toLocaleDateString('nl-NL',{...tz,day:'numeric',month:'short'}) : '')}</small></div><div class="t">${roadTag(x.road)}${esc(x.sub || x.t)}</div><div class="m">${esc([x.cause, x.com, x.slip ? 'op- of afrit' : ''].filter(Boolean).join(' · '))}</div><div class="m">${esc([since, until].filter(Boolean).join(' '))}</div></li>`;
+  return `<li tabindex="0" data-k="${x.k}"><div class="big" style="font-size:15px">${esc(x.st ? fmtT(x.st) : '')}<small>${esc(x.st ? new Date(x.st).toLocaleDateString('nl-NL',{...tz,day:'numeric',month:'short'}) : '')}</small></div><div class="t">${roadTag(x.road)}${esc(x.sub || x.t)}</div><div class="m">${esc([x.both ? 'beide richtingen' : '', x.cause, x.com, x.slip ? 'op- of afrit' : ''].filter(Boolean).join(' · '))}</div><div class="m">${esc([since, until].filter(Boolean).join(' '))}</div></li>`;
 }
 function render(){
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.id === 't-'+tab);

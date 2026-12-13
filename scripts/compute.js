@@ -68,6 +68,14 @@ function compute(T, now) {
   // 4. meldingen
   const ig = {}; for (const id in sites) { const s = sites[id]; const rd = road(s.name); if (!rd || !s.pts.length) continue; const p = s.pts[0]; (ig[Math.round(p[0] * 50) + "," + Math.round(p[1] * 30)] ||= []).push([rd, p]); }
   function near(p) { let best = null, bd = 1500; const a = Math.round(p[0] * 50), b = Math.round(p[1] * 30); for (let da = -1; da <= 1; da++) for (let db = -1; db <= 1; db++) for (const e of (ig[(a + da) + "," + (b + db)] || [])) { const d = dist(p, e[1]); if (d < bd) { bd = d; best = e; } } return best ? best[0] : ""; }
+  // wegnummer: stem over punten langs de lijn (een begin- of eindpunt ligt vaak op een knooppunt)
+  function roadFor(p, line) {
+    const pts = line && line.length > 1 ? line : [p];
+    const votes = {};
+    pts.forEach((q, i) => { const r = near(q); if (r) votes[r] = (votes[r] || 0) + ((i === 0 || i === pts.length - 1) ? 0.5 : 1); });
+    let best = "", bv = 0; for (const r in votes) if (votes[r] > bv) { bv = votes[r]; best = r; }
+    return best;
+  }
   const NL = { Accident: "Ongeval", VehicleObstruction: "Gestrand voertuig", AbnormalTraffic: "File / stilstaand verkeer", GeneralObstruction: "Obstakel op de weg", RoadOrCarriagewayOrLaneManagement: "Afsluiting" };
   const SUB = { roadClosed: "Weg dicht", carriagewayClosures: "Rijbaan dicht", laneClosures: "Rijstrook dicht", brokenDownVehicle: "Pechgeval", stationaryTraffic: "Stilstaand verkeer", queuingTraffic: "Langzaam rijdend verkeer" };
   const CAUSE = { roadMaintenance: "Wegwerkzaamheden", accident: "Ongeval" };
@@ -93,11 +101,31 @@ function compute(T, now) {
       const com = unesc((b.match(/generalPublicComment><sit:comment><com:values><com:value lang="nl">([^<]+)/) || [])[1] || "");
       const carriage = (b.match(/<loc:carriageway>([a-zA-Z]+)<\/loc:carriageway>/) || [])[1] || "";
       out.push({ t: NL[type] || type, sub: SUB[sub] || "", cause: cdesc || CAUSE[cause] || "", com, lorry, st: st || "", en: en || "", p: P(p),
-        line: (type === "RoadOrCarriagewayOrLaneManagement" || lorry) ? line : null, road: near(p), slip: !!carriage && carriage !== "mainCarriageway" });
+        line: (type === "RoadOrCarriagewayOrLaneManagement" || lorry) ? line : null, road: roadFor(p, line), slip: !!carriage && carriage !== "mainCarriageway" });
     }
     return out;
   }
-  const inc = parseRecs(T.actueel, false).concat(parseRecs(T.afsl, true));
+  let inc = parseRecs(T.actueel, false).concat(parseRecs(T.afsl, true));
+  // dubbele meldingen (zelfde melding in twee bestanden) eruit
+  const seen = new Set();
+  inc = inc.filter(x => { const k = [x.t, x.sub, x.st, x.p[0], x.p[1]].join("|"); if (seen.has(k)) return false; seen.add(k); return true; });
+  // zelfde afsluiting in beide richtingen samenvoegen tot een melding
+  const used = new Set();
+  for (let i = 0; i < inc.length; i++) {
+    const a = inc[i]; if (used.has(i) || !a.line || a.line.length < 2) continue;
+    for (let j = i + 1; j < inc.length; j++) {
+      const b = inc[j]; if (used.has(j) || !b.line || b.line.length < 2) continue;
+      if (a.t !== b.t || a.sub !== b.sub || a.lorry !== b.lorry || a.cause !== b.cause || a.com !== b.com) continue;
+      const a0 = a.line[0], a1 = a.line[a.line.length - 1], b0 = b.line[0], b1 = b.line[b.line.length - 1];
+      if (dist(a0, b1) < 800 && dist(a1, b0) < 800) {
+        used.add(j); a.both = true;
+        if (!a.road && b.road) a.road = b.road;
+        if (b.st && (!a.st || b.st < a.st)) a.st = b.st;
+        break;
+      }
+    }
+  }
+  inc = inc.filter((_, i) => !used.has(i));
   const gen = (T.meas.match(/publicationTime>([^<]+)/) || [])[1] || new Date(now).toISOString();
   return { gen, files, inc, stats: { sites: Object.keys(sites).length, meas: Object.keys(meas).length } };
 }
