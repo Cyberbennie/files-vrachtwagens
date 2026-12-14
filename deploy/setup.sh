@@ -79,7 +79,7 @@ systemctl restart caddy
 
 echo "== 5/5 Eerste keer files berekenen (duurt ongeveer 30 seconden)"
 systemctl start files-update.service || true
-if [ -s "$DIR/site/data.json" ]; then echo "Gegevens staan klaar."; else echo "Let op: eerste berekening mislukt. Kijk met: journalctl -u files-update -n 30"; fi
+if [ -s "$DIR/site/data-nl.json" ]; then echo "Gegevens staan klaar."; else echo "Let op: eerste berekening mislukt. Kijk met: journalctl -u files-update -n 30"; fi
 
 echo
 echo "KLAAR. Je website: https://$HOST/"

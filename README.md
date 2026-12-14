@@ -1,14 +1,25 @@
 # Files voor vrachtwagens
 
-Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen in Nederland, met apart de afsluitingen die alleen voor vrachtwagens gelden.
+Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen in Nederland en op de Duitse Autobahnen, met apart de afsluitingen die alleen voor vrachtwagens gelden.
 
 ## Hoe het werkt
 - Elke 10 minuten draait een GitHub-taak (`.github/workflows/update.yml`).
 - Die haalt vier bestanden op bij [NDW open data](https://opendata.ndw.nu/) (DATEX II v3):
   `reistijden_meetgegevens`, `reistijden_configuratie_meetlocaties`, `actueel_beeld` en `tijdelijke_verkeersmaatregelen_afsluitingen`.
-- `scripts/compute.js` rekent daaruit de files uit (trajecten waar je nu minstens 1,5x zo lang over doet als normaal) en verzamelt de meldingen.
-- Het resultaat (`site/data.json`) wordt samen met de pagina op GitHub Pages gezet.
-- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn.
+- `scripts/nl/compute.js` rekent daaruit de files uit (trajecten waar je nu minstens 1,5x zo lang over doet als normaal) en verzamelt de meldingen.
+- Het resultaat (`site/data-nl.json`) wordt samen met de pagina op GitHub Pages gezet.
+- Duitsland: `scripts/de/build.js` haalt files en afsluitingen op bij de [Autobahn API](https://verkehr.autobahn.de/o/autobahn/) van Die Autobahn GmbH des Bundes (JSON, geen account nodig) en `scripts/de/convert.js` zet ze om naar `site/data-de.json`, hooguit elke ~4 minuten.
+- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn, en heeft een landkeuze (alle landen / Nederland / Duitsland).
+
+## Per land
+| Land | Code | Data | Logboek |
+| --- | --- | --- | --- |
+| Nederland | `scripts/nl/` | `site/data-nl.json` | `logs/nl.log` |
+| Duitsland | `scripts/de/` | `site/data-de.json` | `logs/de.log` |
+
+`scripts/build.js` start alle landen tegelijk, maar los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt. Elk land schrijft per run één regel (OK of FOUT met de reden) in zijn eigen logboek; de laatste 500 regels blijven bewaard. Eén land los draaien: `node scripts/build.js de` (of `nl`).
+
+Op de server: `tail -n 20 /opt/files-vrachtwagens/logs/de.log`.
 
 ## Instellen (eenmalig)
 1. Repository op **public** zetten (gratis GitHub Pages werkt alleen bij publieke repositories).
@@ -19,7 +30,7 @@ Let op: GitHub zet geplande taken stil als er 60 dagen niets aan de repository v
 
 ## Lokaal draaien
 ```
-node scripts/build.js   # schrijft site/data.json (Node 20+)
+node scripts/build.js   # schrijft site/data-nl.json en site/data-de.json (Node 20+)
 ```
 
 ## Eigen server (aanbevolen)

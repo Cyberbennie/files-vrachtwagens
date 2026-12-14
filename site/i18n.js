@@ -1,4 +1,4 @@
-// Vertalingen. De gegevens (data.json) blijven Nederlands; hier wordt alleen de weergave vertaald.
+// Vertalingen. De gegevens (data-nl.json, data-de.json) blijven Nederlands; hier wordt alleen de weergave vertaald.
 // Weg- en plaatsnamen en vrije NDW-teksten die hier niet in staan blijven zoals ze zijn.
 window.I18N = {
 nl: {
@@ -345,3 +345,52 @@ bg: {
     'Uitgezonderd lijnbussen': 'С изключение на автобусите по редовни линии'}
 }
 };
+
+// Duitsland (Autobahn API) en landkeuze
+(() => {
+const SRC_DE = '<a href="https://verkehr.autobahn.de/o/autobahn/">Die Autobahn GmbH des Bundes</a>';
+const add = {
+  nl: {ccLabel: 'Land', cc: {all: 'Alle landen', NL: 'Nederland', DE: 'Duitsland'}, avg: (c, u) => `gemiddeld ${c} ${u}`, trend: {up: 'groeit', down: 'wordt korter'},
+    noteDE: 'Duitsland: files, ongevallen en afsluitingen op de Autobahnen komen van de Autobahn GmbH (kant-en-klare meldingen met vertraging in minuten) en worden ongeveer elke 4 minuten opgehaald. Andere Duitse wegen staan er niet in. Plaatsnamen en toelichtingen zijn in het Duits.',
+    sourceDE: 'Duitsland: ' + SRC_DE + '.', words: {}},
+  en: {ccLabel: 'Country', cc: {all: 'All countries', NL: 'Netherlands', DE: 'Germany'}, avg: (c, u) => `average ${c} ${u}`, trend: {up: 'growing', down: 'getting shorter'},
+    noteDE: 'Germany: traffic jams, accidents and closures on the Autobahn come from Die Autobahn GmbH (ready-made reports with delay in minutes) and are fetched about every 4 minutes. Other German roads are not included. Place names and comments are in German.',
+    sourceDE: 'Germany: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Weight limit'}},
+  de: {ccLabel: 'Land', cc: {all: 'Alle Länder', NL: 'Niederlande', DE: 'Deutschland'}, avg: (c, u) => `Durchschnitt ${c} ${u}`, trend: {up: 'zunehmend', down: 'abnehmend'},
+    noteDE: 'Deutschland: Staus, Unfälle und Sperrungen auf den Autobahnen stammen von der Autobahn GmbH (fertige Meldungen mit Zeitverlust in Minuten) und werden etwa alle 4 Minuten abgerufen. Andere Straßen in Deutschland sind nicht enthalten.',
+    sourceDE: 'Deutschland: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Gewichtsbeschränkung'}},
+  pl: {ccLabel: 'Kraj', cc: {all: 'Wszystkie kraje', NL: 'Holandia', DE: 'Niemcy'}, avg: (c, u) => `średnio ${c} ${u}`, trend: {up: 'rośnie', down: 'maleje'},
+    noteDE: 'Niemcy: korki, wypadki i zamknięcia na autostradach pochodzą od Autobahn GmbH (gotowe komunikaty z opóźnieniem w minutach) i są pobierane mniej więcej co 4 minuty. Inne drogi w Niemczech nie są uwzględnione. Nazwy miejscowości i opisy są po niemiecku.',
+    sourceDE: 'Niemcy: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Ograniczenie masy'}},
+  fr: {ccLabel: 'Pays', cc: {all: 'Tous les pays', NL: 'Pays-Bas', DE: 'Allemagne'}, avg: (c, u) => `moyenne ${c} ${u}`, trend: {up: 's’allonge', down: 'se réduit'},
+    noteDE: 'Allemagne : les bouchons, accidents et fermetures sur les autoroutes proviennent de l’Autobahn GmbH (messages prêts à l’emploi avec le retard en minutes) et sont récupérés environ toutes les 4 minutes. Les autres routes allemandes ne sont pas incluses. Les noms de lieux et les commentaires sont en allemand.',
+    sourceDE: 'Allemagne : ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Limitation de poids'}},
+  lt: {ccLabel: 'Šalis', cc: {all: 'Visos šalys', NL: 'Nyderlandai', DE: 'Vokietija'}, avg: (c, u) => `vidutiniškai ${c} ${u}`, trend: {up: 'didėja', down: 'mažėja'},
+    noteDE: 'Vokietija: spūstys, avarijos ir uždarymai greitkeliuose gaunami iš Autobahn GmbH (paruošti pranešimai su vėlavimu minutėmis) ir atnaujinami maždaug kas 4 minutes. Kiti Vokietijos keliai neįtraukti. Vietovių pavadinimai ir paaiškinimai yra vokiečių kalba.',
+    sourceDE: 'Vokietija: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Masės apribojimas'}},
+  lv: {ccLabel: 'Valsts', cc: {all: 'Visas valstis', NL: 'Nīderlande', DE: 'Vācija'}, avg: (c, u) => `vidēji ${c} ${u}`, trend: {up: 'pieaug', down: 'samazinās'},
+    noteDE: 'Vācija: sastrēgumi, avārijas un slēgšanas uz autobāņiem tiek saņemti no Autobahn GmbH (gatavi ziņojumi ar kavējumu minūtēs) un tiek ielādēti apmēram ik pēc 4 minūtēm. Citi Vācijas ceļi nav iekļauti. Vietu nosaukumi un paskaidrojumi ir vācu valodā.',
+    sourceDE: 'Vācija: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Masas ierobežojums'}},
+  et: {ccLabel: 'Riik', cc: {all: 'Kõik riigid', NL: 'Holland', DE: 'Saksamaa'}, avg: (c, u) => `keskmiselt ${c} ${u}`, trend: {up: 'kasvab', down: 'lüheneb'},
+    noteDE: 'Saksamaa: ummikud, õnnetused ja sulgemised kiirteedel tulevad Autobahn GmbH-lt (valmis teated viivitusega minutites) ja laaditakse umbes iga 4 minuti järel. Teisi Saksamaa teid ei ole kaasatud. Kohanimed ja selgitused on saksa keeles.',
+    sourceDE: 'Saksamaa: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Massipiirang'}},
+  cs: {ccLabel: 'Země', cc: {all: 'Všechny země', NL: 'Nizozemsko', DE: 'Německo'}, avg: (c, u) => `průměrně ${c} ${u}`, trend: {up: 'roste', down: 'zkracuje se'},
+    noteDE: 'Německo: kolony, nehody a uzavírky na dálnicích pocházejí od Autobahn GmbH (hotová hlášení se zdržením v minutách) a stahují se zhruba každé 4 minuty. Ostatní silnice v Německu nejsou zahrnuty. Názvy míst a popisy jsou v němčině.',
+    sourceDE: 'Německo: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Omezení hmotnosti'}},
+  hu: {ccLabel: 'Ország', cc: {all: 'Minden ország', NL: 'Hollandia', DE: 'Németország'}, avg: (c, u) => `átlagosan ${c} ${u}`, trend: {up: 'nő', down: 'rövidül'},
+    noteDE: 'Németország: az autópályák dugói, balesetei és lezárásai az Autobahn GmbH-tól származnak (kész jelentések percben megadott késéssel), és körülbelül 4 percenként frissülnek. Más németországi utak nem szerepelnek. A helynevek és a megjegyzések németül vannak.',
+    sourceDE: 'Németország: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Súlykorlátozás'}},
+  ro: {ccLabel: 'Țara', cc: {all: 'Toate țările', NL: 'Țările de Jos', DE: 'Germania'}, avg: (c, u) => `în medie ${c} ${u}`, trend: {up: 'crește', down: 'scade'},
+    noteDE: 'Germania: ambuteiajele, accidentele și închiderile de pe autostrăzi provin de la Autobahn GmbH (mesaje gata făcute, cu întârzierea în minute) și sunt preluate aproximativ la fiecare 4 minute. Alte drumuri din Germania nu sunt incluse. Denumirile locurilor și explicațiile sunt în germană.',
+    sourceDE: 'Germania: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Limită de greutate'}},
+  bg: {ccLabel: 'Държава', cc: {all: 'Всички държави', NL: 'Нидерландия', DE: 'Германия'}, avg: (c, u) => `средно ${c} ${u}`, trend: {up: 'нараства', down: 'намалява'},
+    noteDE: 'Германия: задръстванията, катастрофите и затварянията по аутобаните идват от Autobahn GmbH (готови съобщения със закъснение в минути) и се изтеглят приблизително на всеки 4 минути. Другите пътища в Германия не са включени. Имената на места и обясненията са на немски.',
+    sourceDE: 'Германия: ' + SRC_DE + '.', words: {'Gewichtsbeperking': 'Ограничение на теглото'}}
+};
+for (const l in add) {
+  if (!window.I18N[l]) continue;
+  const {words, ...rest} = add[l];
+  Object.assign(window.I18N[l], rest);
+  Object.assign(window.I18N[l].words, words);
+}
+})();
