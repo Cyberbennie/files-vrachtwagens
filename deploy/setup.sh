@@ -72,7 +72,7 @@ $SITES {
 	root * $DIR/site
 	file_server
 	encode gzip
-	header /data.json Cache-Control "no-cache"
+	header Cache-Control "no-cache"
 }
 CADDY
 systemctl restart caddy
