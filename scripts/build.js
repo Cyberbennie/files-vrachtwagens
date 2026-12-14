@@ -14,6 +14,8 @@ async function get(name) {
     } catch (e) { if (i === 3) throw e; await new Promise(res => setTimeout(res, 5000 * i)); }
   }
 }
+// Duitsland (Autobahn API) draait los mee: een storing daar mag Nederland niet tegenhouden, en andersom.
+const de = require("./build-de.js").run().then(m => console.log("Duitsland: " + m)).catch(e => console.error("Duitsland mislukt:", e.message || e));
 (async () => {
   const T = {};
   await Promise.all(Object.entries(FILES).map(async ([k, f]) => { T[k] = await get(f); }));
@@ -23,4 +25,4 @@ async function get(name) {
   fs.writeFileSync(dest + ".tmp", JSON.stringify(out));
   fs.renameSync(dest + ".tmp", dest);
   console.log(`klaar: ${out.files.length} files, ${out.inc.length} meldingen, stand ${out.gen}`);
-})().catch(e => { console.error(e); process.exit(1); });
+})().catch(async e => { console.error(e); await de; process.exit(1); });

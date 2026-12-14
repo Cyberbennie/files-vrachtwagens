@@ -32,10 +32,12 @@ nav button:focus-visible,label:focus-within,li:focus-visible{outline:3px solid v
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--grey);flex-wrap:wrap}
 .tools label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--ink)}
 .tools input{width:20px;height:20px;accent-color:var(--red)}
+.tools select{font:600 15px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:2px;padding:4px 6px;min-height:40px;cursor:pointer}
+.tools select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
 li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
 li:hover{background:var(--soft)}
-.big{grid-row:span 3;font-stretch:112%;font-weight:800;font-size:26px;line-height:1;text-align:right}
+.big{grid-row:span 4;font-stretch:112%;font-weight:800;font-size:26px;line-height:1;text-align:right}
 .big small{display:block;font-size:12px;font-weight:600;font-stretch:100%;color:var(--grey);margin-top:3px}
 .big.hot{color:var(--red)}
 .t{font-weight:600;overflow-wrap:anywhere}
@@ -77,12 +79,13 @@ footer a{color:var(--ink)}
 <button role="tab" id="t-dicht" aria-selected="false"><b id="l-dicht" style="font-weight:inherit">Afgesloten</b><span id="c-dicht"></span></button>
 <button role="tab" id="t-lorry" aria-selected="false"><b id="l-lorry" style="font-weight:inherit">Vrachtwagen</b><span id="c-lorry"></span></button>
 </nav>
-<div class="tools"><label><input type="checkbox" id="hw"> <span id="hw-l">Alleen A- en N-wegen</span></label><span id="sum"></span></div>
+<div class="tools"><label class="cc"><span id="cc-l">Land</span><select id="cc"></select></label><label><input type="checkbox" id="hw"> <span id="hw-l">Alleen A- en N-wegen</span></label><span id="sum"></span></div>
 <ul id="list"></ul>
 </aside>
 </main>
 <footer>
 <p class="note" id="note">De gegevens worden elke paar minuten bij NDW opgehaald; deze pagina kijkt elke 2 minuten of er nieuwe zijn. De files zijn berekend uit de NDW-reistijden (trajecten waar je nu minstens anderhalf keer zo lang over doet als normaal). Dat is een eigen berekening, geen officiële filelijst, en kan dus afwijken van de ANWB of de VID.</p>
+<p class="note" id="note-de"></p>
 <h2 id="how">Hoe het werkt</h2>
 <ul id="how-list">
 <li>Files: trajecten uit <em>reistijden_meetgegevens</em> (DATEX II v3) met actuele reistijd vs. normale reistijd. Aangrenzende trajecten zijn samengevoegd tot één file; overlappende routes tellen één keer.</li>
