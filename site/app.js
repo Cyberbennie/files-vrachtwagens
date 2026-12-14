@@ -1,7 +1,7 @@
 {
 let D = {gen:'', files:[], inc:[]};
-// Gegevens per land: NL uit data.json (NDW), DE uit data-de.json (Autobahn GmbH)
-const SRC = {NL: {url:'data.json', d:null}, DE: {url:'data-de.json', d:null}};
+// Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH)
+const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}};
 let cc = 'all';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANGS = Object.keys(I18N);

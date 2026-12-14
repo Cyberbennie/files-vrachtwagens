@@ -1,4 +1,4 @@
-// Vertalingen. De gegevens (data.json) blijven Nederlands; hier wordt alleen de weergave vertaald.
+// Vertalingen. De gegevens (data-nl.json, data-de.json) blijven Nederlands; hier wordt alleen de weergave vertaald.
 // Weg- en plaatsnamen en vrije NDW-teksten die hier niet in staan blijven zoals ze zijn.
 window.I18N = {
 nl: {

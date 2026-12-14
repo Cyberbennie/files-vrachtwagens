@@ -1,28 +1,31 @@
-// Haalt de NDW-bestanden op, rekent files en meldingen uit en schrijft site/data.json
-const zlib = require("zlib");
+// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de),
+// zijn eigen databestand (site/data-nl.json, site/data-de.json) en zijn eigen logboek (logs/nl.log, logs/de.log).
+// De landen draaien los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt.
 const fs = require("fs");
 const path = require("path");
-const { compute } = require("./compute.js");
-const BASE = "https://opendata.ndw.nu/";
-const FILES = { meas: "reistijden_meetgegevens.xml.gz", conf: "reistijden_configuratie_meetlocaties.xml.gz", actueel: "actueel_beeld.xml.gz", afsl: "tijdelijke_verkeersmaatregelen_afsluitingen.xml.gz" };
-async function get(name) {
-  for (let i = 1; i <= 3; i++) {
-    try {
-      const r = await fetch(BASE + name);
-      if (!r.ok) throw new Error(name + " HTTP " + r.status);
-      return zlib.gunzipSync(Buffer.from(await r.arrayBuffer())).toString("utf8");
-    } catch (e) { if (i === 3) throw e; await new Promise(res => setTimeout(res, 5000 * i)); }
-  }
+const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js") };
+const LOGS = path.join(__dirname, "..", "logs");
+const MAX_REGELS = 500;
+
+function log(land, ok, tekst) {
+  const regel = `${new Date().toISOString()} ${ok ? "OK  " : "FOUT"} ${tekst}`;
+  (ok ? console.log : console.error)(`[${land.toUpperCase()}] ${regel}`);
+  try {
+    fs.mkdirSync(LOGS, { recursive: true });
+    const f = path.join(LOGS, land + ".log");
+    let oud = [];
+    try { oud = fs.readFileSync(f, "utf8").split("\n").filter(Boolean); } catch (e) {}
+    fs.writeFileSync(f, oud.concat(regel).slice(-MAX_REGELS).join("\n") + "\n");
+  } catch (e) { console.error("kon logboek niet schrijven:", e.message); }
 }
-// Duitsland (Autobahn API) draait los mee: een storing daar mag Nederland niet tegenhouden, en andersom.
-const de = require("./build-de.js").run().then(m => console.log("Duitsland: " + m)).catch(e => console.error("Duitsland mislukt:", e.message || e));
+
 (async () => {
-  const T = {};
-  await Promise.all(Object.entries(FILES).map(async ([k, f]) => { T[k] = await get(f); }));
-  const out = compute(T);
-  if (out.stats.meas < 1000) throw new Error("te weinig reistijden (" + out.stats.meas + "), NDW-bestand lijkt kapot");
-  const dest = path.join(__dirname, "..", "site", "data.json");
-  fs.writeFileSync(dest + ".tmp", JSON.stringify(out));
-  fs.renameSync(dest + ".tmp", dest);
-  console.log(`klaar: ${out.files.length} files, ${out.inc.length} meldingen, stand ${out.gen}`);
-})().catch(async e => { console.error(e); await de; process.exit(1); });
+  const kies = process.argv.slice(2).map(s => s.toLowerCase()).filter(s => LANDEN[s]);
+  const landen = kies.length ? kies : Object.keys(LANDEN);
+  const res = await Promise.all(landen.map(async land => {
+    const t0 = Date.now();
+    try { log(land, true, `${await LANDEN[land].run()} (${((Date.now() - t0) / 1000).toFixed(1)} s)`); return true; }
+    catch (e) { log(land, false, (e && e.message) || String(e)); return false; }
+  }));
+  if (res.includes(false)) process.exit(1);
+})();

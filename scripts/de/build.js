@@ -1,10 +1,10 @@
 // Haalt files en afsluitingen op bij de Autobahn API (Die Autobahn GmbH des Bundes) en schrijft site/data-de.json.
-// Los te draaien (node scripts/build-de.js) en wordt ook vanuit build.js aangeroepen.
+// Los te draaien (node scripts/de/build.js) en wordt ook vanuit scripts/build.js aangeroepen.
 const fs = require("fs");
 const path = require("path");
-const { computeDE } = require("./de.js");
+const { computeDE } = require("./convert.js");
 const BASE = "https://verkehr.autobahn.de/o/autobahn/";
-const DEST = path.join(__dirname, "..", "site", "data-de.json");
+const DEST = path.join(__dirname, "..", "..", "site", "data-de.json");
 const MIN_AGE_MS = 3.5 * 60 * 1000; // niet vaker dan ongeveer elke 4 minuten ophalen
 
 async function getJSON(url) {
@@ -13,7 +13,7 @@ async function getJSON(url) {
       const r = await fetch(url, { headers: { "accept": "application/json" }, signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error(url + " HTTP " + r.status);
       return await r.json();
-    } catch (e) { if (i === 3) throw e; await new Promise(res => setTimeout(res, 2000 * i)); }
+    } catch (e) { if (i === 3) throw new Error(url + ": " + ((e.cause && (e.cause.code || e.cause.message)) || e.message)); await new Promise(res => setTimeout(res, 2000 * i)); }
   }
 }
 
@@ -45,6 +45,6 @@ async function run({ force = false } = {}) {
 }
 
 if (require.main === module) {
-  run({ force: true }).then(m => console.log("Duitsland klaar: " + m)).catch(e => { console.error(e); process.exit(1); });
+  run({ force: true }).then(m => console.log("DE klaar: " + m)).catch(e => { console.error(e); process.exit(1); });
 }
 module.exports = { run };

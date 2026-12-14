@@ -1,4 +1,4 @@
-// Zet de gegevens van de Autobahn API (Die Autobahn GmbH des Bundes) om naar dezelfde vorm als data.json.
+// Zet de gegevens van de Autobahn API (Die Autobahn GmbH des Bundes) om naar dezelfde vorm als data-nl.json.
 // Werkt in Node en in de browser: computeDE({warning: [...], closure: [...]}, nowMs)
 // Teksten van de Autobahn GmbH blijven Duits; soorten krijgen dezelfde (Nederlandse) namen als bij NDW,
 // zodat de vertalingen in site/i18n.js ze herkennen.
