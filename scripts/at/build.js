@@ -9,11 +9,12 @@
 //   ASFINAG_UNPLANNED=...   Verkehrsmeldungen zu ungeplanten und sicherheitsrelevanten Ereignissen
 //   ASFINAG_PLANNED=...     Verkehrsmeldungen zu geplanten Ereignissen
 //   ASFINAG_PARKING=...     Rest-, Commuting and Truck Parking Areas (tabblad static)
+//   ASFINAG_PARKING_DYN=... zelfde dataset, tabblad dynamic (live bezetting, elke ronde opgehaald, ~60 kB)
 // Ontbreekt het bestand, dan toont de site voor Oostenrijk alleen de rijverboden.
 const fs = require("fs");
 const path = require("path");
 const { computeAT } = require("./convert.js");
-const { computeLive, parkingsAT } = require("./live.js");
+const { computeLive, parkingsAT, parkingStatusAT } = require("./live.js");
 const ROOT = path.join(__dirname, "..", "..");
 const DEST = path.join(ROOT, "site", "data-at.json");
 const CACHE = path.join(ROOT, "cache");
@@ -31,7 +32,7 @@ function keys() {
       if (m) k[m[1]] = m[2];
     }
   } catch (e) {}
-  for (const n of ["ASFINAG_UNPLANNED", "ASFINAG_PLANNED", "ASFINAG_PARKING"]) if (process.env[n]) k[n] = process.env[n];
+  for (const n of ["ASFINAG_UNPLANNED", "ASFINAG_PLANNED", "ASFINAG_PARKING", "ASFINAG_PARKING_DYN"]) if (process.env[n]) k[n] = process.env[n];
   // een sleutel of de hele URL uit het portaal
   for (const n in k) if (!/^https?:/.test(k[n])) k[n] = BASE + k[n];
   return k;
@@ -79,6 +80,21 @@ async function run() {
       catch (e) { notes.push("parkings: " + e.message); }
     }
     try { out.parkings = JSON.parse(fs.readFileSync(PARKS, "utf8")); notes.push(out.parkings.length + " parkings"); } catch (e) {}
+    // live bezetting erbij (mislukt dit, dan blijven de parkings zonder bezetting staan)
+    if (k.ASFINAG_PARKING_DYN && out.parkings) {
+      try {
+        const st = parkingStatusAT(await get(k.ASFINAG_PARKING_DYN));
+        let n = 0, vol = 0;
+        for (const pk of out.parkings) {
+          const s = st[pk.id];
+          // oude meting (> 2 uur) niet tonen
+          if (!s || !s.t || Date.now() - Date.parse(s.t) > 2 * 3600e3) continue;
+          pk.live = { free: s.free, full: s.full, closed: s.closed, t: s.t };
+          n++; if (s.full) vol++;
+        }
+        notes.push(`bezetting ${n} parkings (${vol} vol)`);
+      } catch (e) { notes.push("bezetting: " + e.message); }
+    }
   }
   fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
   fs.renameSync(DEST + ".tmp", DEST);

@@ -3,7 +3,8 @@
 // Werkt in Node en in de browser (geen require nodig).
 //
 // computeLive(xmlOngepland, xmlGepland, nowMs) -> {files, inc, stats}
-// parkingsAT(xmlParkings)                     -> [{cc, name, road, pl, vl, guarded, p}]
+// parkingsAT(xmlParkings)                     -> [{cc, id, name, road, pl, vl, guarded, p}]
+// parkingStatusAT(xmlDynamic)                 -> {id: {free, occ, full, closed, t}}  (live bezetting vrachtwagenplaatsen)
 //
 // - Elke melding heeft een wegnummer (roadNumber), een richting ("Salzburg Richtung Villach", locationName),
 //   begin- en eindpunt (linearByCoordinates) en een Duitse omschrijving (generalPublicComment) met de afritten.
@@ -169,10 +170,24 @@ function parkingsAT(xml) {
     const dest = textOf(oneTag(oneTag(b, 'primaryRoad'), 'roadDestination'));
     const name = textOf(oneTag(b, 'parkingName'));
     const road = (String(oneTag(b, 'roadNumber')).match(/^([AS])0*(\d+)$/) || []).slice(1).join('');
-    out.push({ cc: 'AT', name: dest && !/abseits|beide Richtungen/.test(dest) ? `${name} (→ ${dest})` : name, road, pl: spaces.lorry, vl: spaces.car || 0, guarded: false,
+    out.push({ cc: 'AT', id: (m[1].match(/\bid="([^"]+)"/) || [])[1] || '', name: dest && !/abseits|beide Richtungen/.test(dest) ? `${name} (→ ${dest})` : name, road, pl: spaces.lorry, vl: spaces.car || 0, guarded: false,
       p: [Math.round(la * 1e4) / 1e4, Math.round(lo * 1e4) / 1e4] });
   }
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { computeLive, parkingsAT };
+// tabblad "dynamic": per parking vrije en bezette plaatsen (geteld voor vrachtwagens: vrij + bezet = aantal lorry-plaatsen)
+function parkingStatusAT(xml) {
+  const out = {};
+  for (const r of allTags(String(xml || ''), 'parkingRecordStatus')) {
+    const id = (r.body.match(/parkingRecordReference\b[^>]*\bid="([^"]+)"/) || [])[1];
+    if (!id) continue;
+    const free = oneTag(r.body, 'parkingNumberOfVacantSpaces'), occ = oneTag(r.body, 'parkingNumberOfOccupiedSpaces');
+    const t = Date.parse(oneTag(r.body, 'parkingStatusOriginTime'));
+    out[id] = { free: free === '' ? null : +free, occ: occ === '' ? null : +occ, full: oneTag(r.body, 'parkingSiteStatus') === 'full',
+      closed: /closed/.test(oneTag(r.body, 'parkingSiteOpeningStatus')), t: isFinite(t) ? new Date(t).toISOString().replace(/\.\d+Z$/, 'Z') : '' };
+  }
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { computeLive, parkingsAT, parkingStatusAT };

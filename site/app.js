@@ -146,11 +146,13 @@ function addInc(x, grp){
   byKey[x.k] = g;
 }
 
-// vrachtwagenparking (alleen vaste gegevens: aantal plaatsen, geen bezetting)
+// vrachtwagenparking: aantal plaatsen, en in Oostenrijk ook de live bezetting (pk.live)
 function addParking(pk){
-  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}<br><span class="m">${esc(T.park.noLive)}</span>`;
-  // Frankrijk (~1.400) en Oostenrijk (~240 parkings): daarom lichte rondjes (canvas) in plaats van P-plaatjes
-  if (pk.cc === 'FR' || pk.cc === 'AT') L.circleMarker(pk.p, {radius:5, color: col('--bg'), weight:1.5, fillColor:'#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
+  const lv = pk.live, ta = T.at && T.at.park;
+  const liveTxt = lv && ta ? `<br><strong${lv.full || lv.closed ? ` style="color:${RED}"` : ''}>${esc(lv.closed ? ta.closed : [lv.full ? ta.full : '', lv.free != null ? ta.free(lv.free, pk.pl) : ''].filter(Boolean).join(' · '))}</strong><br><span class="m">${esc(ta.at(fmtT(lv.t)))}</span>` : `<br><span class="m">${esc(T.park.noLive)}</span>`;
+  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}${liveTxt}`;
+  // Frankrijk (~1.400) en Oostenrijk (~240 parkings): daarom lichte rondjes (canvas) in plaats van P-plaatjes; vol of dicht = rood
+  if (pk.cc === 'FR' || pk.cc === 'AT') L.circleMarker(pk.p, {radius: lv ? 6 : 5, color: col('--bg'), weight:1.5, fillColor: lv && (lv.full || lv.closed) ? RED : '#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
   else L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
 }
 async function loadParks(){
