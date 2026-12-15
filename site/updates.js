@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-15b', d: '2026-12-15',
+  nl: 'Duitse meldingen nu in je eigen taal: soort afsluiting, soort werk (bijv. nieuwbouw brug), gewichts- en breedtebeperking en korte meldingen zoals "vrachtwagen met pech". Plaats- en projectnamen blijven Duits; bij een omleidingstekst staat een knop om hem te laten vertalen.',
+  en: 'German reports now in your own language: type of closure, type of work (e.g. new bridge), weight and width limits and short messages such as "broken-down truck". Place and project names stay in German; diversion texts have a button to translate them.',
+  de: 'Deutsche Meldungen jetzt übersichtlicher: Art der Sperrung, Art der Arbeiten, Gewichts- und Breitenbeschränkung und kurze Meldungen stehen getrennt; doppelte Orts- und Zeitangaben sind weg.',
+  pl: 'Niemieckie komunikaty teraz w Twoim języku: rodzaj zamknięcia, rodzaj prac (np. budowa nowego mostu), ograniczenia masy i szerokości oraz krótkie komunikaty, np. "zepsuta ciężarówka". Nazwy miejscowości i projektów pozostają po niemiecku; przy opisie objazdu jest przycisk do tłumaczenia.',
+  fr: 'Les messages allemands sont maintenant dans votre langue : type de fermeture, type de travaux (p. ex. nouveau pont), limites de poids et de largeur et messages courts comme « poids lourd en panne ». Les noms de lieux et de chantiers restent en allemand ; les textes de déviation ont un bouton pour les traduire.',
+  lt: 'Vokiški pranešimai dabar jūsų kalba: uždarymo rūšis, darbų rūšis (pvz., naujo tilto statyba), masės ir pločio apribojimai bei trumpi pranešimai, pvz., „sugedęs sunkvežimis“. Vietovių ir projektų pavadinimai lieka vokiški; prie apvažiavimo aprašymo yra mygtukas jam išversti.',
+  lv: 'Vācu ziņojumi tagad jūsu valodā: slēgšanas veids, darbu veids (piem., jauna tilta būvniecība), masas un platuma ierobežojumi un īsi ziņojumi, piem., “salūzis kravas auto”. Vietu un projektu nosaukumi paliek vāciski; pie apbraucamā ceļa apraksta ir poga tā tulkošanai.',
+  et: 'Saksa teated on nüüd sinu keeles: sulgemise liik, tööde liik (nt uue silla ehitus), massi- ja laiusepiirangud ning lühiteated nagu „rikkis veok“. Koha- ja projektinimed jäävad saksa keelde; ümbersõiduteksti juures on nupp selle tõlkimiseks.',
+  cs: 'Německá hlášení jsou teď ve vašem jazyce: druh uzavírky, druh prací (např. stavba nového mostu), omezení hmotnosti a šířky a krátká hlášení jako „porouchaný kamion“. Názvy míst a staveb zůstávají německy; u textu objížďky je tlačítko pro překlad.',
+  hu: 'A német jelentések most az Ön nyelvén: a lezárás és a munka fajtája (pl. új híd építése), súly- és szélességkorlátozás, valamint rövid üzenetek, például „lerobbant kamion”. A hely- és projektnevek németül maradnak; a terelési szövegnél gomb van a fordításhoz.',
+  ro: 'Mesajele germane sunt acum în limba dvs.: tipul închiderii, tipul lucrărilor (de ex. pod nou), limitele de greutate și lățime și mesaje scurte precum „camion defect”. Denumirile locurilor și ale proiectelor rămân în germană; la textele despre ocoliri există un buton de traducere.',
+  bg: 'Германските съобщения вече са на вашия език: вид затваряне, вид ремонт (напр. нов мост), ограничения за тегло и ширина и кратки съобщения като „аварирал камион“. Имената на места и проекти остават на немски; при текстовете за обход има бутон за превод.' },
 { id: '2026-12-15a', d: '2026-12-15',
   nl: 'België erbij. Vlaanderen: files, ongevallen en afsluitingen van het Verkeerscentrum Vlaanderen. Wallonië: vrachtwagenparkings langs de snelweg en wegvakken met een sneeuwverbod voor vrachtwagens (nog geen live files).',
   en: 'Belgium added. Flanders: traffic jams, accidents and closures from the Flemish Traffic Centre. Wallonia: truck parking along the motorways and road sections with a snow ban for trucks (no live traffic jams yet).',

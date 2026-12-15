@@ -19,6 +19,16 @@ let lang = 'nl';
 })();
 let T = I18N[lang];
 const w = s => (s && T.words[s]) || s;
+// vaste zinnen vertalen, ook Duitse (via MELD_ALIAS in meldingen.js); onbekende tekst blijft zoals hij is
+const tw = s => { if (!s) return s; const k = (window.MELD_ALIAS || {})[String(s).toLowerCase()]; return k ? (T.words[k] || k) : w(s); };
+// Duitse plaatsaanduiding in de naam vertalen; plaatsnamen zelf blijven Duits
+const placeName = x => x.cc !== 'DE' || !T.md ? x.name : String(x.name || '')
+  .replace(/\(aus Richtung ([^)]+)\)/g, (m, p) => `(${T.md.from(p)})`)
+  .replace(/ auf die (\S+) \(in Richtung ([^)]+)\)/g, (m, r, p) => ` → ${r} (${T.md.dir} ${p})`)
+  .replace(/Betroffene Fahrtrichtung:\s*/g, T.md.dir + ' ')
+  .replace(/^Verkehrsmeldung\b/, tw('Verkehrsmeldung'));
+// extra regels bij een melding: soort werk, korte meldingen, max. breedte (alles vertaald)
+const extras = x => [x.work ? tw(x.work) : '', ...(x.ev || []).map(tw), x.maxw && T.md ? T.md.width(x.maxw) : ''].filter(Boolean);
 const tz = {timeZone:'Europe/Amsterdam'};
 const fmtT = iso => new Date(iso).toLocaleTimeString(T.locale, {...tz, hour:'2-digit', minute:'2-digit'});
 const fmtD = iso => new Date(iso).toLocaleDateString(T.locale, {...tz, weekday:'long', day:'numeric', month:'long'});
@@ -88,14 +98,19 @@ const km = m => (m/1000).toLocaleString(T.locale,{minimumFractionDigits:1,maximu
 // Belgische files hebben alleen een lengte; de vertraging is geschat (est) en krijgt ≈ in plaats van +
 const fileExtra = f => f.ns ? T.speed(f.cs, f.ns, T.kmh) : [w(f.ty), f.cs ? T.avg(f.cs, T.kmh) : '', f.trend ? T.trend[f.trend] : ''].filter(Boolean).join(' · ');
 function fileHtml(f){
-  return `<b>${roadTag(f.road)}${esc(clean(f.name))}</b><br>${esc(f.est ? T.delay(Math.round(f.delay/60), km(f.len)).replace('+', '≈') : T.delay(Math.round(f.delay/60), km(f.len)))}<br>${esc(fileExtra(f))}${f.st && !f.ns ? '<br>' + esc(T.since) + ' ' + esc(fmtDT(f.st)) : ''}`;
+  return `<b>${roadTag(f.road)}${esc(clean(placeName(f)))}</b><br>${esc(f.est ? T.delay(Math.round(f.delay/60), km(f.len)).replace('+', '≈') : T.delay(Math.round(f.delay/60), km(f.len)))}<br>${esc(fileExtra(f))}${f.st && !f.ns ? '<br>' + esc(T.since) + ' ' + esc(fmtDT(f.st)) : ''}`;
 }
 function incHtml(x){
   const parts = [`<b>${roadTag(x.road)}${esc(w(x.sub || x.t))}</b>`];
-  if (x.name) parts.push(esc(x.name));
+  if (x.name) parts.push(esc(placeName(x)));
   if (x.lorry) parts.push(`<span class="tag">${esc(T.lorryOnly)}</span>`);
-  if (x.cause) parts.push(esc(w(x.cause)));
-  if (x.com) parts.push(esc(w(x.com)));
+  if (x.cause) parts.push(esc(tw(x.cause)));
+  for (const e of extras(x)) parts.push(esc(e));
+  if (x.com) parts.push(esc(tw(x.com)));
+  // Duitse vrije tekst (omleiding): blijft Duits, met een knop om hem te laten vertalen
+  if (x.det && T.md) parts.push(`<span class="m">${esc(T.md.det)}</span> ${esc(x.det)}` +
+    (T.md.tr ? ` <a href="https://translate.google.com/?sl=de&amp;tl=${esc(lang)}&amp;text=${encodeURIComponent(x.det)}&amp;op=translate" target="_blank" rel="noopener">${esc(T.md.tr)} ↗</a>` : ''));
+  if (x.proj && T.md) parts.push(`<span class="m">${esc(T.md.proj)} ${esc(x.proj)}</span>`);
   if (x.both) parts.push(esc(T.both));
   if (x.slip) parts.push(esc(T.slip));
   if (x.info) parts.push(esc(T.winterInfo));
@@ -137,12 +152,12 @@ try { hw.checked = localStorage.getItem('fw-hw') === '1'; const t = localStorage
 function rowFile(f){
   const min = Math.round(f.delay/60);
   const extra = f.ns ? `${f.cs} ${T.kmh} (${T.normal} ${f.ns})` : fileExtra(f);
-  return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">${f.est ? '≈' : '+'}${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(f.name))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
+  return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">${f.est ? '≈' : '+'}${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(placeName(f)))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
 }
 function rowInc(x){
   const since = x.info ? T.winterShort : x.st ? T.sinceShort + ' ' + fmtDT(x.st) : '';
   const until = x.en ? T.until + ' ' + fmtDT(x.en) : '';
-  return `<li tabindex="0" data-k="${x.k}"><div class="big" style="font-size:15px">${esc(x.st ? fmtT(x.st) : '')}<small>${esc(x.st ? new Date(x.st).toLocaleDateString(T.locale,{...tz,day:'numeric',month:'short'}) : '')}</small></div><div class="t">${roadTag(x.road)}${esc(w(x.sub || x.t))}</div>${x.name ? `<div class="m">${esc(x.name)}</div>` : ''}<div class="m">${esc([x.both ? T.bothShort : '', w(x.cause), w(x.com), x.slip ? T.slipShort : ''].filter(Boolean).join(' · '))}</div><div class="m">${esc([since, until].filter(Boolean).join(' '))}</div></li>`;
+  return `<li tabindex="0" data-k="${x.k}"><div class="big" style="font-size:15px">${esc(x.st ? fmtT(x.st) : '')}<small>${esc(x.st ? new Date(x.st).toLocaleDateString(T.locale,{...tz,day:'numeric',month:'short'}) : '')}</small></div><div class="t">${roadTag(x.road)}${esc(w(x.sub || x.t))}</div>${x.name ? `<div class="m">${esc(placeName(x))}</div>` : ''}<div class="m">${esc([x.both ? T.bothShort : '', tw(x.cause), ...extras(x), tw(x.com), x.slip ? T.slipShort : ''].filter(Boolean).join(' · '))}</div><div class="m">${esc([since, until].filter(Boolean).join(' '))}</div></li>`;
 }
 function render(){
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.id === 't-'+tab);

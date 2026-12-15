@@ -1,7 +1,10 @@
 // Zet de gegevens van de Autobahn API (Die Autobahn GmbH des Bundes) om naar dezelfde vorm als data-nl.json.
 // Werkt in Node en in de browser: computeDE({warning: [...], closure: [...]}, nowMs)
-// Teksten van de Autobahn GmbH blijven Duits; soorten krijgen dezelfde (Nederlandse) namen als bij NDW,
-// zodat de vertalingen in site/i18n.js ze herkennen.
+// Soorten krijgen dezelfde (Nederlandse) namen als bij NDW, zodat de vertalingen in site/i18n.js ze herkennen.
+// Vaste Duitse onderdelen worden apart gezet zodat de site ze kan vertalen (site/meldingen.js):
+//   ev   = korte meldingen ("Fahrstreifen gesperrt", "Lkw beteiligt"), work = soort werk (Nederlandse sleutel),
+//   maxw = maximale breedte, proj = naam van het project (blijft Duits), det = toelichting/omleiding (blijft Duits).
+// Tijdvakken en "Von ... nach ..."-routebeschrijvingen gaan eruit: die staan al in st/en en in de naam.
 function computeDE(R, now) {
   now = now || Date.now();
   const r4 = x => Math.round(x * 1e4) / 1e4;
@@ -57,6 +60,33 @@ function computeDE(R, now) {
   const events = lines => lines.filter(l => /^- /.test(l)).map(l => l.slice(2).trim());
   const LORRY = /\b(Lkw|LKW|Schwerlast|Schwerverkehr|Gesamtgewicht|Fahrzeuge über \d)/;
 
+  // soort werk herkennen aan woorden in de projectnaam; de sleutel is Nederlands en wordt op de site vertaald
+  const WORK = [
+    [/Unfallfolgen|Schutzplankenrep/i, 'Herstel na ongeval'],
+    [/Grünpflege|Gehölz|Mäharbeit/i, 'Groenonderhoud'],
+    [/Schutzeinrichtung|Anprallschutz|Schutzplanke/i, 'Werk aan vangrails'],
+    [/Lärmschutz/i, 'Bouw geluidsscherm'],
+    [/\bGST\b|Schwertransport|Windpark|\bWP\b/, 'Exceptioneel transport'],
+    [/Tunnel/i, 'Werk aan tunnel'],
+    [/(Ersatz)?neubau.*(Brücke|BW\b|Bauwerk|Querung)|(Brücke|BW\b|Bauwerk).*(Ersatz)?neubau|Brückenersatzneubau|Brückenneubau/i, 'Nieuwbouw brug'],
+    [/Brücke|Rheinbr|\bBW\b|Bauwerk/i, 'Werk aan brug'],
+    [/6-str|8-str|streifig|Ausbau|Erweiterung|Verbreiterung|Seitenstreifen/i, 'Verbreding van de weg'],
+    [/Umbau|Neubau/i, 'Ombouw van de weg'],
+    [/Asphalt|Flickstelle|Reparatur|Deckensanierung|Fahrbahnschäden/i, 'Reparatie wegdek'],
+    [/Fahrbahn(erneuerung|sanierung|instandsetzung|erhaltung|decke)|der Fahrbahn|FBE|grundhaft|Grunderneuerung|Grundern|Erneuerung|Sanierung|Erhaltung|Instandsetzung/i, 'Wegdek vernieuwen'],
+    [/Wartung|Arbeiten/i, 'Werkzaamheden']
+  ];
+  const workOf = t => (WORK.find(([re]) => re.test(t)) || [])[1] || '';
+  // regels die alleen de plek of het tijdvak beschrijven (staat al in naam en tijden)
+  const ROUTE = /^(Von |Auffahrt |Abfahrt |Ausfahrt |Zufahrtsstraße|Zufahrt |A\s?\d+[a-z]?:|A\s?\d+[a-z]? [^,]+ - [^,]+, zwischen )/;
+  const WIN = /^\d{1,2}\.\d{1,2}\.\d{2,4}[ ,]+(von )?\d{1,2}:\d{2}/;
+  // maximale breedte ("Verbot für Fahrzeuge über 2,10m bzw. 2,40m tatsächliche Breite"): kleinste waarde
+  const widthOf = t => {
+    const z = (t.match(/.{0,80}Breite/) || [])[0];
+    const v = z ? [...z.matchAll(/(\d,\d{1,2})\s?m\b/g)].map(m => m[1]) : [];
+    return v.sort((a, b) => parseFloat(a.replace(',', '.')) - parseFloat(b.replace(',', '.')))[0] || '';
+  };
+
   const files = [], inc = [];
   for (const it of R.warning || []) {
     const lines = desc(it), ev = events(lines), pts = line(it), p = point(it) || pts[0];
@@ -78,8 +108,8 @@ function computeDE(R, now) {
     else if (/Ladung|Gegenst|Hindernis/i.test(txt)) t = 'Obstakel op de weg';
     else if (/gesperrt/.test(txt)) t = 'Afsluiting';
     if (!t) continue;
-    const com = ev.filter(e => !/^(Reisezeitverlust|Durchschnittsgeschwindigkeit|Im Stillstand|Stockender Verkehr|Unfall)/.test(e)).join(', ');
-    inc.push({ cc: 'DE', t, sub: t === 'Afsluiting' ? 'Rijstrook dicht' : '', cause: '', com, lorry: false, st, en: '', p: P(p),
+    const evs = ev.filter(e => !/^(Reisezeitverlust|Durchschnittsgeschwindigkeit|Im Stillstand|Stockender Verkehr|Unfall)/.test(e));
+    inc.push({ cc: 'DE', t, sub: t === 'Afsluiting' ? 'Rijstrook dicht' : '', cause: '', com: '', ev: evs, lorry: false, st, en: '', p: P(p),
       line: t === 'Afsluiting' && pts.length > 1 ? simp(pts, 40).map(P) : null, road, name, slip: false });
   }
   for (const it of R.closure || []) {
@@ -109,7 +139,24 @@ function computeDE(R, now) {
     const ramp = lines.map(l => (l.match(/(?:Abfahrt von der|Auffahrt auf die) A\s?\d+[a-z]?:\s*(.+?)(?:\s+nach\s+|\s+A\s?\d+[a-z]?\s+-|$)/) || [])[1]).find(Boolean);
     const name = (slip ? (ramp || String(it.subtitle || '').trim()) : nameOf(it)).replace(/\s+nach\s+A\s?\d+[a-z]?$/, '').replace(/\s*->\s*/g, ' → ');
     if (slip && !rest.includes(String(it.title || '').trim())) rest.push(String(it.title || '').trim());
-    inc.push({ cc: 'DE', t: 'Afsluiting', sub: max ? 'Gewichtsbeperking' : sub, cause: max, com: rest.join(' ').slice(0, 300), lorry, st, en, p: P(p),
+    // rest opsplitsen: routebeschrijvingen en tijdvakken eruit, gewichtsbeperking = toelichting, de rest = projectnaam
+    let det = '', inDet = false;
+    const proj = [];
+    for (const l of rest) {
+      if (WIN.test(l) || ROUTE.test(l) || /^A\s?\d+[a-z]?\s*\|/.test(l)) continue;
+      if (inDet) { det = (det + ' ' + l).trim(); continue; }
+      const g = l.match(/^Gewichtsbeschränkung\b[^A-Za-zÄÖÜäöü]*(?:max\.?\s*[\d,]+\s*t)?\s*(?:bis\s+(\d{1,2})\.(\d{1,2})\.(\d{2,4}))?\s*(.*)$/);
+      if (g) {
+        det = g[4].trim(); inDet = true;
+        if (g[3] && !en) { const y = +g[3] < 100 ? 2000 + +g[3] : +g[3]; en = berlin(+g[1], +g[2], y, 23, 59); }
+        continue;
+      }
+      if (!proj.includes(l)) proj.push(l);
+    }
+    const projTxt = proj.join(' · ').replace(/\s+/g, ' ').trim();
+    const all = lines.join(' ');
+    inc.push({ cc: 'DE', t: 'Afsluiting', sub: max ? 'Gewichtsbeperking' : sub, cause: max, com: '', work: workOf(projTxt) || (det ? '' : workOf(all)), proj: projTxt.slice(0, 200),
+      det: det.slice(0, 600), maxw: widthOf(all), lorry, st, en, p: P(p),
       line: pts.length > 1 ? simp(pts, 40).map(P) : null, road: roadOf(it.title) || roadOf(lines.find(l => /^A\s?\d/.test(l))) || it._road || '', name, slip });
   }
   // zelfde melding twee keer (bijv. dezelfde afsluiting onder twee wegen) eruit
