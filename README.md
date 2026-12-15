@@ -9,15 +9,17 @@ Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen 
 - `scripts/nl/compute.js` rekent daaruit de files uit (trajecten waar je nu minstens 1,5x zo lang over doet als normaal) en verzamelt de meldingen.
 - Het resultaat (`site/data-nl.json`) wordt samen met de pagina op GitHub Pages gezet.
 - Duitsland: `scripts/de/build.js` haalt files en afsluitingen op bij de [Autobahn API](https://verkehr.autobahn.de/o/autobahn/) van Die Autobahn GmbH des Bundes (JSON, geen account nodig) en `scripts/de/convert.js` zet ze om naar `site/data-de.json`, hooguit elke ~4 minuten.
-- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn, en heeft een landkeuze (alle landen / Nederland / Duitsland).
+- België (alleen Vlaanderen): `scripts/be/build.js` haalt de [DATEX II v3-feed van het Verkeerscentrum Vlaanderen](https://www.verkeerscentrum.be/uitwisseling/datex2v3full) op (open, geen account) en `scripts/be/convert.js` zet die om naar `site/data-be.json`. De feed geeft coördinaten in Lambert 72 en geen wegnummers, plaatsen of vertraging: wegnummer en plaats worden opgezocht in `scripts/be/geo.json` (Natural Earth-wegen en Belgische plaatsen, gemaakt met `scripts/be/maak-geo.js`), de vertraging is een schatting uit de file-lengte (20 km/u in plaats van 100 km/u). Wallonië volgt zodra SPW toegang geeft.
+- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn, en heeft een landkeuze (alle landen / Nederland / Duitsland / België).
 
 ## Per land
 | Land | Code | Data | Logboek |
 | --- | --- | --- | --- |
 | Nederland | `scripts/nl/` | `site/data-nl.json` | `logs/nl.log` |
 | Duitsland | `scripts/de/` | `site/data-de.json` | `logs/de.log` |
+| België (Vlaanderen) | `scripts/be/` | `site/data-be.json` | `logs/be.log` |
 
-`scripts/build.js` start alle landen tegelijk, maar los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt. Elk land schrijft per run één regel (OK of FOUT met de reden) in zijn eigen logboek; de laatste 500 regels blijven bewaard. Eén land los draaien: `node scripts/build.js de` (of `nl`).
+`scripts/build.js` start alle landen tegelijk, maar los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt. Elk land schrijft per run één regel (OK of FOUT met de reden) in zijn eigen logboek; de laatste 500 regels blijven bewaard. Eén land los draaien: `node scripts/build.js de` (of `nl`, `be`).
 
 Op de server: `tail -n 20 /opt/files-vrachtwagens/logs/de.log`.
 
@@ -30,7 +32,7 @@ Let op: GitHub zet geplande taken stil als er 60 dagen niets aan de repository v
 
 ## Lokaal draaien
 ```
-node scripts/build.js   # schrijft site/data-nl.json en site/data-de.json (Node 20+)
+node scripts/build.js   # schrijft site/data-nl.json, site/data-de.json en site/data-be.json (Node 20+)
 ```
 
 ## Eigen server (aanbevolen)

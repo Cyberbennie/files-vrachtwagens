@@ -394,3 +394,41 @@ for (const l in add) {
   Object.assign(window.I18N[l].words, words);
 }
 })();
+
+// België (Vlaanderen, Verkeerscentrum Vlaanderen)
+(() => {
+const SRC_BE = '<a href="https://www.verkeerscentrum.be/">Verkeerscentrum Vlaanderen</a>';
+const add = {
+  nl: {cc: {BE: 'België (Vlaanderen)'}, sourceBE: 'België: ' + SRC_BE + '; wegnummers en plaatsen: Natural Earth en OpenStreetMap.',
+    noteBE: 'België: alleen Vlaanderen (Wallonië volgt). Files, ongevallen en afsluitingen komen van het Verkeerscentrum Vlaanderen. Die geeft alleen de lengte van een file, geen vertraging: de vertraging met ≈ is een schatting (file-lengte met 20 km/u in plaats van 100 km/u). Wegnummer en plaats zijn afgeleid uit de ligging en ontbreken soms, vooral op gewestwegen.'},
+  en: {cc: {BE: 'Belgium (Flanders)'}, sourceBE: 'Belgium: ' + SRC_BE + '; road numbers and places: Natural Earth and OpenStreetMap.',
+    noteBE: 'Belgium: Flanders only (Wallonia will follow). Traffic jams, accidents and closures come from the Flemish Traffic Centre, which only gives the length of a jam, not the delay: a delay with ≈ is an estimate (jam length at 20 km/h instead of 100 km/h). Road number and place are derived from the location and are sometimes missing, especially on regional roads.'},
+  de: {cc: {BE: 'Belgien (Flandern)'}, sourceBE: 'Belgien: ' + SRC_BE + '; Straßennummern und Orte: Natural Earth und OpenStreetMap.',
+    noteBE: 'Belgien: nur Flandern (Wallonien folgt). Staus, Unfälle und Sperrungen stammen vom Verkehrszentrum Flandern. Es gibt nur die Staulänge an, keinen Zeitverlust: ein Zeitverlust mit ≈ ist geschätzt (Staulänge mit 20 km/h statt 100 km/h). Straßennummer und Ort werden aus der Lage abgeleitet und fehlen manchmal, vor allem auf Regionalstraßen.'},
+  pl: {cc: {BE: 'Belgia (Flandria)'}, sourceBE: 'Belgia: ' + SRC_BE + '; numery dróg i miejscowości: Natural Earth i OpenStreetMap.',
+    noteBE: 'Belgia: tylko Flandria (Walonia wkrótce). Korki, wypadki i zamknięcia pochodzą z Flamandzkiego Centrum Ruchu, które podaje tylko długość korka, bez opóźnienia: opóźnienie z ≈ jest szacunkowe (długość korka przy 20 km/h zamiast 100 km/h). Numer drogi i miejscowość są ustalane na podstawie położenia i czasem ich brakuje, zwłaszcza na drogach regionalnych.'},
+  fr: {cc: {BE: 'Belgique (Flandre)'}, sourceBE: 'Belgique : ' + SRC_BE + ' ; numéros de route et localités : Natural Earth et OpenStreetMap.',
+    noteBE: 'Belgique : Flandre uniquement (la Wallonie suivra). Les bouchons, accidents et fermetures proviennent du Centre flamand de la circulation, qui ne donne que la longueur d’un bouchon, pas le retard : un retard précédé de ≈ est une estimation (longueur du bouchon à 20 km/h au lieu de 100 km/h). Le numéro de route et la localité sont déduits de la position et manquent parfois, surtout sur les routes régionales.'},
+  lt: {cc: {BE: 'Belgija (Flandrija)'}, sourceBE: 'Belgija: ' + SRC_BE + '; kelių numeriai ir vietovės: Natural Earth ir OpenStreetMap.',
+    noteBE: 'Belgija: tik Flandrija (Valonija bus vėliau). Spūstys, avarijos ir uždarymai gaunami iš Flandrijos eismo centro, kuris nurodo tik spūsties ilgį, be vėlavimo: vėlavimas su ≈ yra apytikslis (spūsties ilgis važiuojant 20 km/h vietoj 100 km/h). Kelio numeris ir vietovė nustatomi pagal vietą ir kartais trūksta, ypač regioniniuose keliuose.'},
+  lv: {cc: {BE: 'Beļģija (Flandrija)'}, sourceBE: 'Beļģija: ' + SRC_BE + '; ceļu numuri un vietas: Natural Earth un OpenStreetMap.',
+    noteBE: 'Beļģija: tikai Flandrija (Valonija sekos). Sastrēgumi, avārijas un slēgšanas nāk no Flandrijas satiksmes centra, kas norāda tikai sastrēguma garumu, ne kavējumu: kavējums ar ≈ ir aplēse (sastrēguma garums ar 20 km/h, nevis 100 km/h). Ceļa numurs un vieta noteikti pēc atrašanās vietas un dažkārt trūkst, īpaši uz reģionālajiem ceļiem.'},
+  et: {cc: {BE: 'Belgia (Flandria)'}, sourceBE: 'Belgia: ' + SRC_BE + '; teenumbrid ja kohad: Natural Earth ja OpenStreetMap.',
+    noteBE: 'Belgia: ainult Flandria (Valloonia tuleb hiljem). Ummikud, õnnetused ja sulgemised tulevad Flandria liikluskeskuselt, mis annab ainult ummiku pikkuse, mitte viivitust: ≈ märgiga viivitus on hinnang (ummiku pikkus kiirusel 20 km/h 100 km/h asemel). Teenumber ja koht on tuletatud asukohast ning puuduvad mõnikord, eriti regionaalteedel.'},
+  cs: {cc: {BE: 'Belgie (Flandry)'}, sourceBE: 'Belgie: ' + SRC_BE + '; čísla silnic a místa: Natural Earth a OpenStreetMap.',
+    noteBE: 'Belgie: pouze Flandry (Valonsko bude následovat). Kolony, nehody a uzavírky pocházejí z Vlámského dopravního centra, které uvádí jen délku kolony, ne zdržení: zdržení se znakem ≈ je odhad (délka kolony při 20 km/h místo 100 km/h). Číslo silnice a místo jsou odvozeny z polohy a někdy chybí, hlavně na regionálních silnicích.'},
+  hu: {cc: {BE: 'Belgium (Flandria)'}, sourceBE: 'Belgium: ' + SRC_BE + '; útszámok és helyek: Natural Earth és OpenStreetMap.',
+    noteBE: 'Belgium: csak Flandria (Vallónia később jön). A dugók, balesetek és lezárások a Flamand Forgalmi Központtól származnak, amely csak a dugó hosszát adja meg, a késést nem: a ≈ jellel jelölt késés becslés (a dugó hossza 20 km/h-val 100 km/h helyett). Az útszám és a hely a helyzetből származik, és néha hiányzik, főleg regionális utakon.'},
+  ro: {cc: {BE: 'Belgia (Flandra)'}, sourceBE: 'Belgia: ' + SRC_BE + '; numere de drum și localități: Natural Earth și OpenStreetMap.',
+    noteBE: 'Belgia: doar Flandra (Valonia va urma). Ambuteiajele, accidentele și închiderile provin de la Centrul de trafic flamand, care dă doar lungimea ambuteiajului, nu și întârzierea: întârzierea cu ≈ este o estimare (lungimea ambuteiajului la 20 km/h în loc de 100 km/h). Numărul drumului și localitatea sunt deduse din poziție și uneori lipsesc, mai ales pe drumurile regionale.'},
+  bg: {cc: {BE: 'Белгия (Фландрия)'}, sourceBE: 'Белгия: ' + SRC_BE + '; номера на пътища и места: Natural Earth и OpenStreetMap.',
+    noteBE: 'Белгия: само Фландрия (Валония предстои). Задръстванията, катастрофите и затварянията идват от Фламандския център за движение, който дава само дължината на задръстването, не закъснението: закъснение с ≈ е приблизителна оценка (дължина на задръстването при 20 км/ч вместо 100 км/ч). Номерът на пътя и мястото са изведени от местоположението и понякога липсват, особено по регионалните пътища.'}
+};
+for (const l in add) {
+  const L = window.I18N[l];
+  if (!L) continue;
+  Object.assign(L.cc, add[l].cc);
+  L.sourceBE = add[l].sourceBE;
+  L.noteBE = add[l].noteBE;
+}
+})();

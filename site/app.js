@@ -1,7 +1,8 @@
 {
 let D = {gen:'', files:[], inc:[]};
-// Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH)
-const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}};
+// Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH), BE uit data-be.json (Verkeerscentrum Vlaanderen)
+const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}};
+const CCS = ['all', ...Object.keys(SRC)];
 let cc = 'all';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANGS = Object.keys(I18N);
@@ -60,9 +61,9 @@ function age(){
 }
 
 // map
-const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], all: [[47.27,3.36],[55.06,15.04]]};
+const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], all: [[47.27,2.54],[55.06,15.04]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
-map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes');
+map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen');
 const css = getComputedStyle(document.documentElement);
 const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -81,9 +82,10 @@ const RED = '#e4002b';
 
 const km = m => (m/1000).toLocaleString(T.locale,{minimumFractionDigits:1,maximumFractionDigits:1});
 // Duitse files hebben geen normale snelheid, wel soort (stilstand/langzaam) en of de file groeit of krimpt
+// Belgische files hebben alleen een lengte; de vertraging is geschat (est) en krijgt ≈ in plaats van +
 const fileExtra = f => f.ns ? T.speed(f.cs, f.ns, T.kmh) : [w(f.ty), f.cs ? T.avg(f.cs, T.kmh) : '', f.trend ? T.trend[f.trend] : ''].filter(Boolean).join(' · ');
 function fileHtml(f){
-  return `<b>${roadTag(f.road)}${esc(clean(f.name))}</b><br>${esc(T.delay(Math.round(f.delay/60), km(f.len)))}<br>${esc(fileExtra(f))}${f.st && !f.ns ? '<br>' + esc(T.since) + ' ' + esc(fmtDT(f.st)) : ''}`;
+  return `<b>${roadTag(f.road)}${esc(clean(f.name))}</b><br>${esc(f.est ? T.delay(Math.round(f.delay/60), km(f.len)).replace('+', '≈') : T.delay(Math.round(f.delay/60), km(f.len)))}<br>${esc(fileExtra(f))}${f.st && !f.ns ? '<br>' + esc(T.since) + ' ' + esc(fmtDT(f.st)) : ''}`;
 }
 function incHtml(x){
   const parts = [`<b>${roadTag(x.road)}${esc(w(x.sub || x.t))}</b>`];
@@ -125,7 +127,7 @@ try { hw.checked = localStorage.getItem('fw-hw') === '1'; const t = localStorage
 function rowFile(f){
   const min = Math.round(f.delay/60);
   const extra = f.ns ? `${f.cs} ${T.kmh} (${T.normal} ${f.ns})` : fileExtra(f);
-  return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">+${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(f.name))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
+  return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">${f.est ? '≈' : '+'}${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(f.name))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
 }
 function rowInc(x){
   const since = x.st ? T.sinceShort + ' ' + fmtDT(x.st) : '';
@@ -175,7 +177,7 @@ async function load(){
 }
 // landkeuze
 const ccSel = document.getElementById('cc');
-try { const c = localStorage.getItem('fw-cc'); if (['all','NL','DE'].includes(c)) cc = c; } catch(e) {}
+try { const c = localStorage.getItem('fw-cc'); if (CCS.includes(c)) cc = c; } catch(e) {}
 map.fitBounds(BOUNDS[cc]);
 ccSel.addEventListener('change', () => {
   cc = ccSel.value;
@@ -198,13 +200,14 @@ function applyLang(){
   for (const g of ['files','inc','dicht','lorry']) document.getElementById('l-'+g).innerHTML = T.tabs[g];
   document.getElementById('hw-l').textContent = T.hw;
   document.getElementById('cc-l').textContent = T.ccLabel;
-  ccSel.innerHTML = ['all','NL','DE'].map(c => `<option value="${c}">${esc(T.cc[c])}</option>`).join('');
+  ccSel.innerHTML = CCS.map(c => `<option value="${c}">${esc(T.cc[c])}</option>`).join('');
   ccSel.value = cc;
   document.getElementById('note-de').textContent = T.noteDE;
+  document.getElementById('note-be').textContent = T.noteBE;
   document.getElementById('note').textContent = T.note;
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
-  document.getElementById('source').innerHTML = T.source + ' ' + T.sourceDE;
+  document.getElementById('source').innerHTML = T.source + ' ' + T.sourceDE + ' ' + T.sourceBE;
   if (D.gen) { makeGroups(); render(); } else document.getElementById('when').textContent = T.loading;
 }
 sel.addEventListener('change', () => {
