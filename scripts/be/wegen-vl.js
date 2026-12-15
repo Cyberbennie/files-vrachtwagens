@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const WFS = "https://opendata.apps.mow.vlaanderen.be/opendata-geoserver/awv/wfs?service=WFS&version=2.0.0&request=GetFeature" +
-  "&typeNames=awv:Referentiepunten&outputFormat=application/json&srsName=EPSG:4326&propertyName=Wegnummer,geom";
+  "&typeNames=awv:Referentiepunten&outputFormat=application/json&srsName=EPSG:4326&propertyName=Wegnummer,geometry";
 const CACHE = path.join(__dirname, "..", "..", "cache", "be-refpunten.json");
 const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 const PAGE = 10000;
