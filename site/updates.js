@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-15d', d: '2026-12-15',
+  nl: 'Vlaamse files en afsluitingen hebben nu bijna altijd een wegnummer, ook op gewestwegen (N-wegen). Snelwegen staan met hun E-nummer.',
+  en: 'Flemish traffic jams and closures now almost always show a road number, also on regional roads (N roads). Motorways are shown with their E number.',
+  de: 'Staus und Sperrungen in Flandern haben jetzt fast immer eine Straßennummer, auch auf Regionalstraßen (N-Straßen). Autobahnen stehen mit ihrer E-Nummer.',
+  pl: 'Korki i zamknięcia we Flandrii mają teraz prawie zawsze numer drogi, także na drogach regionalnych (drogi N). Autostrady mają swój numer E.',
+  fr: 'Les bouchons et fermetures en Flandre ont maintenant presque toujours un numéro de route, aussi sur les routes régionales (routes N). Les autoroutes portent leur numéro E.',
+  lt: 'Flandrijos spūstys ir uždarymai dabar beveik visada turi kelio numerį, taip pat regioniniuose keliuose (N keliai). Greitkeliai rodomi su E numeriu.',
+  lv: 'Flandrijas sastrēgumiem un slēgšanām tagad gandrīz vienmēr ir ceļa numurs, arī uz reģionālajiem ceļiem (N ceļi). Automaģistrāles redzamas ar E numuru.',
+  et: 'Flandria ummikutel ja sulgemistel on nüüd peaaegu alati teenumber, ka regionaalteedel (N-teed). Kiirteed on näidatud E-numbriga.',
+  cs: 'Kolony a uzavírky ve Flandrech mají teď téměř vždy číslo silnice, i na regionálních silnicích (silnice N). Dálnice jsou uvedeny s číslem E.',
+  hu: 'A flandriai dugóknál és lezárásoknál most szinte mindig látszik az útszám, a regionális utakon (N-utak) is. Az autópályák E-számmal szerepelnek.',
+  ro: 'Ambuteiajele și închiderile din Flandra au acum aproape mereu un număr de drum, și pe drumurile regionale (drumuri N). Autostrăzile apar cu numărul E.',
+  bg: 'Задръстванията и затварянията във Фландрия вече почти винаги имат номер на пътя, и по регионалните пътища (пътища N). Магистралите са показани с E-номера си.'},
 { id: '2026-12-15c', d: '2026-12-15',
   nl: 'Onderaan de pagina staat nu per land waar de gegevens vandaan komen, en een duidelijke melding dat de gegevens zonder garantie zijn.',
   en: 'At the bottom of the page you can now see where the data comes from for each country, plus a clear notice that the data comes without guarantee.',
