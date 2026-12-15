@@ -1,8 +1,12 @@
 {
 let D = {gen:'', files:[], inc:[]};
 // Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH), BE uit data-be.json (Verkeerscentrum Vlaanderen),
-// WAL uit data-wal.json (SPW: alleen vaste gegevens, geen live files; static: true)
-const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}};
+// WAL uit data-wal.json (SPW: alleen vaste gegevens, geen live files; static: true),
+// FR uit data-fr.json (Bison Futé: alleen nationale wegen ZONDER tol; met rijverbod-kalender in .ban)
+const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}};
+// vaste lijsten met vrachtwagenparkings die niet in het land-bestand zitten (één keer laden): [lat, lon, naam, weg, plaatsen, beveiligd]
+const PARKS = {FR: 'parkings-fr.json'};
+let extraParks = [];
 const CCS = ['all', ...Object.keys(SRC)];
 let cc = 'all';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -74,16 +78,16 @@ function age(){
 }
 
 // map
-const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], all: [[47.27,2.54],[55.06,15.04]]};
+const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], all: [[42.3,-4.8],[55.06,15.04]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
-map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW');
+map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW · Bison Futé');
 const css = getComputedStyle(document.documentElement);
 const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className: dark ? 'tiles dark' : 'tiles', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 
 // Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/).
-const COUNTRIES = ['NL', 'DE', 'BE'];
+const COUNTRIES = ['NL', 'DE', 'BE', 'FR'];
 map.createPane('landen').style.zIndex = 250;
 for (const c of COUNTRIES) fetch('landen/' + c + '.json').then(r => r.ok ? r.json() : null).then(rings => {
   if (rings) L.polygon(rings, {pane:'landen', interactive:false, color:'#1565c0', weight:1, opacity:.6, fillColor:'#1e88e5', fillOpacity: dark ? .18 : .14}).addTo(map);
@@ -142,7 +146,30 @@ function addInc(x, grp){
 // vrachtwagenparking (alleen vaste gegevens: aantal plaatsen, geen bezetting)
 function addParking(pk){
   const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}<br><span class="m">${esc(T.park.noLive)}</span>`;
-  L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
+  // Frankrijk: ~1.400 parkings, daarom lichte rondjes (canvas) in plaats van P-plaatjes
+  if (pk.cc === 'FR') L.circleMarker(pk.p, {radius:5, color: col('--bg'), weight:1.5, fillColor:'#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
+  else L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
+}
+async function loadParks(){
+  for (const c in PARKS) try {
+    const r = await fetch(PARKS[c]); if (!r.ok) continue;
+    const j = await r.json();
+    extraParks = extraParks.concat((j.p || []).map(a => ({cc: c, p: [a[0], a[1]], name: a[2], road: a[3], pl: a[4], guarded: !!a[5]})));
+  } catch(e) {}
+  if (D.gen && tab === 'lorry') render();
+}
+// Frankrijk: rijverbod voor vrachtwagens > 7,5 t (weekend/feestdagen en extra zaterdagen), alleen als Frankrijk in beeld is
+function showBan(){
+  const el = document.getElementById('ban');
+  const b = SRC.FR.d && SRC.FR.d.ban;
+  if (!b || !T.ban || !(cc === 'all' || cc === 'FR')) { el.hidden = true; return; }
+  const day = iso => new Date(iso).toLocaleString(T.locale, {...tz, weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+  const kind = p => p.k === 'ara' ? ' (' + T.ban.ara + ')' : p.k === 'summer' ? ' (' + T.ban.summer + ')' : '';
+  const parts = (b.now || []).map(p => `<strong>${esc(T.ban.now(day(p.en)))}</strong>${esc(kind(p))}`);
+  if (b.next) parts.push(esc(T.ban.next(day(b.next.st), day(b.next.en)) + kind(b.next)));
+  el.innerHTML = `<b>${esc(T.ban.title)}</b> ${parts.join(' · ')}<br><span class="toll">${esc(T.ban.toll)}</span>`;
+  el.classList.toggle('on', !!(b.now && b.now.length));
+  el.hidden = false;
 }
 
 // list
@@ -168,8 +195,9 @@ function render(){
   for (const k in byKey) delete byKey[k];
   for (const x of items) tab === 'files' ? addFile(x) : addInc(x, tab);
   const list = document.getElementById('list');
-  // Wallonië: vrachtwagenparkings op de kaart bij het tabblad Vrachtwagen
-  if (tab === 'lorry' && (cc === 'all' || cc === 'WAL')) for (const pk of (D.parkings || [])) addParking(pk);
+  // vrachtwagenparkings (Wallonië, Frankrijk) op de kaart bij het tabblad Vrachtwagen
+  if (tab === 'lorry') for (const pk of (D.parkings || []).concat(extraParks)) if (cc === 'all' || cc === pk.cc) addParking(pk);
+  showBan();
   list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(cc === 'WAL' && tab !== 'lorry' ? T.noLiveWAL : T.empty)}</p>`;
   const s = document.getElementById('sum');
   if (tab === 'files') s.textContent = T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
@@ -275,6 +303,7 @@ function applyLang(){
   document.getElementById('note-de').textContent = T.noteDE;
   document.getElementById('note-be').textContent = T.noteBE;
   document.getElementById('note-wal').textContent = T.noteWAL;
+  document.getElementById('note-fr').textContent = T.noteFR;
   document.getElementById('note').textContent = T.note;
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
@@ -287,6 +316,7 @@ function applyLang(){
     `${esc(T.cc.DE)}: ${a('https://verkehr.autobahn.de/o/autobahn/', 'Die Autobahn GmbH des Bundes')}`,
     `${esc(T.cc.BE)}: ${a('https://www.verkeerscentrum.be/', 'Verkeerscentrum Vlaanderen')} (Agentschap Wegen en Verkeer)`,
     `${esc(T.cc.WAL)}: Sources des données : ${a('https://geoportail.wallonie.be/', 'Service public de Wallonie (SPW)')} · <em>Aires autoroutières</em> (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}), <em>Plan hiver routes : tronçons sensibles</em>`,
+    `${esc(T.cc.FR)}: ${a('https://www.bison-fute.gouv.fr/', 'Bison Futé')} · ${a('https://transport.data.gouv.fr/', 'transport.data.gouv.fr')} (${a('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')}): <em>Événements routiers sur le réseau routier national non concédé</em>, <em>Aires de stationnement poids lourds</em>`,
     `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`,
     `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`
   ].map(x => `<li>${x}</li>`).join('');
@@ -301,5 +331,6 @@ sel.addEventListener('change', () => {
 });
 applyLang();
 load();
+loadParks();
 setInterval(load, 120000);
 }

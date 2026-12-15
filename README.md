@@ -11,7 +11,8 @@ Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen 
 - Duitsland: `scripts/de/build.js` haalt files en afsluitingen op bij de [Autobahn API](https://verkehr.autobahn.de/o/autobahn/) van Die Autobahn GmbH des Bundes (JSON, geen account nodig) en `scripts/de/convert.js` zet ze om naar `site/data-de.json`, hooguit elke ~4 minuten.
 - België (alleen Vlaanderen): `scripts/be/build.js` haalt de [DATEX II v3-feed van het Verkeerscentrum Vlaanderen](https://www.verkeerscentrum.be/uitwisseling/datex2v3full) op (open, geen account) en `scripts/be/convert.js` zet die om naar `site/data-be.json`. De feed geeft coördinaten in Lambert 72 en geen wegnummers, plaatsen of vertraging: het wegnummer komt van het dichtstbijzijnde kilometerpaaltje uit de open data van AWV (`scripts/be/wegen-vl.js`, ~83.000 referentiepunten langs alle A-, R- en N-wegen, één keer per week opgehaald in `cache/`), de plaats uit `scripts/be/geo.json` (Belgische plaatsen; ook grove wegenkaart als reserve, gemaakt met `scripts/be/maak-geo.js`), de vertraging is een schatting uit de file-lengte (20 km/u in plaats van 100 km/u).
 - Wallonië: er is geen open live bron (de feed van SPW vraagt een account). `scripts/wal/build.js` haalt hooguit elke 6 uur vaste open gegevens op bij [SPW](https://geoservices.wallonie.be/arcgis/rest/services/MOBILITE) en `scripts/wal/convert.js` maakt er `site/data-wal.json` van: de snelwegparkings met het aantal vrachtwagenplaatsen (op de kaart bij het tabblad Vrachtwagen) en, van half oktober tot half april, de wegvakken waar gelede vrachtwagens > 13 m bij zware sneeuw niet op mogen. De site meldt dat er voor Wallonië nog geen live data is.
-- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn, en heeft een landkeuze (alle landen / Nederland / Duitsland / België (Vlaanderen) / België (Wallonië)).
+- Frankrijk (alleen nationale wegen ZONDER tol): `scripts/fr/build.js` haalt de open DATEX II-meldingen van [Bison Futé](https://transport.data.gouv.fr/datasets/evenements-routiers-sur-le-reseau-routier-national-non-concede) op (Licence Ouverte 2.0, geen account): één keer per uur het volledige overzicht (`content.xml`), daartussen alleen de kleine updatebestanden (stand in `cache/fr-state.json`). `scripts/fr/convert.js` maakt er `site/data-fr.json` van, met wegnummer en plaats uit de feed en een geschatte vertraging uit de file-lengte. Ook het rijverbod voor vrachtwagens > 7,5 t (weekend, feestdagen en de extra zaterdagen; die laatste elk jaar bijwerken in `EXTRA` in `convert.js`) en, één keer per week, de vrachtwagenparkings van Bison Futé (`site/parkings-fr.json`). Tolsnelwegen (Vinci, APRR, Sanef, ...) zitten er niet in: daar is geen open data van, en de site zegt dat.
+- De pagina kijkt elke 2 minuten of er nieuwe gegevens zijn, en heeft een landkeuze (alle landen / Nederland / Duitsland / België (Vlaanderen) / België (Wallonië) / Frankrijk).
 
 ## Per land
 | Land | Code | Data | Logboek |
@@ -20,8 +21,9 @@ Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen 
 | Duitsland | `scripts/de/` | `site/data-de.json` | `logs/de.log` |
 | België (Vlaanderen) | `scripts/be/` | `site/data-be.json` | `logs/be.log` |
 | België (Wallonië) | `scripts/wal/` | `site/data-wal.json` | `logs/wal.log` |
+| Frankrijk (zonder tolwegen) | `scripts/fr/` | `site/data-fr.json`, `site/parkings-fr.json` | `logs/fr.log` |
 
-`scripts/build.js` start alle landen tegelijk, maar los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt. Elk land schrijft per run één regel (OK of FOUT met de reden) in zijn eigen logboek; de laatste 500 regels blijven bewaard. Eén land los draaien: `node scripts/build.js de` (of `nl`, `be`, `wal`).
+`scripts/build.js` start alle landen tegelijk, maar los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt. Elk land schrijft per run één regel (OK of FOUT met de reden) in zijn eigen logboek; de laatste 500 regels blijven bewaard. Eén land los draaien: `node scripts/build.js de` (of `nl`, `be`, `wal`, `fr`).
 
 Op de server: `tail -n 20 /opt/files-vrachtwagens/logs/de.log`.
 
@@ -34,7 +36,7 @@ Let op: GitHub zet geplande taken stil als er 60 dagen niets aan de repository v
 
 ## Lokaal draaien
 ```
-node scripts/build.js   # schrijft site/data-nl.json, site/data-de.json, site/data-be.json en site/data-wal.json (Node 20+)
+node scripts/build.js   # schrijft site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json en site/data-fr.json (Node 20+)
 ```
 
 ## Eigen server (aanbevolen)
