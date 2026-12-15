@@ -4,6 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { computeBE } = require("./convert.js");
+const { loadIndex } = require("./wegen-vl.js");
 const URL = "https://www.verkeerscentrum.be/uitwisseling/datex2v3full";
 const DEST = path.join(__dirname, "..", "..", "site", "data-be.json");
 const GEO = JSON.parse(fs.readFileSync(path.join(__dirname, "geo.json"), "utf8"));
@@ -21,12 +22,15 @@ async function getText(url) {
 async function run() {
   const xml = await getText(URL);
   if (!/publicationTime/.test(xml) || !/situation/.test(xml)) throw new Error("Verkeerscentrum: onverwacht antwoord (" + xml.slice(0, 80).replace(/\s+/g, " ") + ")");
-  const out = computeBE(xml, GEO);
+  let note = "";
+  const ref = await loadIndex(m => { note = " (" + m + ")"; });
+  const out = computeBE(xml, Object.assign({ ref }, GEO));
   if (!out.stats.situations) throw new Error("Verkeerscentrum: geen meldingen in de feed");
   fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
   fs.renameSync(DEST + ".tmp", DEST);
   const s = out.stats;
-  return `${out.files.length} files, ${out.inc.length} meldingen (feed: ${s.situations} situaties, ${s.records} records, ${s.noLocation} zonder plaats), stand ${out.gen}`;
+  const metNr = out.files.concat(out.inc).filter(x => x.road).length;
+  return `${out.files.length} files, ${out.inc.length} meldingen, ${metNr} met wegnummer${ref ? "" : " (grove kaart)"} (feed: ${s.situations} situaties, ${s.records} records, ${s.noLocation} zonder plaats), stand ${out.gen}${note}`;
 }
 
 if (require.main === module) run().then(m => console.log("BE klaar: " + m)).catch(e => { console.error(e); process.exit(1); });

@@ -1,8 +1,8 @@
 // Zet de DATEX II v3-feed van het Verkeerscentrum Vlaanderen om naar dezelfde vorm als data-nl.json.
 // computeBE(xml, geo, nowMs) -> {gen, files, inc, stats}
 // - De feed geeft coördinaten in Belgische Lambert 72 (EPSG:31370); die zetten we om naar WGS84.
-// - De feed noemt geen wegnummer en geen plaats. Wegnummer = dichtstbijzijnde grote weg uit geo.json,
-//   plaats = dichtstbijzijnde gemeente/deelgemeente uit geo.json (zie maak-geo.js).
+// - De feed noemt geen wegnummer en geen plaats. Wegnummer = dichtstbijzijnde AWV-referentiepunt (wegen-vl.js),
+//   anders de grote weg uit geo.json; plaats = dichtstbijzijnde gemeente/deelgemeente uit geo.json (zie maak-geo.js).
 // - Files hebben alleen een lengte (queueLength), geen vertraging. De vertraging is een schatting:
 //   file-lengte rijden met 20 km/u in plaats van 100 km/u. Daarom krijgen ze est: true.
 // - Soorten krijgen dezelfde (Nederlandse) namen als bij NDW, zodat site/i18n.js ze vertaalt.
@@ -52,16 +52,32 @@ function computeBE(xml, geo, now) {
 
   // --- opzoeken van wegnummer en plaats ---
   const wegen = (geo && geo.wegen) || [], plaatsen = (geo && geo.plaatsen) || [];
+  // Wegnummer: bij voorkeur uit de referentiepunten van AWV (paaltjes om de ~100 m langs alle genummerde
+  // wegen in Vlaanderen, zie wegen-vl.js). Zonder die gegevens: de grove kaart in geo.json (alleen grote wegen).
+  const refIdx = geo && geo.ref;
+  function nearestRef(p) {
+    let best = '', bd = 120;
+    const gy = Math.floor(p[0] * 100), gx = Math.floor(p[1] * 100);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      for (const [la, lo, ref] of refIdx.get((gy + dy) * 100000 + gx + dx) || []) {
+        const d = dist(p, [la, lo]); if (d < bd) { bd = d; best = ref; }
+      }
+    }
+    return best;
+  }
+  function nearestNE(p) {
+    let best = '', bd = 800;
+    for (const [ref, wp] of wegen) for (const q of wp) {
+      if (Math.abs(q[0] - p[0]) > 0.01 || Math.abs(q[1] - p[1]) > 0.015) continue;
+      const d = dist(p, q); if (d < bd) { bd = d; best = ref; }
+    }
+    return best;
+  }
   function roadOf(pts) {
-    // stemming: voor elk (hooguit 15) punt de dichtstbijzijnde grote weg binnen 800 m.
-    // Gewestwegen (N) staan maar deels in geo.json; die krijgen meestal geen nummer.
+    // stemming over hooguit 15 punten van de melding
     const votes = {};
     for (const p of simp(pts, 15)) {
-      let best = '', bd = 800;
-      for (const [ref, wp] of wegen) for (const q of wp) {
-        if (Math.abs(q[0] - p[0]) > 0.01 || Math.abs(q[1] - p[1]) > 0.015) continue;
-        const d = dist(p, q); if (d < bd) { bd = d; best = ref; }
-      }
+      const best = refIdx ? nearestRef(p) : nearestNE(p);
       if (best) votes[best] = (votes[best] || 0) + 1;
     }
     const top = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
