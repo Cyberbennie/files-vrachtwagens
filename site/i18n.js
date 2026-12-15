@@ -400,29 +400,29 @@ for (const l in add) {
 const SRC_BE = '<a href="https://www.verkeerscentrum.be/">Verkeerscentrum Vlaanderen</a>';
 const add = {
   nl: {cc: {BE: 'België (Vlaanderen)'}, sourceBE: 'België: ' + SRC_BE + '; wegnummers en plaatsen: Natural Earth en OpenStreetMap.',
-    noteBE: 'België: alleen Vlaanderen (Wallonië volgt). Files, ongevallen en afsluitingen komen van het Verkeerscentrum Vlaanderen. Die geeft alleen de lengte van een file, geen vertraging: de vertraging met ≈ is een schatting (file-lengte met 20 km/u in plaats van 100 km/u). Wegnummer en plaats zijn afgeleid uit de ligging en ontbreken soms, vooral op gewestwegen.'},
+    noteBE: 'België (Vlaanderen): Files, ongevallen en afsluitingen komen van het Verkeerscentrum Vlaanderen. Die geeft alleen de lengte van een file, geen vertraging: de vertraging met ≈ is een schatting (file-lengte met 20 km/u in plaats van 100 km/u). Wegnummer en plaats zijn afgeleid uit de ligging en ontbreken soms, vooral op gewestwegen.'},
   en: {cc: {BE: 'Belgium (Flanders)'}, sourceBE: 'Belgium: ' + SRC_BE + '; road numbers and places: Natural Earth and OpenStreetMap.',
-    noteBE: 'Belgium: Flanders only (Wallonia will follow). Traffic jams, accidents and closures come from the Flemish Traffic Centre, which only gives the length of a jam, not the delay: a delay with ≈ is an estimate (jam length at 20 km/h instead of 100 km/h). Road number and place are derived from the location and are sometimes missing, especially on regional roads.'},
+    noteBE: 'Belgium (Flanders): Traffic jams, accidents and closures come from the Flemish Traffic Centre, which only gives the length of a jam, not the delay: a delay with ≈ is an estimate (jam length at 20 km/h instead of 100 km/h). Road number and place are derived from the location and are sometimes missing, especially on regional roads.'},
   de: {cc: {BE: 'Belgien (Flandern)'}, sourceBE: 'Belgien: ' + SRC_BE + '; Straßennummern und Orte: Natural Earth und OpenStreetMap.',
-    noteBE: 'Belgien: nur Flandern (Wallonien folgt). Staus, Unfälle und Sperrungen stammen vom Verkehrszentrum Flandern. Es gibt nur die Staulänge an, keinen Zeitverlust: ein Zeitverlust mit ≈ ist geschätzt (Staulänge mit 20 km/h statt 100 km/h). Straßennummer und Ort werden aus der Lage abgeleitet und fehlen manchmal, vor allem auf Regionalstraßen.'},
+    noteBE: 'Belgien (Flandern): Staus, Unfälle und Sperrungen stammen vom Verkehrszentrum Flandern. Es gibt nur die Staulänge an, keinen Zeitverlust: ein Zeitverlust mit ≈ ist geschätzt (Staulänge mit 20 km/h statt 100 km/h). Straßennummer und Ort werden aus der Lage abgeleitet und fehlen manchmal, vor allem auf Regionalstraßen.'},
   pl: {cc: {BE: 'Belgia (Flandria)'}, sourceBE: 'Belgia: ' + SRC_BE + '; numery dróg i miejscowości: Natural Earth i OpenStreetMap.',
-    noteBE: 'Belgia: tylko Flandria (Walonia wkrótce). Korki, wypadki i zamknięcia pochodzą z Flamandzkiego Centrum Ruchu, które podaje tylko długość korka, bez opóźnienia: opóźnienie z ≈ jest szacunkowe (długość korka przy 20 km/h zamiast 100 km/h). Numer drogi i miejscowość są ustalane na podstawie położenia i czasem ich brakuje, zwłaszcza na drogach regionalnych.'},
+    noteBE: 'Belgia (Flandria): Korki, wypadki i zamknięcia pochodzą z Flamandzkiego Centrum Ruchu, które podaje tylko długość korka, bez opóźnienia: opóźnienie z ≈ jest szacunkowe (długość korka przy 20 km/h zamiast 100 km/h). Numer drogi i miejscowość są ustalane na podstawie położenia i czasem ich brakuje, zwłaszcza na drogach regionalnych.'},
   fr: {cc: {BE: 'Belgique (Flandre)'}, sourceBE: 'Belgique : ' + SRC_BE + ' ; numéros de route et localités : Natural Earth et OpenStreetMap.',
-    noteBE: 'Belgique : Flandre uniquement (la Wallonie suivra). Les bouchons, accidents et fermetures proviennent du Centre flamand de la circulation, qui ne donne que la longueur d’un bouchon, pas le retard : un retard précédé de ≈ est une estimation (longueur du bouchon à 20 km/h au lieu de 100 km/h). Le numéro de route et la localité sont déduits de la position et manquent parfois, surtout sur les routes régionales.'},
+    noteBE: 'Belgique (Flandre) : Les bouchons, accidents et fermetures proviennent du Centre flamand de la circulation, qui ne donne que la longueur d’un bouchon, pas le retard : un retard précédé de ≈ est une estimation (longueur du bouchon à 20 km/h au lieu de 100 km/h). Le numéro de route et la localité sont déduits de la position et manquent parfois, surtout sur les routes régionales.'},
   lt: {cc: {BE: 'Belgija (Flandrija)'}, sourceBE: 'Belgija: ' + SRC_BE + '; kelių numeriai ir vietovės: Natural Earth ir OpenStreetMap.',
-    noteBE: 'Belgija: tik Flandrija (Valonija bus vėliau). Spūstys, avarijos ir uždarymai gaunami iš Flandrijos eismo centro, kuris nurodo tik spūsties ilgį, be vėlavimo: vėlavimas su ≈ yra apytikslis (spūsties ilgis važiuojant 20 km/h vietoj 100 km/h). Kelio numeris ir vietovė nustatomi pagal vietą ir kartais trūksta, ypač regioniniuose keliuose.'},
+    noteBE: 'Belgija (Flandrija): Spūstys, avarijos ir uždarymai gaunami iš Flandrijos eismo centro, kuris nurodo tik spūsties ilgį, be vėlavimo: vėlavimas su ≈ yra apytikslis (spūsties ilgis važiuojant 20 km/h vietoj 100 km/h). Kelio numeris ir vietovė nustatomi pagal vietą ir kartais trūksta, ypač regioniniuose keliuose.'},
   lv: {cc: {BE: 'Beļģija (Flandrija)'}, sourceBE: 'Beļģija: ' + SRC_BE + '; ceļu numuri un vietas: Natural Earth un OpenStreetMap.',
-    noteBE: 'Beļģija: tikai Flandrija (Valonija sekos). Sastrēgumi, avārijas un slēgšanas nāk no Flandrijas satiksmes centra, kas norāda tikai sastrēguma garumu, ne kavējumu: kavējums ar ≈ ir aplēse (sastrēguma garums ar 20 km/h, nevis 100 km/h). Ceļa numurs un vieta noteikti pēc atrašanās vietas un dažkārt trūkst, īpaši uz reģionālajiem ceļiem.'},
+    noteBE: 'Beļģija (Flandrija): Sastrēgumi, avārijas un slēgšanas nāk no Flandrijas satiksmes centra, kas norāda tikai sastrēguma garumu, ne kavējumu: kavējums ar ≈ ir aplēse (sastrēguma garums ar 20 km/h, nevis 100 km/h). Ceļa numurs un vieta noteikti pēc atrašanās vietas un dažkārt trūkst, īpaši uz reģionālajiem ceļiem.'},
   et: {cc: {BE: 'Belgia (Flandria)'}, sourceBE: 'Belgia: ' + SRC_BE + '; teenumbrid ja kohad: Natural Earth ja OpenStreetMap.',
-    noteBE: 'Belgia: ainult Flandria (Valloonia tuleb hiljem). Ummikud, õnnetused ja sulgemised tulevad Flandria liikluskeskuselt, mis annab ainult ummiku pikkuse, mitte viivitust: ≈ märgiga viivitus on hinnang (ummiku pikkus kiirusel 20 km/h 100 km/h asemel). Teenumber ja koht on tuletatud asukohast ning puuduvad mõnikord, eriti regionaalteedel.'},
+    noteBE: 'Belgia (Flandria): Ummikud, õnnetused ja sulgemised tulevad Flandria liikluskeskuselt, mis annab ainult ummiku pikkuse, mitte viivitust: ≈ märgiga viivitus on hinnang (ummiku pikkus kiirusel 20 km/h 100 km/h asemel). Teenumber ja koht on tuletatud asukohast ning puuduvad mõnikord, eriti regionaalteedel.'},
   cs: {cc: {BE: 'Belgie (Flandry)'}, sourceBE: 'Belgie: ' + SRC_BE + '; čísla silnic a místa: Natural Earth a OpenStreetMap.',
-    noteBE: 'Belgie: pouze Flandry (Valonsko bude následovat). Kolony, nehody a uzavírky pocházejí z Vlámského dopravního centra, které uvádí jen délku kolony, ne zdržení: zdržení se znakem ≈ je odhad (délka kolony při 20 km/h místo 100 km/h). Číslo silnice a místo jsou odvozeny z polohy a někdy chybí, hlavně na regionálních silnicích.'},
+    noteBE: 'Belgie (Flandry): Kolony, nehody a uzavírky pocházejí z Vlámského dopravního centra, které uvádí jen délku kolony, ne zdržení: zdržení se znakem ≈ je odhad (délka kolony při 20 km/h místo 100 km/h). Číslo silnice a místo jsou odvozeny z polohy a někdy chybí, hlavně na regionálních silnicích.'},
   hu: {cc: {BE: 'Belgium (Flandria)'}, sourceBE: 'Belgium: ' + SRC_BE + '; útszámok és helyek: Natural Earth és OpenStreetMap.',
-    noteBE: 'Belgium: csak Flandria (Vallónia később jön). A dugók, balesetek és lezárások a Flamand Forgalmi Központtól származnak, amely csak a dugó hosszát adja meg, a késést nem: a ≈ jellel jelölt késés becslés (a dugó hossza 20 km/h-val 100 km/h helyett). Az útszám és a hely a helyzetből származik, és néha hiányzik, főleg regionális utakon.'},
+    noteBE: 'Belgium (Flandria): A dugók, balesetek és lezárások a Flamand Forgalmi Központtól származnak, amely csak a dugó hosszát adja meg, a késést nem: a ≈ jellel jelölt késés becslés (a dugó hossza 20 km/h-val 100 km/h helyett). Az útszám és a hely a helyzetből származik, és néha hiányzik, főleg regionális utakon.'},
   ro: {cc: {BE: 'Belgia (Flandra)'}, sourceBE: 'Belgia: ' + SRC_BE + '; numere de drum și localități: Natural Earth și OpenStreetMap.',
-    noteBE: 'Belgia: doar Flandra (Valonia va urma). Ambuteiajele, accidentele și închiderile provin de la Centrul de trafic flamand, care dă doar lungimea ambuteiajului, nu și întârzierea: întârzierea cu ≈ este o estimare (lungimea ambuteiajului la 20 km/h în loc de 100 km/h). Numărul drumului și localitatea sunt deduse din poziție și uneori lipsesc, mai ales pe drumurile regionale.'},
+    noteBE: 'Belgia (Flandra): Ambuteiajele, accidentele și închiderile provin de la Centrul de trafic flamand, care dă doar lungimea ambuteiajului, nu și întârzierea: întârzierea cu ≈ este o estimare (lungimea ambuteiajului la 20 km/h în loc de 100 km/h). Numărul drumului și localitatea sunt deduse din poziție și uneori lipsesc, mai ales pe drumurile regionale.'},
   bg: {cc: {BE: 'Белгия (Фландрия)'}, sourceBE: 'Белгия: ' + SRC_BE + '; номера на пътища и места: Natural Earth и OpenStreetMap.',
-    noteBE: 'Белгия: само Фландрия (Валония предстои). Задръстванията, катастрофите и затварянията идват от Фламандския център за движение, който дава само дължината на задръстването, не закъснението: закъснение с ≈ е приблизителна оценка (дължина на задръстването при 20 км/ч вместо 100 км/ч). Номерът на пътя и мястото са изведени от местоположението и понякога липсват, особено по регионалните пътища.'}
+    noteBE: 'Белгия (Фландрия): Задръстванията, катастрофите и затварянията идват от Фламандския център за движение, който дава само дължината на задръстването, не закъснението: закъснение с ≈ е приблизителна оценка (дължина на задръстването при 20 км/ч вместо 100 км/ч). Номерът на пътя и мястото са изведени от местоположението и понякога липсват, особено по регионалните пътища.'}
 };
 for (const l in add) {
   const L = window.I18N[l];
@@ -430,5 +430,79 @@ for (const l in add) {
   Object.assign(L.cc, add[l].cc);
   L.sourceBE = add[l].sourceBE;
   L.noteBE = add[l].noteBE;
+}
+})();
+
+// Wallonië (SPW): alleen vaste gegevens, nog geen live files
+(() => {
+const SRC_WAL = '<a href="https://geoservices.wallonie.be/arcgis/rest/services/MOBILITE">SPW Mobilité et Infrastructures</a>';
+const add = {
+  nl: {cc: 'België (Wallonië)', src: 'Wallonië: ' + SRC_WAL + '.', word: 'Winterverbod mogelijk',
+    noLive: 'Voor Wallonië hebben we nog geen live files, ongevallen of afsluitingen.',
+    note: 'Wallonië: we hebben nog geen live verkeersgegevens (de Waalse overheid geeft die alleen aan bedrijven met een account). Wel op de kaart, onder Vrachtwagen: de snelwegparkings met het aantal vrachtwagenplaatsen, en in de winter de wegvakken waar gelede vrachtwagens langer dan 13 m bij zware sneeuw ("alerte routière") niet op mogen. Of dat verbod nu geldt, staat op trafiroutes.wallonie.be.',
+    winterInfo: 'Alleen bij zware sneeuw (alerte routière) verboden voor gelede vrachtwagens > 13 m. Of het nu geldt: trafiroutes.wallonie.be', winterShort: 'alleen bij alerte routière',
+    park: {title: 'Snelwegparking', pl: n => `${n} plaatsen voor vrachtwagens`, vl: n => `${n} voor auto's`, guarded: 'Bewaakte vrachtwagenplaatsen', noLive: 'Geen live bezetting bekend'}},
+  en: {cc: 'Belgium (Wallonia)', src: 'Wallonia: ' + SRC_WAL + '.', word: 'Winter ban possible',
+    noLive: 'We do not have live traffic jams, accidents or closures for Wallonia yet.',
+    note: 'Wallonia: we do not have live traffic data yet (the Walloon government only provides it to companies with an account). On the map, under Trucks: motorway rest areas with the number of truck spaces, and in winter the stretches where articulated trucks over 13 m are banned during heavy snow ("alerte routière"). Whether the ban applies now is shown on trafiroutes.wallonie.be.',
+    winterInfo: 'Banned for articulated trucks > 13 m only during heavy snow (alerte routière). Current status: trafiroutes.wallonie.be', winterShort: 'only during alerte routière',
+    park: {title: 'Motorway rest area', pl: n => `${n} truck spaces`, vl: n => `${n} for cars`, guarded: 'Guarded truck spaces', noLive: 'No live occupancy available'}},
+  de: {cc: 'Belgien (Wallonien)', src: 'Wallonien: ' + SRC_WAL + '.', word: 'Winterverbot möglich',
+    noLive: 'Für Wallonien haben wir noch keine Live-Staus, Unfälle oder Sperrungen.',
+    note: 'Wallonien: Wir haben noch keine Live-Verkehrsdaten (die wallonische Regierung gibt sie nur an Firmen mit Konto). Auf der Karte unter Lkw: die Autobahnrastplätze mit der Zahl der Lkw-Stellplätze und im Winter die Abschnitte, auf denen Sattelzüge über 13 m bei starkem Schneefall ("alerte routière") verboten sind. Ob das Verbot gerade gilt, steht auf trafiroutes.wallonie.be.',
+    winterInfo: 'Nur bei starkem Schneefall (alerte routière) verboten für Sattelzüge > 13 m. Aktueller Stand: trafiroutes.wallonie.be', winterShort: 'nur bei alerte routière',
+    park: {title: 'Autobahnrastplatz', pl: n => `${n} Lkw-Stellplätze`, vl: n => `${n} für Pkw`, guarded: 'Bewachte Lkw-Stellplätze', noLive: 'Keine Live-Belegung bekannt'}},
+  pl: {cc: 'Belgia (Walonia)', src: 'Walonia: ' + SRC_WAL + '.', word: 'Możliwy zakaz zimowy',
+    noLive: 'Dla Walonii nie mamy jeszcze bieżących danych o korkach, wypadkach i zamknięciach.',
+    note: 'Walonia: nie mamy jeszcze bieżących danych o ruchu (rząd Walonii udostępnia je tylko firmom z kontem). Na mapie, w zakładce Ciężarówki: parkingi przy autostradach z liczbą miejsc dla ciężarówek, a zimą odcinki, na które przy intensywnych opadach śniegu ("alerte routière") nie mogą wjeżdżać ciężarówki przegubowe dłuższe niż 13 m. Czy zakaz obowiązuje teraz, sprawdzisz na trafiroutes.wallonie.be.',
+    winterInfo: 'Zakaz dla ciężarówek przegubowych > 13 m tylko przy intensywnych opadach śniegu (alerte routière). Aktualny stan: trafiroutes.wallonie.be', winterShort: 'tylko przy alerte routière',
+    park: {title: 'Parking przy autostradzie', pl: n => `${n} miejsc dla ciężarówek`, vl: n => `${n} dla samochodów osobowych`, guarded: 'Strzeżone miejsca dla ciężarówek', noLive: 'Brak danych o bieżącym zajęciu'}},
+  fr: {cc: 'Belgique (Wallonie)', src: 'Wallonie : ' + SRC_WAL + '.', word: 'Interdiction hivernale possible',
+    noLive: 'Nous n’avons pas encore de bouchons, accidents ou fermetures en direct pour la Wallonie.',
+    note: 'Wallonie : nous n’avons pas encore de données de trafic en direct (la Région wallonne ne les fournit qu’aux entreprises disposant d’un compte). Sur la carte, sous Camions : les aires autoroutières avec le nombre de places poids lourds et, en hiver, les tronçons interdits aux camions articulés de plus de 13 m en cas de fortes chutes de neige (« alerte routière »). Pour savoir si l’interdiction est en vigueur : trafiroutes.wallonie.be.',
+    winterInfo: 'Interdit aux camions articulés > 13 m uniquement en phase d’alerte routière (fortes chutes de neige). Situation actuelle : trafiroutes.wallonie.be', winterShort: 'uniquement en alerte routière',
+    park: {title: 'Aire autoroutière', pl: n => `${n} places poids lourds`, vl: n => `${n} pour voitures`, guarded: 'Places poids lourds surveillées', noLive: 'Pas d’occupation en direct'}},
+  lt: {cc: 'Belgija (Valonija)', src: 'Valonija: ' + SRC_WAL + '.', word: 'Galimas žiemos draudimas',
+    noLive: 'Valonijai dar neturime tiesioginių duomenų apie spūstis, avarijas ar uždarymus.',
+    note: 'Valonija: tiesioginių eismo duomenų dar neturime (Valonijos vyriausybė juos teikia tik įmonėms su paskyra). Žemėlapyje, skiltyje Sunkvežimiai: greitkelių aikštelės su vietų sunkvežimiams skaičiumi, o žiemą – ruožai, kuriuose per smarkų snygį ("alerte routière") draudžiama važiuoti ilgesniems nei 13 m vilkikams su puspriekabėmis. Ar draudimas galioja dabar, žr. trafiroutes.wallonie.be.',
+    winterInfo: 'Draudžiama vilkikams su puspriekabėmis > 13 m tik per smarkų snygį (alerte routière). Dabartinė padėtis: trafiroutes.wallonie.be', winterShort: 'tik per alerte routière',
+    park: {title: 'Greitkelio aikštelė', pl: n => `${n} vietų sunkvežimiams`, vl: n => `${n} automobiliams`, guarded: 'Saugomos vietos sunkvežimiams', noLive: 'Užimtumo duomenų nėra'}},
+  lv: {cc: 'Beļģija (Valonija)', src: 'Valonija: ' + SRC_WAL + '.', word: 'Iespējams ziemas aizliegums',
+    noLive: 'Valonijai mums vēl nav tiešsaistes datu par sastrēgumiem, avārijām vai slēgšanu.',
+    note: 'Valonija: tiešsaistes satiksmes datu mums vēl nav (Valonijas valdība tos sniedz tikai uzņēmumiem ar kontu). Kartē, sadaļā Kravas auto: autoceļu stāvlaukumi ar vietu skaitu kravas auto, bet ziemā – posmi, kuros stiprā snigšanā ("alerte routière") aizliegts braukt sakabēm, kas garākas par 13 m. Vai aizliegums ir spēkā tagad, skatiet trafiroutes.wallonie.be.',
+    winterInfo: 'Aizliegts sakabēm > 13 m tikai stiprā snigšanā (alerte routière). Pašreizējais stāvoklis: trafiroutes.wallonie.be', winterShort: 'tikai alerte routière laikā',
+    park: {title: 'Autoceļa stāvlaukums', pl: n => `${n} vietas kravas auto`, vl: n => `${n} vieglajiem auto`, guarded: 'Apsargātas vietas kravas auto', noLive: 'Nav tiešsaistes noslogojuma'}},
+  et: {cc: 'Belgia (Valloonia)', src: 'Valloonia: ' + SRC_WAL + '.', word: 'Võimalik talvine keeld',
+    noLive: 'Valloonia kohta meil veel reaalajas ummikuid, õnnetusi ega sulgemisi pole.',
+    note: 'Valloonia: reaalajas liiklusandmeid meil veel pole (Valloonia valitsus annab neid ainult kontoga ettevõtetele). Kaardil, jaotises Veokid: kiirtee puhkealad veokikohtade arvuga ja talvel lõigud, kus tugeva lumesaju ajal ("alerte routière") on üle 13 m pikkused poolhaagisega veokid keelatud. Kas keeld kehtib praegu, vaata trafiroutes.wallonie.be.',
+    winterInfo: 'Keelatud poolhaagisega veokitele > 13 m ainult tugeva lumesaju ajal (alerte routière). Praegune olukord: trafiroutes.wallonie.be', winterShort: 'ainult alerte routière ajal',
+    park: {title: 'Kiirtee puhkeala', pl: n => `${n} veokikohta`, vl: n => `${n} sõiduautodele`, guarded: 'Valvega veokikohad', noLive: 'Reaalajas täituvust pole'}},
+  cs: {cc: 'Belgie (Valonsko)', src: 'Valonsko: ' + SRC_WAL + '.', word: 'Možný zimní zákaz',
+    noLive: 'Pro Valonsko zatím nemáme aktuální kolony, nehody ani uzavírky.',
+    note: 'Valonsko: aktuální dopravní data zatím nemáme (valonská vláda je poskytuje jen firmám s účtem). Na mapě v sekci Kamiony: odpočívky na dálnicích s počtem míst pro kamiony a v zimě úseky, kam při silném sněžení ("alerte routière") nesmějí návěsové soupravy delší než 13 m. Zda zákaz právě platí, najdete na trafiroutes.wallonie.be.',
+    winterInfo: 'Zakázáno pro návěsové soupravy > 13 m jen při silném sněžení (alerte routière). Aktuální stav: trafiroutes.wallonie.be', winterShort: 'jen při alerte routière',
+    park: {title: 'Dálniční odpočívka', pl: n => `${n} míst pro kamiony`, vl: n => `${n} pro osobní auta`, guarded: 'Hlídaná místa pro kamiony', noLive: 'Aktuální obsazenost není k dispozici'}},
+  hu: {cc: 'Belgium (Vallónia)', src: 'Vallónia: ' + SRC_WAL + '.', word: 'Téli tilalom lehetséges',
+    noLive: 'Valloniáról még nincsenek élő adataink dugókról, balesetekről vagy lezárásokról.',
+    note: 'Vallónia: élő forgalmi adataink még nincsenek (a vallon kormány csak fiókkal rendelkező cégeknek adja ki őket). A térképen, a Kamionok fülön: az autópálya-pihenők a kamionhelyek számával, télen pedig azok a szakaszok, ahol erős havazáskor ("alerte routière") a 13 m-nél hosszabb nyerges szerelvények nem közlekedhetnek. Hogy a tilalom most érvényes-e: trafiroutes.wallonie.be.',
+    winterInfo: '13 m-nél hosszabb nyerges szerelvényeknek csak erős havazáskor (alerte routière) tilos. Aktuális helyzet: trafiroutes.wallonie.be', winterShort: 'csak alerte routière idején',
+    park: {title: 'Autópálya-pihenő', pl: n => `${n} kamionhely`, vl: n => `${n} személyautóknak`, guarded: 'Őrzött kamionhelyek', noLive: 'Élő foglaltság nem ismert'}},
+  ro: {cc: 'Belgia (Valonia)', src: 'Valonia: ' + SRC_WAL + '.', word: 'Posibilă interdicție de iarnă',
+    noLive: 'Pentru Valonia nu avem încă ambuteiaje, accidente sau închideri în timp real.',
+    note: 'Valonia: nu avem încă date de trafic în timp real (guvernul valon le oferă doar firmelor cu cont). Pe hartă, la Camioane: parcările de pe autostrăzi cu numărul de locuri pentru camioane și, iarna, tronsoanele interzise autoarticulatelor mai lungi de 13 m la ninsori abundente ("alerte routière"). Dacă interdicția este acum în vigoare: trafiroutes.wallonie.be.',
+    winterInfo: 'Interzis autoarticulatelor > 13 m doar la ninsori abundente (alerte routière). Situația actuală: trafiroutes.wallonie.be', winterShort: 'doar la alerte routière',
+    park: {title: 'Parcare de autostradă', pl: n => `${n} locuri pentru camioane`, vl: n => `${n} pentru autoturisme`, guarded: 'Locuri pentru camioane păzite', noLive: 'Ocupare în timp real indisponibilă'}},
+  bg: {cc: 'Белгия (Валония)', src: 'Валония: ' + SRC_WAL + '.', word: 'Възможна зимна забрана',
+    noLive: 'За Валония все още нямаме задръствания, катастрофи или затваряния в реално време.',
+    note: 'Валония: все още нямаме данни за движението в реално време (валонското правителство ги дава само на фирми с акаунт). На картата, в раздел Камиони: паркингите на магистралите с броя места за камиони, а през зимата участъците, по които при силен снеговалеж ("alerte routière") е забранено за съчленени камиони над 13 м. Дали забраната важи сега: trafiroutes.wallonie.be.',
+    winterInfo: 'Забранено за съчленени камиони > 13 м само при силен снеговалеж (alerte routière). Текущо положение: trafiroutes.wallonie.be', winterShort: 'само при alerte routière',
+    park: {title: 'Паркинг на магистрала', pl: n => `${n} места за камиони`, vl: n => `${n} за леки коли`, guarded: 'Охранявани места за камиони', noLive: 'Няма данни за заетост в реално време'}}
+};
+for (const l in add) {
+  const L = window.I18N[l], a = add[l];
+  if (!L) continue;
+  L.cc.WAL = a.cc; L.sourceWAL = a.src; L.noLiveWAL = a.noLive; L.noteWAL = a.note;
+  L.winterInfo = a.winterInfo; L.winterShort = a.winterShort; L.park = a.park;
+  L.words['Winterverbod mogelijk'] = a.word;
 }
 })();
