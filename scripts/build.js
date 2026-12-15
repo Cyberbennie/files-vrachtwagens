@@ -1,9 +1,9 @@
-// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de),
-// zijn eigen databestand (site/data-nl.json, site/data-de.json) en zijn eigen logboek (logs/nl.log, logs/de.log).
+// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de, scripts/be, scripts/wal),
+// zijn eigen databestand (site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json) en zijn eigen logboek (logs/nl.log, logs/de.log, logs/be.log, logs/wal.log).
 // De landen draaien los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt.
 const fs = require("fs");
 const path = require("path");
-const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js") };
+const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js") };
 const LOGS = path.join(__dirname, "..", "logs");
 const MAX_REGELS = 500;
 

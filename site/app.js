@@ -1,7 +1,9 @@
 {
 let D = {gen:'', files:[], inc:[]};
-// Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH)
-const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}};
+// Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH), BE uit data-be.json (Verkeerscentrum Vlaanderen),
+// WAL uit data-wal.json (SPW: alleen vaste gegevens, geen live files; static: true)
+const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}};
+const CCS = ['all', ...Object.keys(SRC)];
 let cc = 'all';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANGS = Object.keys(I18N);
@@ -28,7 +30,8 @@ let groups = {};
 const inCc = x => cc === 'all' || (x.cc || 'NL') === cc;
 function merge(){
   const ds = Object.values(SRC).map(s => s.d).filter(Boolean);
-  D = {gen: ds.map(d => d.gen).sort()[0] || '', files: ds.flatMap(d => d.files).sort((a,b) => b.delay - a.delay), inc: ds.flatMap(d => d.inc)};
+  const live = ds.filter(d => !d.static);
+  D = {gen: (live.length ? live : ds).map(d => d.gen).sort()[0] || '', files: ds.flatMap(d => d.files).sort((a,b) => b.delay - a.delay), inc: ds.flatMap(d => d.inc), parkings: ds.flatMap(d => d.parkings || [])};
 }
 function makeGroups(){
 const F = D.files.filter(inCc), I = D.inc.filter(inCc);
@@ -51,25 +54,26 @@ function age(){
   const parts = [];
   let first = '';
   for (const c in SRC) {
-    const d = SRC[c].d; if (!d || (cc !== 'all' && cc !== c)) continue;
+    const d = SRC[c].d; if (!d || d.static || (cc !== 'all' && cc !== c)) continue;
     const min = Math.round((Date.now() - Date.parse(d.gen)) / 60000);
     if (!first || d.gen < first) first = d.gen;
     parts.push(`${esc(T.cc[c])}: <strong>${esc(fmtT(d.gen))}</strong> (${esc(min <= 1 ? T.now : T.ago(min))})${min > 30 ? ` <span class="tag">${esc(T.old)}</span>` : ''}`);
   }
-  el.innerHTML = `${esc(T.stand)} ${esc(fmtD(first || D.gen))} · ${parts.join(' · ')} · ${esc(T.counts(groups.lorry.length, groups.dicht.length))}`;
+  if (!parts.length) { el.innerHTML = `${esc(T.noLiveWAL)}`; return; }
+  el.innerHTML = `${esc(T.stand)} ${esc(fmtD(first || D.gen))} · ${parts.join(' · ')} · ${esc(T.counts(groups.lorry.filter(x => !x.info).length, groups.dicht.length))}`;
 }
 
 // map
-const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], all: [[47.27,3.36],[55.06,15.04]]};
+const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], all: [[47.27,2.54],[55.06,15.04]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
-map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes');
+map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW');
 const css = getComputedStyle(document.documentElement);
 const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className: dark ? 'tiles dark' : 'tiles', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 
 // Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/).
-const COUNTRIES = ['NL', 'DE'];
+const COUNTRIES = ['NL', 'DE', 'BE'];
 map.createPane('landen').style.zIndex = 250;
 for (const c of COUNTRIES) fetch('landen/' + c + '.json').then(r => r.ok ? r.json() : null).then(rings => {
   if (rings) L.polygon(rings, {pane:'landen', interactive:false, color:'#1565c0', weight:1, opacity:.6, fillColor:'#1e88e5', fillOpacity: dark ? .18 : .14}).addTo(map);
@@ -81,9 +85,10 @@ const RED = '#e4002b';
 
 const km = m => (m/1000).toLocaleString(T.locale,{minimumFractionDigits:1,maximumFractionDigits:1});
 // Duitse files hebben geen normale snelheid, wel soort (stilstand/langzaam) en of de file groeit of krimpt
+// Belgische files hebben alleen een lengte; de vertraging is geschat (est) en krijgt ≈ in plaats van +
 const fileExtra = f => f.ns ? T.speed(f.cs, f.ns, T.kmh) : [w(f.ty), f.cs ? T.avg(f.cs, T.kmh) : '', f.trend ? T.trend[f.trend] : ''].filter(Boolean).join(' · ');
 function fileHtml(f){
-  return `<b>${roadTag(f.road)}${esc(clean(f.name))}</b><br>${esc(T.delay(Math.round(f.delay/60), km(f.len)))}<br>${esc(fileExtra(f))}${f.st && !f.ns ? '<br>' + esc(T.since) + ' ' + esc(fmtDT(f.st)) : ''}`;
+  return `<b>${roadTag(f.road)}${esc(clean(f.name))}</b><br>${esc(f.est ? T.delay(Math.round(f.delay/60), km(f.len)).replace('+', '≈') : T.delay(Math.round(f.delay/60), km(f.len)))}<br>${esc(fileExtra(f))}${f.st && !f.ns ? '<br>' + esc(T.since) + ' ' + esc(fmtDT(f.st)) : ''}`;
 }
 function incHtml(x){
   const parts = [`<b>${roadTag(x.road)}${esc(w(x.sub || x.t))}</b>`];
@@ -93,7 +98,8 @@ function incHtml(x){
   if (x.com) parts.push(esc(w(x.com)));
   if (x.both) parts.push(esc(T.both));
   if (x.slip) parts.push(esc(T.slip));
-  parts.push(esc(T.since) + ' ' + esc(x.st ? fmtDT(x.st) : T.unknown) + (x.en ? ' ' + esc(T.until) + ' ' + esc(fmtDT(x.en)) : ''));
+  if (x.info) parts.push(esc(T.winterInfo));
+  else parts.push(esc(T.since) + ' ' + esc(x.st ? fmtDT(x.st) : T.unknown) + (x.en ? ' ' + esc(T.until) + ' ' + esc(fmtDT(x.en)) : ''));
   return parts.join('<br>');
 }
 function addFile(f){
@@ -118,6 +124,12 @@ function addInc(x, grp){
   byKey[x.k] = g;
 }
 
+// vrachtwagenparking (alleen vaste gegevens: aantal plaatsen, geen bezetting)
+function addParking(pk){
+  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}<br><span class="m">${esc(T.park.noLive)}</span>`;
+  L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
+}
+
 // list
 let tab = 'files';
 const hw = document.getElementById('hw');
@@ -125,10 +137,10 @@ try { hw.checked = localStorage.getItem('fw-hw') === '1'; const t = localStorage
 function rowFile(f){
   const min = Math.round(f.delay/60);
   const extra = f.ns ? `${f.cs} ${T.kmh} (${T.normal} ${f.ns})` : fileExtra(f);
-  return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">+${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(f.name))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
+  return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">${f.est ? '≈' : '+'}${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(f.name))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
 }
 function rowInc(x){
-  const since = x.st ? T.sinceShort + ' ' + fmtDT(x.st) : '';
+  const since = x.info ? T.winterShort : x.st ? T.sinceShort + ' ' + fmtDT(x.st) : '';
   const until = x.en ? T.until + ' ' + fmtDT(x.en) : '';
   return `<li tabindex="0" data-k="${x.k}"><div class="big" style="font-size:15px">${esc(x.st ? fmtT(x.st) : '')}<small>${esc(x.st ? new Date(x.st).toLocaleDateString(T.locale,{...tz,day:'numeric',month:'short'}) : '')}</small></div><div class="t">${roadTag(x.road)}${esc(w(x.sub || x.t))}</div>${x.name ? `<div class="m">${esc(x.name)}</div>` : ''}<div class="m">${esc([x.both ? T.bothShort : '', w(x.cause), w(x.com), x.slip ? T.slipShort : ''].filter(Boolean).join(' · '))}</div><div class="m">${esc([since, until].filter(Boolean).join(' '))}</div></li>`;
 }
@@ -141,7 +153,9 @@ function render(){
   for (const k in byKey) delete byKey[k];
   for (const x of items) tab === 'files' ? addFile(x) : addInc(x, tab);
   const list = document.getElementById('list');
-  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(T.empty)}</p>`;
+  // Wallonië: vrachtwagenparkings op de kaart bij het tabblad Vrachtwagen
+  if (tab === 'lorry' && (cc === 'all' || cc === 'WAL')) for (const pk of (D.parkings || [])) addParking(pk);
+  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(cc === 'WAL' && tab !== 'lorry' ? T.noLiveWAL : T.empty)}</p>`;
   const s = document.getElementById('sum');
   if (tab === 'files') s.textContent = T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
   else s.textContent = T.newest;
@@ -175,7 +189,7 @@ async function load(){
 }
 // landkeuze
 const ccSel = document.getElementById('cc');
-try { const c = localStorage.getItem('fw-cc'); if (['all','NL','DE'].includes(c)) cc = c; } catch(e) {}
+try { const c = localStorage.getItem('fw-cc'); if (CCS.includes(c)) cc = c; } catch(e) {}
 map.fitBounds(BOUNDS[cc]);
 ccSel.addEventListener('change', () => {
   cc = ccSel.value;
@@ -198,13 +212,15 @@ function applyLang(){
   for (const g of ['files','inc','dicht','lorry']) document.getElementById('l-'+g).innerHTML = T.tabs[g];
   document.getElementById('hw-l').textContent = T.hw;
   document.getElementById('cc-l').textContent = T.ccLabel;
-  ccSel.innerHTML = ['all','NL','DE'].map(c => `<option value="${c}">${esc(T.cc[c])}</option>`).join('');
+  ccSel.innerHTML = CCS.map(c => `<option value="${c}">${esc(T.cc[c])}</option>`).join('');
   ccSel.value = cc;
   document.getElementById('note-de').textContent = T.noteDE;
+  document.getElementById('note-be').textContent = T.noteBE;
+  document.getElementById('note-wal').textContent = T.noteWAL;
   document.getElementById('note').textContent = T.note;
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
-  document.getElementById('source').innerHTML = T.source + ' ' + T.sourceDE;
+  document.getElementById('source').innerHTML = T.source + ' ' + T.sourceDE + ' ' + T.sourceBE + ' ' + T.sourceWAL;
   if (D.gen) { makeGroups(); render(); } else document.getElementById('when').textContent = T.loading;
 }
 sel.addEventListener('change', () => {

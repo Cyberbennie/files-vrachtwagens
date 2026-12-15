@@ -54,6 +54,7 @@ footer li{display:list-item;border:0;padding:2px 0;cursor:auto}
 footer li:hover{background:none}
 footer a{color:var(--ink)}
 .tiles{filter:grayscale(1) contrast(.9) brightness(1.05)}.tiles.dark{filter:grayscale(1) invert(1) brightness(.85) contrast(.9)}
+.pk{background:#1565c0;color:#fff;font:800 13px/20px Archivo,system-ui,sans-serif;text-align:center;border-radius:3px;border:2px solid var(--bg);box-sizing:content-box}
 .leaflet-container{font:14px/1.4 Archivo,system-ui,sans-serif;background:var(--sea)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
 .leaflet-popup-content b{font-weight:800}
@@ -86,6 +87,8 @@ footer a{color:var(--ink)}
 <footer>
 <p class="note" id="note">De gegevens worden elke paar minuten bij NDW opgehaald; deze pagina kijkt elke 2 minuten of er nieuwe zijn. De files zijn berekend uit de NDW-reistijden (trajecten waar je nu minstens anderhalf keer zo lang over doet als normaal). Dat is een eigen berekening, geen officiële filelijst, en kan dus afwijken van de ANWB of de VID.</p>
 <p class="note" id="note-de"></p>
+<p class="note" id="note-be"></p>
+<p class="note" id="note-wal"></p>
 <h2 id="how">Hoe het werkt</h2>
 <ul id="how-list">
 <li>Files: trajecten uit <em>reistijden_meetgegevens</em> (DATEX II v3) met actuele reistijd vs. normale reistijd. Aangrenzende trajecten zijn samengevoegd tot één file; overlappende routes tellen één keer.</li>
@@ -96,7 +99,7 @@ footer a{color:var(--ink)}
 <p id="source">Bron: <a href="https://opendata.ndw.nu/">NDW open data</a>. Kaart: &copy; OpenStreetMap-bijdragers.</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="i18n.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="i18n.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
