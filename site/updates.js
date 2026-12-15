@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-15c', d: '2026-12-15',
+  nl: 'Onderaan de pagina staat nu per land waar de gegevens vandaan komen, en een duidelijke melding dat de gegevens zonder garantie zijn.',
+  en: 'At the bottom of the page you can now see where the data comes from for each country, plus a clear notice that the data comes without guarantee.',
+  de: 'Unten auf der Seite steht jetzt für jedes Land, woher die Daten stammen, und ein deutlicher Hinweis, dass die Daten ohne Gewähr sind.',
+  pl: 'Na dole strony widać teraz, skąd pochodzą dane dla każdego kraju, oraz wyraźną informację, że dane są bez gwarancji.',
+  fr: 'En bas de la page, vous voyez maintenant la provenance des données pour chaque pays, ainsi qu’un avis clair indiquant que les données sont sans garantie.',
+  lt: 'Puslapio apačioje dabar matyti, iš kur gaunami kiekvienos šalies duomenys, ir aiškus pranešimas, kad duomenys teikiami be garantijų.',
+  lv: 'Lapas apakšā tagad redzams, no kurienes nāk katras valsts dati, un skaidrs paziņojums, ka dati tiek sniegti bez garantijas.',
+  et: 'Lehe allosas on nüüd iga riigi kohta näha, kust andmed pärinevad, ja selge teade, et andmed on garantiita.',
+  cs: 'Dole na stránce je nyní u každé země uvedeno, odkud data pocházejí, a jasné upozornění, že data jsou bez záruky.',
+  hu: 'Az oldal alján most országonként látható, honnan származnak az adatok, és egy egyértelmű figyelmeztetés, hogy az adatok garancia nélküliek.',
+  ro: 'În partea de jos a paginii vedeți acum de unde provin datele pentru fiecare țară, plus o notă clară că datele sunt fără garanție.',
+  bg: 'В долната част на страницата вече е посочено откъде идват данните за всяка държава, както и ясно уведомление, че данните са без гаранция.'},
 { id: '2026-12-15b', d: '2026-12-15',
   nl: 'Duitse meldingen nu in je eigen taal: soort afsluiting, soort werk (bijv. nieuwbouw brug), gewichts- en breedtebeperking en korte meldingen zoals "vrachtwagen met pech". Plaats- en projectnamen blijven Duits; bij een omleidingstekst staat een knop om hem te laten vertalen.',
   en: 'German reports now in your own language: type of closure, type of work (e.g. new bridge), weight and width limits and short messages such as "broken-down truck". Place and project names stay in German; diversion texts have a button to translate them.',
