@@ -98,7 +98,7 @@ function computeLive(xmlU, xmlP, now) {
       const com = live.map(r => textOf(one(r.b, 'generalPublicComment'))).find(Boolean) || '';
       const works = planned || recs.some(r => /MaintenanceWorks|ConstructionWorks|Roadworks/.test(r.type));
       const firstWhere = () => live.map(r => where(r.b)).find(Boolean);
-      const ramp = /Rampensperre|Auffahrtsrampe gesperrt|Abfahrtsrampe gesperrt|Auffahrt gesperrt|Abfahrt gesperrt/.test(com);
+      const ramp = /Rampensperre|Auffahrtsrampe gesperrt|Abfahrtsrampe gesperrt|Auffahrt gesperrt|Abfahrt gesperrt|(Auffahrtsrampe|Abfahrtsrampe).*alle Fahrstreifen gesperrt/.test(com);
       const fix = w => { if (w && !w.road) w.road = roadFromCom(com); return w; };
 
       // files
