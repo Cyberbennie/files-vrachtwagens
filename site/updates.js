@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-15e', d: '2026-12-15',
+  nl: 'Frankrijk erbij: files, ongevallen en afsluitingen op de nationale wegen zonder tol (Bison Futé), het rijverbod voor vrachtwagens > 7,5 t en ongeveer 1.400 vrachtwagenparkings. Let op: Franse tolsnelwegen (péage) zitten er niet in.',
+  en: 'France added: traffic jams, accidents and closures on the toll-free national roads (Bison Futé), the driving ban for trucks > 7.5 t and about 1,400 truck parking areas. Note: French toll motorways (péage) are not included.',
+  de: 'Frankreich ist dabei: Staus, Unfälle und Sperrungen auf den mautfreien Nationalstraßen (Bison Futé), das Fahrverbot für Lkw > 7,5 t und etwa 1.400 Lkw-Parkplätze. Achtung: Französische Mautautobahnen (péage) sind nicht enthalten.',
+  pl: 'Dodano Francję: korki, wypadki i zamknięcia na bezpłatnych drogach krajowych (Bison Futé), zakaz ruchu ciężarówek > 7,5 t i około 1400 parkingów dla ciężarówek. Uwaga: francuskie płatne autostrady (péage) nie są uwzględnione.',
+  fr: 'La France est ajoutée : bouchons, accidents et fermetures sur le réseau national non concédé (Bison Futé), l’interdiction de circulation des poids lourds > 7,5 t et environ 1 400 aires poids lourds. Attention : les autoroutes à péage ne sont pas incluses.',
+  lt: 'Pridėta Prancūzija: spūstys, avarijos ir uždarymai nemokamuose nacionaliniuose keliuose (Bison Futé), sunkvežimių > 7,5 t eismo draudimas ir apie 1 400 sunkvežimių aikštelių. Dėmesio: Prancūzijos mokami greitkeliai (péage) neįtraukti.',
+  lv: 'Pievienota Francija: sastrēgumi, avārijas un slēgšanas uz bezmaksas valsts ceļiem (Bison Futé), kravas auto > 7,5 t braukšanas aizliegums un ap 1400 kravas auto stāvvietu. Uzmanību: Francijas maksas automaģistrāles (péage) nav iekļautas.',
+  et: 'Lisatud Prantsusmaa: ummikud, õnnetused ja sulgemised tasuta riigiteedel (Bison Futé), veokite > 7,5 t sõidukeeld ja umbes 1400 veokiparklat. Tähelepanu: Prantsusmaa tasulised kiirteed (péage) ei ole kaasatud.',
+  cs: 'Přidána Francie: kolony, nehody a uzavírky na bezplatných státních silnicích (Bison Futé), zákaz jízdy kamionů > 7,5 t a asi 1 400 parkovišť pro kamiony. Pozor: francouzské placené dálnice (péage) zahrnuty nejsou.',
+  hu: 'Új: Franciaország. Dugók, balesetek és lezárások a díjmentes országos utakon (Bison Futé), a 7,5 t feletti kamionok forgalmi tilalma és kb. 1400 kamionparkoló. Figyelem: a francia fizetős autópályák (péage) nincsenek benne.',
+  ro: 'A fost adăugată Franța: ambuteiaje, accidente și închideri pe drumurile naționale fără taxă (Bison Futé), interdicția de circulație pentru camioane > 7,5 t și circa 1.400 de parcări pentru camioane. Atenție: autostrăzile franceze cu taxă (péage) nu sunt incluse.',
+  bg: 'Добавена е Франция: задръствания, катастрофи и затваряния по безплатните национални пътища (Bison Futé), забраната за камиони > 7,5 т и около 1400 паркинга за камиони. Внимание: френските платени магистрали (péage) не са включени.'},
 { id: '2026-12-15d', d: '2026-12-15',
   nl: 'Vlaamse files en afsluitingen hebben nu bijna altijd een wegnummer, ook op gewestwegen (N-wegen). Snelwegen staan met hun E-nummer.',
   en: 'Flemish traffic jams and closures now almost always show a road number, also on regional roads (N roads). Motorways are shown with their E number.',
