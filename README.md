@@ -43,3 +43,10 @@ GitHub start geplande taken niet betrouwbaar. Op een eigen Ubuntu-server (22.04/
 curl -fsSL https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/deploy/setup.sh | bash
 ```
 Het script installeert Node, Caddy (automatisch https via sslip.io) en twee systemd-timers (data elke 2 min, code elk uur). Logboek: `journalctl -u files-update -n 30`.
+
+## "Nieuw"-knopje (wat is er veranderd)
+Rechtsboven op de site staat een knopje **Nieuw** met een belletje. Klik je erop, dan zie je een lijst met de laatste wijzigingen. De lijst staat in `site/updates.js`.
+- Iets nieuws op de site? Zet een nieuw blok **bovenaan** `UPDATES` in `site/updates.js`, met een nieuwe `id` (datum + letter, bv. `2026-12-16a`) en de tekst per taal (talen zonder tekst tonen de Engelse).
+- Bezoekers die de nieuwste wijziging nog niet gezien hebben, zien een rood bolletje bij het knopje. Na openen verdwijnt het (onthouden in de browser).
+- Wie de site open heeft staan, krijgt binnen 10 minuten na de update een rode balk "De site is bijgewerkt" met een knop om te vernieuwen.
+- Vergeet niet het `?v=` nummer in `site/index.html` op te hogen.
