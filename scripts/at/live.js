@@ -53,7 +53,16 @@ function computeLive(xmlU, xmlP, now) {
     const n = com.match(/(?:bei|im Bereich|nach|vor) ([^,]+?)(?:,|$)/);
     return n ? n[1].replace(/\s*\(km [\d.,]+\)/, '') : '';
   }
-  const nameOf = (w, com) => { const b = between(com); return [b, w.dir ? `(${w.dir})` : ''].filter(Boolean).join(' ') || w.dir; };
+  // de omschrijving is "A2 Süd Autobahn, Graz Richtung Klagenfurt, Rastplatz - Herzogberg Nord, Rampensperre ..."
+  const parts = com => com.split(/,\s*/);
+  const roadFromCom = com => { const m = com.match(/^([AS])\s?0*(\d+)\b/); return m ? m[1] + m[2] : ''; };
+  const dirFromCom = com => { const x = parts(com)[1] || ''; return /Richtung|beide/.test(x) ? x : ''; };
+  const nameOf = (w, com) => {
+    let b = between(com);
+    if (!b) { const x = parts(com)[2] || ''; if (x && !/aufgrund|gesperrt|Stau|Unfall/.test(x) && x.length < 80) b = x.replace(/\s*\(km [\d.,]+\)/, ''); }
+    const dir = w.dir || dirFromCom(com);
+    return [b, dir ? `(${dir})` : ''].filter(Boolean).join(' ') || dir;
+  };
   const lineOf = w => w.pts.length > 1 && dist(w.pts[0], w.pts[1]) > 30 && dist(w.pts[0], w.pts[1]) < 40000 ? w.pts.map(P) : null;
   const midOf = w => w.pts.length > 1 && dist(w.pts[0], w.pts[1]) < 40000 ? [(w.pts[0][0] + w.pts[1][0]) / 2, (w.pts[0][1] + w.pts[1][1]) / 2] : w.pts[0];
 
@@ -89,10 +98,12 @@ function computeLive(xmlU, xmlP, now) {
       const com = live.map(r => textOf(one(r.b, 'generalPublicComment'))).find(Boolean) || '';
       const works = planned || recs.some(r => /MaintenanceWorks|ConstructionWorks|Roadworks/.test(r.type));
       const firstWhere = () => live.map(r => where(r.b)).find(Boolean);
+      const ramp = /Rampensperre|Auffahrtsrampe gesperrt|Abfahrtsrampe gesperrt|Auffahrt gesperrt|Abfahrt gesperrt/.test(com);
+      const fix = w => { if (w && !w.road) w.road = roadFromCom(com); return w; };
 
       // files
       for (const r of live.filter(r => r.type === 'AbnormalTraffic')) {
-        const w = where(r.b); if (!w) { stats.noLocation++; continue; }
+        const w = fix(where(r.b)); if (!w) { stats.noLocation++; continue; }
         const kind = one(r.b, 'abnormalTrafficType');
         const len = +one(r.b, 'queueLength') || w.len;
         const dly = +one(r.b, 'delayTimeValue') || 0;
@@ -106,7 +117,7 @@ function computeLive(xmlU, xmlP, now) {
       // ongeval, pech, obstakel, spookrijder
       const ev = live.find(r => /^(Accident|VehicleObstruction|AnimalPresenceObstruction|GeneralObstruction|EnvironmentalObstruction|InfrastructureDamageObstruction)$/.test(r.type));
       if (ev) {
-        const w = where(ev.b) || firstWhere();
+        const w = fix(where(ev.b) || firstWhere());
         if (w) {
           const vo = one(ev.b, 'vehicleObstructionType');
           const t = ev.type === 'Accident' ? 'Ongeval' : ev.type === 'VehicleObstruction' && vo !== 'vehicleOnWrongCarriageway' ? 'Gestrand voertuig' : 'Obstakel op de weg';
@@ -124,11 +135,11 @@ function computeLive(xmlU, xmlP, now) {
         const rank = x => x.k === 'roadClosed' || x.k === 'closedPermanentlyForTheWinter' ? 3 : x.k === 'carriagewayClosures' || x.open === '0' ? 2
           : /rampClosures|exitClosed|entryClosed/.test(x.k) ? 1.5 : x.k === 'weightRestrictionInOperation' ? 0 : 1;
         const top = cl.slice().sort((a, b) => rank(b) - rank(a))[0];
-        const w = where(top.r.b) || firstWhere();
+        const w = fix(where(top.r.b) || firstWhere());
         if (w) {
           const weight = top.k === 'weightRestrictionInOperation';
           const lorry = weight || LORRY.test(top.r.b) || (LORRY_TXT.test(com) && rank(top) < 3 && /(Lkw|LKW|Schwerverkehr)[^,]*(gesperrt|Fahrverbot|verboten)|Fahrverbot für (Lkw|LKW)/.test(com));
-          const r = rank(top);
+          const r = ramp ? 1.5 : rank(top);
           const sub = weight ? 'Gewichtsbeperking' : r === 1.5 ? 'Op- of afrit dicht' : ['', 'Rijstrook dicht', 'Rijbaan dicht', 'Weg dicht'][Math.floor(r)] || 'Rijstrook dicht';
           inc.push({ cc: 'AT', t: 'Afsluiting', sub, cause: works ? 'Wegwerkzaamheden' : '', com: '', det: com, lorry, st, en,
             p: P(midOf(w)), line: lineOf(w), road: w.road, name: nameOf(w, com), both: false, slip: r === 1.5 });

@@ -3,7 +3,7 @@ let D = {gen:'', files:[], inc:[]};
 // Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH), BE uit data-be.json (Verkeerscentrum Vlaanderen),
 // WAL uit data-wal.json (SPW: alleen vaste gegevens, geen live files; static: true),
 // FR uit data-fr.json (Bison Futé: alleen nationale wegen ZONDER tol; met rijverbod-kalender in .ban),
-// AT uit data-at.json (geen live data: alleen rijverbod in .ban, doseerdag Kufstein in .dose en twee vaste punten; static: true)
+// AT uit data-at.json (ASFINAG: alleen snelwegen A en S; rijverbod in .ban, doseerdag Kufstein in .dose; static: true zolang de sleutels ontbreken)
 const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}, AT: {url:'data-at.json', d:null}};
 // vaste lijsten met vrachtwagenparkings die niet in het land-bestand zitten (één keer laden): [lat, lon, naam, weg, plaatsen, beveiligd]
 const PARKS = {FR: 'parkings-fr.json'};
@@ -81,14 +81,14 @@ function age(){
 // map
 const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], all: [[42.3,-4.8],[55.06,17.16]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
-map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW · Bison Futé · Land Tirol');
+map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW · Bison Futé · ASFINAG · Land Tirol');
 const css = getComputedStyle(document.documentElement);
 const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className: dark ? 'tiles dark' : 'tiles', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 
 // Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/).
-const COUNTRIES = ['NL', 'DE', 'BE', 'FR'];
+const COUNTRIES = ['NL', 'DE', 'BE', 'FR', 'AT'];
 map.createPane('landen').style.zIndex = 250;
 for (const c of COUNTRIES) fetch('landen/' + c + '.json').then(r => r.ok ? r.json() : null).then(rings => {
   if (rings) L.polygon(rings, {pane:'landen', interactive:false, color:'#1565c0', weight:1, opacity:.6, fillColor:'#1e88e5', fillOpacity: dark ? .18 : .14}).addTo(map);
@@ -149,8 +149,8 @@ function addInc(x, grp){
 // vrachtwagenparking (alleen vaste gegevens: aantal plaatsen, geen bezetting)
 function addParking(pk){
   const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}<br><span class="m">${esc(T.park.noLive)}</span>`;
-  // Frankrijk: ~1.400 parkings, daarom lichte rondjes (canvas) in plaats van P-plaatjes
-  if (pk.cc === 'FR') L.circleMarker(pk.p, {radius:5, color: col('--bg'), weight:1.5, fillColor:'#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
+  // Frankrijk (~1.400) en Oostenrijk (~240 parkings): daarom lichte rondjes (canvas) in plaats van P-plaatjes
+  if (pk.cc === 'FR' || pk.cc === 'AT') L.circleMarker(pk.p, {radius:5, color: col('--bg'), weight:1.5, fillColor:'#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
   else L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
 }
 async function loadParks(){
@@ -338,7 +338,7 @@ function applyLang(){
     `${esc(T.cc.BE)}: ${a('https://www.verkeerscentrum.be/', 'Verkeerscentrum Vlaanderen')} (Agentschap Wegen en Verkeer)`,
     `${esc(T.cc.WAL)}: Sources des données : ${a('https://geoportail.wallonie.be/', 'Service public de Wallonie (SPW)')} · <em>Aires autoroutières</em> (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}), <em>Plan hiver routes : tronçons sensibles</em>`,
     `${esc(T.cc.FR)}: ${a('https://www.bison-fute.gouv.fr/', 'Bison Futé')} · ${a('https://transport.data.gouv.fr/', 'transport.data.gouv.fr')} (${a('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')}): <em>Événements routiers sur le réseau routier national non concédé</em>, <em>Aires de stationnement poids lourds</em>`,
-    `${esc(T.cc.AT)}: ${a('https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=42', 'StVO § 42')} (RIS), ${a('https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/lkw-dosierung/', 'Land Tirol')} (<em>Dosierkalender</em>), ${a('https://www.asfinag.at/luegbruecke', 'ASFINAG')} (<em>Fahrkalender Luegbrücke</em>), ${a('https://www.wko.at/transport/fahrverbote', 'WKO')}`,
+    `${esc(T.cc.AT)}: ${a('https://contentportal.asfinag.at/data', 'ASFINAG')} (${a('https://contentportal.asfinag.at/assets/licenses/cc-by-40-asf/de/cc-by-40-asf.html', 'CC BY 4.0 ASFINAG')}): <em>Verkehrsmeldungen zu ungeplanten und sicherheitsrelevanten Ereignissen</em>, <em>Verkehrsmeldungen zu geplanten Ereignissen</em>, <em>Rest-, Commuting and Truck Parking Areas</em> · ${a('https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=42', 'StVO § 42')} (RIS), ${a('https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/lkw-dosierung/', 'Land Tirol')} (<em>Dosierkalender</em>), ${a('https://www.asfinag.at/luegbruecke', 'ASFINAG')} (<em>Fahrkalender Luegbrücke</em>), ${a('https://www.wko.at/transport/fahrverbote', 'WKO')}`,
     `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`,
     `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`
   ].map(x => `<li>${x}</li>`).join('');
