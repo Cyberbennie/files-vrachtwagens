@@ -506,3 +506,34 @@ for (const l in add) {
   L.words['Winterverbod mogelijk'] = a.word;
 }
 })();
+
+// Bronvermelding per land en disclaimer (onderaan de pagina)
+(() => {
+const add = {
+  nl: {srcH: 'Bronnen', srcMap: 'Kaart', srcGeo: 'Wegnummers en plaatsen in België',
+    disclaimer: 'Zonder garantie: de gegevens komen van de bronnen hieronder en uit eigen berekeningen. Ze kunnen onvolledig, onjuist of verouderd zijn. Gebruik deze site als hulpmiddel en volg altijd de verkeersborden en aanwijzingen op de weg. Wij en de bronhouders zijn niet aansprakelijk voor schade door het gebruik van deze gegevens.'},
+  en: {srcH: 'Sources', srcMap: 'Map', srcGeo: 'Road numbers and places in Belgium',
+    disclaimer: 'No guarantee: the data comes from the sources below and from our own calculations. It may be incomplete, wrong or out of date. Use this site as an aid and always follow road signs and instructions on the road. We and the data providers are not liable for any damage resulting from the use of this data.'},
+  de: {srcH: 'Quellen', srcMap: 'Karte', srcGeo: 'Straßennummern und Orte in Belgien',
+    disclaimer: 'Ohne Gewähr: Die Daten stammen aus den unten genannten Quellen und aus eigenen Berechnungen. Sie können unvollständig, falsch oder veraltet sein. Nutzen Sie diese Seite als Hilfsmittel und beachten Sie immer die Verkehrszeichen und Anweisungen vor Ort. Wir und die Datenanbieter haften nicht für Schäden durch die Nutzung dieser Daten.'},
+  pl: {srcH: 'Źródła', srcMap: 'Mapa', srcGeo: 'Numery dróg i miejscowości w Belgii',
+    disclaimer: 'Bez gwarancji: dane pochodzą z poniższych źródeł i z naszych własnych obliczeń. Mogą być niepełne, błędne lub nieaktualne. Traktuj tę stronę jako pomoc i zawsze stosuj się do znaków drogowych i poleceń na drodze. Ani my, ani dostawcy danych nie odpowiadamy za szkody wynikające z korzystania z tych danych.'},
+  fr: {srcH: 'Sources', srcMap: 'Carte', srcGeo: 'Numéros de route et localités en Belgique',
+    disclaimer: 'Sans garantie : les données proviennent des sources ci-dessous et de nos propres calculs. Elles peuvent être incomplètes, erronées ou dépassées. Utilisez ce site comme une aide et respectez toujours la signalisation et les instructions sur la route. Ni nous ni les fournisseurs de données ne sommes responsables des dommages résultant de l’utilisation de ces données.'},
+  lt: {srcH: 'Šaltiniai', srcMap: 'Žemėlapis', srcGeo: 'Kelių numeriai ir vietovės Belgijoje',
+    disclaimer: 'Be garantijų: duomenys gaunami iš toliau nurodytų šaltinių ir mūsų pačių skaičiavimų. Jie gali būti neišsamūs, klaidingi arba pasenę. Naudokite šią svetainę kaip pagalbinę priemonę ir visada laikykitės kelio ženklų bei nurodymų kelyje. Nei mes, nei duomenų teikėjai neatsakome už žalą, atsiradusią naudojant šiuos duomenis.'},
+  lv: {srcH: 'Avoti', srcMap: 'Karte', srcGeo: 'Ceļu numuri un vietas Beļģijā',
+    disclaimer: 'Bez garantijas: dati nāk no tālāk minētajiem avotiem un mūsu pašu aprēķiniem. Tie var būt nepilnīgi, kļūdaini vai novecojuši. Izmantojiet šo vietni kā palīglīdzekli un vienmēr ievērojiet ceļa zīmes un norādījumus uz ceļa. Ne mēs, ne datu sniedzēji neatbildam par zaudējumiem, kas radušies, izmantojot šos datus.'},
+  et: {srcH: 'Allikad', srcMap: 'Kaart', srcGeo: 'Teenumbrid ja kohad Belgias',
+    disclaimer: 'Garantiita: andmed pärinevad allpool toodud allikatest ja meie enda arvutustest. Need võivad olla puudulikud, valed või aegunud. Kasuta seda saiti abivahendina ja järgi alati liiklusmärke ning juhiseid teel. Meie ega andmete pakkujad ei vastuta kahju eest, mis tuleneb nende andmete kasutamisest.'},
+  cs: {srcH: 'Zdroje', srcMap: 'Mapa', srcGeo: 'Čísla silnic a místa v Belgii',
+    disclaimer: 'Bez záruky: data pocházejí z níže uvedených zdrojů a z našich vlastních výpočtů. Mohou být neúplná, chybná nebo zastaralá. Používejte tento web jako pomůcku a vždy se řiďte dopravními značkami a pokyny na silnici. My ani poskytovatelé dat neodpovídáme za škody vzniklé použitím těchto dat.'},
+  hu: {srcH: 'Források', srcMap: 'Térkép', srcGeo: 'Útszámok és helyek Belgiumban',
+    disclaimer: 'Garancia nélkül: az adatok az alábbi forrásokból és saját számításainkból származnak. Lehetnek hiányosak, hibásak vagy elavultak. Használja ezt az oldalt segítségként, és mindig kövesse a közúti jelzéseket és az utasításokat. Sem mi, sem az adatszolgáltatók nem felelünk az adatok használatából eredő károkért.'},
+  ro: {srcH: 'Surse', srcMap: 'Hartă', srcGeo: 'Numere de drum și localități în Belgia',
+    disclaimer: 'Fără garanție: datele provin din sursele de mai jos și din calculele noastre. Pot fi incomplete, greșite sau depășite. Folosiți acest site ca ajutor și respectați întotdeauna indicatoarele și instrucțiunile de pe drum. Nici noi, nici furnizorii de date nu răspundem pentru daunele rezultate din utilizarea acestor date.'},
+  bg: {srcH: 'Източници', srcMap: 'Карта', srcGeo: 'Номера на пътища и места в Белгия',
+    disclaimer: 'Без гаранция: данните идват от посочените по-долу източници и от наши собствени изчисления. Те може да са непълни, грешни или остарели. Използвайте сайта като помощно средство и винаги спазвайте пътните знаци и указанията на пътя. Нито ние, нито доставчиците на данни носим отговорност за щети от използването на тези данни.'}
+};
+for (const l in add) if (window.I18N[l]) Object.assign(window.I18N[l], add[l]);
+})();
