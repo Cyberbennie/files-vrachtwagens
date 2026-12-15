@@ -2,8 +2,9 @@
 let D = {gen:'', files:[], inc:[]};
 // Gegevens per land: NL uit data-nl.json (NDW), DE uit data-de.json (Autobahn GmbH), BE uit data-be.json (Verkeerscentrum Vlaanderen),
 // WAL uit data-wal.json (SPW: alleen vaste gegevens, geen live files; static: true),
-// FR uit data-fr.json (Bison Futé: alleen nationale wegen ZONDER tol; met rijverbod-kalender in .ban)
-const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}};
+// FR uit data-fr.json (Bison Futé: alleen nationale wegen ZONDER tol; met rijverbod-kalender in .ban),
+// AT uit data-at.json (ASFINAG: alleen snelwegen A en S; rijverbod in .ban, doseerdag Kufstein in .dose; static: true zolang de sleutels ontbreken)
+const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}, AT: {url:'data-at.json', d:null}};
 // vaste lijsten met vrachtwagenparkings die niet in het land-bestand zitten (één keer laden): [lat, lon, naam, weg, plaatsen, beveiligd]
 const PARKS = {FR: 'parkings-fr.json'};
 let extraParks = [];
@@ -73,21 +74,21 @@ function age(){
     if (!first || d.gen < first) first = d.gen;
     parts.push(`${esc(T.cc[c])}: <strong>${esc(fmtT(d.gen))}</strong> (${esc(min <= 1 ? T.now : T.ago(min))})${min > 30 ? ` <span class="tag">${esc(T.old)}</span>` : ''}`);
   }
-  if (!parts.length) { el.innerHTML = `${esc(T.noLiveWAL)}`; return; }
+  if (!parts.length) { el.innerHTML = `${esc(cc === 'AT' ? T.at.noLive : T.noLiveWAL)}`; return; }
   el.innerHTML = `${esc(T.stand)} ${esc(fmtD(first || D.gen))} · ${parts.join(' · ')} · ${esc(T.counts(groups.lorry.filter(x => !x.info).length, groups.dicht.length))}`;
 }
 
 // map
-const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], all: [[42.3,-4.8],[55.06,15.04]]};
+const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], all: [[42.3,-4.8],[55.06,17.16]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
-map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW · Bison Futé');
+map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW · Bison Futé · ASFINAG · Land Tirol');
 const css = getComputedStyle(document.documentElement);
 const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className: dark ? 'tiles dark' : 'tiles', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 
 // Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/).
-const COUNTRIES = ['NL', 'DE', 'BE', 'FR'];
+const COUNTRIES = ['NL', 'DE', 'BE', 'FR', 'AT'];
 map.createPane('landen').style.zIndex = 250;
 for (const c of COUNTRIES) fetch('landen/' + c + '.json').then(r => r.ok ? r.json() : null).then(rings => {
   if (rings) L.polygon(rings, {pane:'landen', interactive:false, color:'#1565c0', weight:1, opacity:.6, fillColor:'#1e88e5', fillOpacity: dark ? .18 : .14}).addTo(map);
@@ -117,7 +118,9 @@ function incHtml(x){
   if (x.proj && T.md) parts.push(`<span class="m">${esc(T.md.proj)} ${esc(x.proj)}</span>`);
   if (x.both) parts.push(esc(T.both));
   if (x.slip) parts.push(esc(T.slip));
-  if (x.info) parts.push(esc(T.winterInfo));
+  if (x.info === 'dose') parts.push(esc(fmtD(x.st) + ', ' + T.at.doseShort), esc(T.at.info.dose));
+  else if (x.info === 'lueg') parts.push(esc(T.at.info.lueg), `<a href="https://www.asfinag.at/luegbruecke" target="_blank" rel="noopener">asfinag.at/luegbruecke ↗</a>`);
+  else if (x.info) parts.push(esc(T.winterInfo));
   else parts.push(esc(T.since) + ' ' + esc(x.st ? fmtDT(x.st) : T.unknown) + (x.en ? ' ' + esc(T.until) + ' ' + esc(fmtDT(x.en)) : ''));
   return parts.join('<br>');
 }
@@ -143,11 +146,13 @@ function addInc(x, grp){
   byKey[x.k] = g;
 }
 
-// vrachtwagenparking (alleen vaste gegevens: aantal plaatsen, geen bezetting)
+// vrachtwagenparking: aantal plaatsen, en in Oostenrijk ook de live bezetting (pk.live)
 function addParking(pk){
-  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}<br><span class="m">${esc(T.park.noLive)}</span>`;
-  // Frankrijk: ~1.400 parkings, daarom lichte rondjes (canvas) in plaats van P-plaatjes
-  if (pk.cc === 'FR') L.circleMarker(pk.p, {radius:5, color: col('--bg'), weight:1.5, fillColor:'#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
+  const lv = pk.live, ta = T.at && T.at.park;
+  const liveTxt = lv && ta ? `<br><strong${lv.full || lv.closed ? ` style="color:${RED}"` : ''}>${esc(lv.closed ? ta.closed : [lv.full ? ta.full : '', lv.free != null ? ta.free(lv.free, pk.pl) : ''].filter(Boolean).join(' · '))}</strong><br><span class="m">${esc(ta.at(fmtT(lv.t)))}</span>` : `<br><span class="m">${esc(T.park.noLive)}</span>`;
+  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(T.park.title)}<br>${esc(T.park.pl(pk.pl))}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}${liveTxt}`;
+  // Frankrijk (~1.400) en Oostenrijk (~240 parkings): daarom lichte rondjes (canvas) in plaats van P-plaatjes; vol of dicht = rood
+  if (pk.cc === 'FR' || pk.cc === 'AT') L.circleMarker(pk.p, {radius: lv ? 6 : 5, color: col('--bg'), weight:1.5, fillColor: lv && (lv.full || lv.closed) ? RED : '#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
   else L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
 }
 async function loadParks(){
@@ -158,17 +163,34 @@ async function loadParks(){
   } catch(e) {}
   if (D.gen && tab === 'lorry') render();
 }
-// Frankrijk: rijverbod voor vrachtwagens > 7,5 t (weekend/feestdagen en extra zaterdagen), alleen als Frankrijk in beeld is
+// Rijverboden voor vrachtwagens boven de lijst, alleen voor landen die in beeld zijn:
+// Frankrijk > 7,5 t (weekend/feestdagen en extra zaterdagen), Oostenrijk > 7,5 t (weekend/feestdagen, nacht, doseren Kufstein)
 function showBan(){
   const el = document.getElementById('ban');
-  const b = SRC.FR.d && SRC.FR.d.ban;
-  if (!b || !T.ban || !(cc === 'all' || cc === 'FR')) { el.hidden = true; return; }
   const day = iso => new Date(iso).toLocaleString(T.locale, {...tz, weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
-  const kind = p => p.k === 'ara' ? ' (' + T.ban.ara + ')' : p.k === 'summer' ? ' (' + T.ban.summer + ')' : '';
-  const parts = (b.now || []).map(p => `<strong>${esc(T.ban.now(day(p.en)))}</strong>${esc(kind(p))}`);
-  if (b.next) parts.push(esc(T.ban.next(day(b.next.st), day(b.next.en)) + kind(b.next)));
-  el.innerHTML = `<b>${esc(T.ban.title)}</b> ${parts.join(' · ')}<br><span class="toll">${esc(T.ban.toll)}</span>`;
-  el.classList.toggle('on', !!(b.now && b.now.length));
+  const lines = [];
+  let on = false;
+  const fr = SRC.FR.d && SRC.FR.d.ban;
+  if (fr && T.ban && (cc === 'all' || cc === 'FR')) {
+    const kind = p => p.k === 'ara' ? ' (' + T.ban.ara + ')' : p.k === 'summer' ? ' (' + T.ban.summer + ')' : '';
+    const parts = (fr.now || []).map(p => `<strong>${esc(T.ban.now(day(p.en)))}</strong>${esc(kind(p))}`);
+    if (fr.next) parts.push(esc(T.ban.next(day(fr.next.st), day(fr.next.en)) + kind(fr.next)));
+    lines.push(`<b>${esc(T.ban.title)}</b> ${parts.join(' · ')}`, `<span class="toll">${esc(T.ban.toll)}</span>`);
+    on = on || !!(fr.now && fr.now.length);
+  }
+  const atD = SRC.AT.d, at = atD && atD.ban;
+  if (at && T.at && (cc === 'all' || cc === 'AT')) {
+    const B = T.at.ban, kind = p => p.k === 'hol' ? ' (' + B.hol + ')' : '';
+    const parts = (at.now || []).map(p => `<strong>${esc(B.now(day(p.en)))}</strong>${esc(kind(p))}`);
+    if (at.next) parts.push(esc(B.next(day(at.next.st), day(at.next.en)) + kind(at.next)));
+    lines.push(`<b>${esc(B.title)}</b> ${parts.join(' · ')}`);
+    if (atD.dose) lines.push(atD.dose.today ? `<strong>${esc(B.dose('', true))}</strong>` : esc(B.dose(day(atD.dose.st), false)));
+    if (cc === 'AT') lines.push(esc(B.night), esc(B.tirol));
+    on = on || !!(at.now && at.now.length) || !!(atD.dose && atD.dose.today);
+  }
+  if (!lines.length) { el.hidden = true; return; }
+  el.innerHTML = lines.join('<br>');
+  el.classList.toggle('on', on);
   el.hidden = false;
 }
 
@@ -182,7 +204,7 @@ function rowFile(f){
   return `<li tabindex="0" data-k="${f.k}"><div class="big${min>=5?' hot':''}">${f.est ? '≈' : '+'}${min}<small>min</small></div><div class="t">${roadTag(f.road)}${esc(clean(placeName(f)))}</div><div class="m">${km(f.len)} km · ${esc(extra)}</div></li>`;
 }
 function rowInc(x){
-  const since = x.info ? T.winterShort : x.st ? T.sinceShort + ' ' + fmtDT(x.st) : '';
+  const since = x.info === 'dose' ? T.at.doseShort : x.info === 'lueg' ? T.at.luegShort : x.info ? T.winterShort : x.st ? T.sinceShort + ' ' + fmtDT(x.st) : '';
   const until = x.en ? T.until + ' ' + fmtDT(x.en) : '';
   return `<li tabindex="0" data-k="${x.k}"><div class="big" style="font-size:15px">${esc(x.st ? fmtT(x.st) : '')}<small>${esc(x.st ? new Date(x.st).toLocaleDateString(T.locale,{...tz,day:'numeric',month:'short'}) : '')}</small></div><div class="t">${roadTag(x.road)}${esc(w(x.sub || x.t))}</div>${x.name ? `<div class="m">${esc(placeName(x))}</div>` : ''}<div class="m">${esc([x.both ? T.bothShort : '', tw(x.cause), ...extras(x), tw(x.com), x.slip ? T.slipShort : ''].filter(Boolean).join(' · '))}</div><div class="m">${esc([since, until].filter(Boolean).join(' '))}</div></li>`;
 }
@@ -198,7 +220,7 @@ function render(){
   // vrachtwagenparkings (Wallonië, Frankrijk) op de kaart bij het tabblad Vrachtwagen
   if (tab === 'lorry') for (const pk of (D.parkings || []).concat(extraParks)) if (cc === 'all' || cc === pk.cc) addParking(pk);
   showBan();
-  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(cc === 'WAL' && tab !== 'lorry' ? T.noLiveWAL : T.empty)}</p>`;
+  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(tab !== 'lorry' && cc === 'WAL' ? T.noLiveWAL : tab !== 'lorry' && cc === 'AT' ? T.at.noLive : T.empty)}</p>`;
   const s = document.getElementById('sum');
   if (tab === 'files') s.textContent = T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
   else s.textContent = T.newest;
@@ -304,6 +326,7 @@ function applyLang(){
   document.getElementById('note-be').textContent = T.noteBE;
   document.getElementById('note-wal').textContent = T.noteWAL;
   document.getElementById('note-fr').textContent = T.noteFR;
+  document.getElementById('note-at').textContent = T.noteAT;
   document.getElementById('note').textContent = T.note;
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
@@ -317,6 +340,7 @@ function applyLang(){
     `${esc(T.cc.BE)}: ${a('https://www.verkeerscentrum.be/', 'Verkeerscentrum Vlaanderen')} (Agentschap Wegen en Verkeer)`,
     `${esc(T.cc.WAL)}: Sources des données : ${a('https://geoportail.wallonie.be/', 'Service public de Wallonie (SPW)')} · <em>Aires autoroutières</em> (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}), <em>Plan hiver routes : tronçons sensibles</em>`,
     `${esc(T.cc.FR)}: ${a('https://www.bison-fute.gouv.fr/', 'Bison Futé')} · ${a('https://transport.data.gouv.fr/', 'transport.data.gouv.fr')} (${a('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')}): <em>Événements routiers sur le réseau routier national non concédé</em>, <em>Aires de stationnement poids lourds</em>`,
+    `${esc(T.cc.AT)}: ${a('https://contentportal.asfinag.at/data', 'ASFINAG')} (${a('https://contentportal.asfinag.at/assets/licenses/cc-by-40-asf/de/cc-by-40-asf.html', 'CC BY 4.0 ASFINAG')}): <em>Verkehrsmeldungen zu ungeplanten und sicherheitsrelevanten Ereignissen</em>, <em>Verkehrsmeldungen zu geplanten Ereignissen</em>, <em>Rest-, Commuting and Truck Parking Areas</em> · ${a('https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=42', 'StVO § 42')} (RIS), ${a('https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/lkw-dosierung/', 'Land Tirol')} (<em>Dosierkalender</em>), ${a('https://www.asfinag.at/luegbruecke', 'ASFINAG')} (<em>Fahrkalender Luegbrücke</em>), ${a('https://www.wko.at/transport/fahrverbote', 'WKO')}`,
     `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`,
     `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`
   ].map(x => `<li>${x}</li>`).join('');
