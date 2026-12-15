@@ -198,6 +198,49 @@ ccSel.addEventListener('change', () => {
   map.fitBounds(BOUNDS[cc]);
   if (D.gen) { makeGroups(); render(); }
 });
+// "Nieuw"-knopje: rood bolletje zolang de bezoeker de nieuwste wijziging (bovenaan in updates.js) nog niet gezien heeft
+const UPD = window.UPDATES || [], NEWEST = UPD.length ? UPD[0].id : '';
+const updBtn = document.getElementById('upd'), updDlg = document.getElementById('upd-d');
+let seen = '';
+try { seen = localStorage.getItem('fw-seen') || ''; } catch(e) {}
+let prevSeen = seen;
+function updLang(){
+  const U = UPD_T[lang] || UPD_T.en;
+  document.getElementById('upd-l').textContent = U.btn;
+  updBtn.classList.toggle('new', !!NEWEST && seen !== NEWEST);
+  updBtn.setAttribute('aria-label', U.title + (updBtn.classList.contains('new') ? ' (' + U.unseen + ')' : ''));
+  document.getElementById('upd-h').textContent = U.title;
+  document.getElementById('upd-close').textContent = U.close;
+  document.getElementById('upd-bar-t').textContent = U.bar;
+  document.getElementById('upd-reload').textContent = U.reload;
+  // nieuw sinds het vorige bezoek: datum in rood
+  let fresh = true;
+  document.getElementById('upd-list').innerHTML = UPD.map(u => {
+    if (u.id === prevSeen) fresh = false;
+    const d = new Date(u.d + 'T12:00:00Z').toLocaleDateString(T.locale, {...tz, day:'numeric', month:'long', year:'numeric'});
+    return `<li${fresh && prevSeen ? ' class="fresh"' : ''}><time datetime="${esc(u.d)}">${esc(d)}</time>${esc(u[lang] || u.en || u.nl)}</li>`;
+  }).join('');
+}
+updBtn.addEventListener('click', () => {
+  if (updDlg.showModal) updDlg.showModal(); else updDlg.setAttribute('open', '');
+  seen = NEWEST;
+  try { localStorage.setItem('fw-seen', seen); } catch(e) {}
+  updBtn.classList.remove('new');
+  updBtn.setAttribute('aria-label', (UPD_T[lang] || UPD_T.en).title);
+});
+updDlg.addEventListener('close', () => { prevSeen = seen; updLang(); });
+updDlg.addEventListener('click', e => { if (e.target === updDlg) updDlg.close(); });
+document.getElementById('upd-reload').addEventListener('click', () => location.reload());
+// Nieuwe versie terwijl de pagina open staat? Elke 10 minuten kijken of er bovenaan updates.js een nieuwe id staat.
+async function checkVersion(){
+  try {
+    const r = await fetch('updates.js?t=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) return;
+    const m = (await r.text()).match(/id:\s*'([^']+)'/);
+    if (m && NEWEST && m[1] !== NEWEST) document.getElementById('upd-bar').classList.add('on');
+  } catch(e) {}
+}
+setInterval(checkVersion, 600000);
 // taal: vaste teksten en taalkeuze
 const sel = document.getElementById('lang');
 sel.innerHTML = LANGS.map(c => `<option value="${c}" lang="${c}">${esc(I18N[c].name)}</option>`).join('');
@@ -221,6 +264,7 @@ function applyLang(){
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
   document.getElementById('source').innerHTML = T.source + ' ' + T.sourceDE + ' ' + T.sourceBE + ' ' + T.sourceWAL;
+  updLang();
   if (D.gen) { makeGroups(); render(); } else document.getElementById('when').textContent = T.loading;
 }
 sel.addEventListener('change', () => {
