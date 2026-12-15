@@ -131,7 +131,9 @@ function computeLive(xmlU, xmlP, now) {
         .map(r => ({ r, k: one(r.b, 'roadOrCarriagewayOrLaneManagementType') || one(r.b, 'generalNetworkManagementType'), open: one(r.b, 'numberOfOperationalLanes') }))
         .filter(x => /^(roadClosed|carriagewayClosures|laneClosures|singleAlternateLineTraffic|doNotUseSpecifiedLanesOrCarriageways|closedPermanentlyForTheWinter|weightRestrictionInOperation|rampClosures|exitClosed|entryClosed|useOfSpecifiedLanesOrCarriagewaysAllowed|narrowLanes)$/.test(x.k)
           || (x.r.type === 'GeneralNetworkManagement' && (LORRY.test(x.r.b) || LORRY_TXT.test(com))));
-      if (cl.length) {
+      // alleen de vluchtstrook (Pannenstreifen) dicht: geen afsluiting voor het verkeer
+      const shoulderOnly = /Pannenstreifen gesperrt/.test(com) && !/Fahrstreifen|Fahrbahn|Totalsperre|Rampensperre|Tunnel|gesperrt[^,]*Richtung/.test(com.replace(/Pannenstreifen gesperrt/, ''));
+      if (cl.length && !shoulderOnly) {
         const rank = x => x.k === 'roadClosed' || x.k === 'closedPermanentlyForTheWinter' ? 3 : x.k === 'carriagewayClosures' || x.open === '0' ? 2
           : /rampClosures|exitClosed|entryClosed/.test(x.k) ? 1.5 : x.k === 'weightRestrictionInOperation' ? 0 : 1;
         const top = cl.slice().sort((a, b) => rank(b) - rank(a))[0];
