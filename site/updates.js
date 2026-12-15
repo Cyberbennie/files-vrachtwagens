@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-15f', d: '2026-12-15',
+  nl: 'Oostenrijk erbij, voorlopig alleen de rijverboden: weekend en feestdagen (> 7,5 t), het nachtrijverbod, de doseerdagen bij Kufstein (A12) en de Luegbrücke op de Brenner. Live files voor Oostenrijk hebben we nog niet.',
+  en: 'Austria added, for now only the driving bans: weekends and public holidays (> 7.5 t), the night ban, the truck metering days at Kufstein (A12) and the Lueg bridge on the Brenner. We do not have live traffic jams for Austria yet.',
+  de: 'Österreich ist dabei, vorerst nur die Fahrverbote: Wochenende und Feiertage (> 7,5 t), das Nachtfahrverbot, die Dosiertage bei Kufstein (A12) und die Luegbrücke am Brenner. Live-Staus für Österreich haben wir noch nicht.',
+  pl: 'Dodano Austrię, na razie tylko zakazy ruchu: weekendy i święta (> 7,5 t), zakaz nocny, dni dozowania w Kufstein (A12) i most Luegbrücke na Brennerze. Bieżących korków dla Austrii jeszcze nie mamy.',
+  fr: 'L’Autriche est ajoutée, pour l’instant seulement les interdictions : week-ends et jours fériés (> 7,5 t), l’interdiction de nuit, les jours de régulation à Kufstein (A12) et le pont Luegbrücke sur le Brenner. Pas encore de bouchons en direct pour l’Autriche.',
+  lt: 'Pridėta Austrija, kol kas tik eismo draudimai: savaitgaliai ir šventės (> 7,5 t), naktinis draudimas, dozavimo dienos ties Kufsteinu (A12) ir Luegbrücke tiltas Brenneryje. Tiesioginių Austrijos spūsčių dar neturime.',
+  lv: 'Pievienota Austrija, pagaidām tikai braukšanas aizliegumi: nedēļas nogales un svētku dienas (> 7,5 t), nakts aizliegums, dozēšanas dienas pie Kufšteinas (A12) un Luegbrücke tilts Brennerā. Tiešsaistes sastrēgumu Austrijai vēl nav.',
+  et: 'Lisatud Austria, esialgu ainult sõidukeelud: nädalavahetused ja pühad (> 7,5 t), öine keeld, doseerimispäevad Kufsteini juures (A12) ja Luegbrücke sild Brenneril. Reaalajas ummikuid Austria kohta veel pole.',
+  cs: 'Přidáno Rakousko, zatím jen zákazy jízdy: víkendy a svátky (> 7,5 t), noční zákaz, dny dávkování u Kufsteinu (A12) a most Luegbrücke na Brenneru. Aktuální kolony pro Rakousko zatím nemáme.',
+  hu: 'Új: Ausztria, egyelőre csak a tilalmak. Hétvégék és ünnepnapok (> 7,5 t), éjszakai tilalom, a kufsteini adagolási napok (A12) és a brenneri Luegbrücke híd. Élő dugóadatunk Ausztriáról még nincs.',
+  ro: 'A fost adăugată Austria, deocamdată doar interdicțiile: weekend și sărbători (> 7,5 t), interdicția de noapte, zilele de dozare la Kufstein (A12) și podul Luegbrücke de pe Brenner. Nu avem încă ambuteiaje în timp real pentru Austria.',
+  bg: 'Добавена е Австрия, засега само забраните: уикенди и празници (> 7,5 т), нощната забрана, дните за дозиране при Куфщайн (A12) и мостът Luegbrücke на Бренер. Задръствания в реално време за Австрия още нямаме.'},
 { id: '2026-12-15e', d: '2026-12-15',
   nl: 'Frankrijk erbij: files, ongevallen en afsluitingen op de nationale wegen zonder tol (Bison Futé), het rijverbod voor vrachtwagens > 7,5 t en ongeveer 1.400 vrachtwagenparkings. Let op: Franse tolsnelwegen (péage) zitten er niet in.',
   en: 'France added: traffic jams, accidents and closures on the toll-free national roads (Bison Futé), the driving ban for trucks > 7.5 t and about 1,400 truck parking areas. Note: French toll motorways (péage) are not included.',
