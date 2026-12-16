@@ -241,6 +241,7 @@ function parkingStatusLU(xml) {
 }
 
 // ---------- rijverbod > 7,5 t (règlement grand-ducal du 19 juillet 1997) ----------
+// (geldende tekst: legilux.public.lu/eli/etat/leg/rgd/1997/07/19/n2/consolide/20241223, nagekeken 16-12-2026)
 // Doorgaand vrachtverkeer > 7,5 t op alle openbare wegen in Luxemburg:
 //  - van België of Duitsland naar Frankrijk: za en dag voor feestdag 21:30 tot zo/feestdag 21:45
 //  - van België of Frankrijk naar Duitsland: za en dag voor feestdag 23:30 tot zo/feestdag 21:45

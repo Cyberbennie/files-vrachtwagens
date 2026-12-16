@@ -69,6 +69,7 @@ li:hover{background:var(--soft)}
 .ban{margin:0;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--grey)}
 .ban b{color:var(--ink)}.ban.on{background:var(--red);color:#fff}.ban.on b,.ban.on strong{color:#fff}
 .ban .toll{font-weight:600;color:var(--ink)}.ban.on .toll{color:#fff}
+.ban .exc{margin-top:6px}.ban .exc summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px;display:list-item}.ban.on .exc summary,.ban.on .exc a{color:#fff}.ban .exc ul{margin:4px 0 6px;padding-left:20px}.ban .exc li{display:list-item;border:0;padding:1px 0;cursor:auto}.ban .exc li:hover{background:none}.ban .exc a{color:var(--ink)}
 .note{background:var(--soft);border-left:4px solid var(--red);padding:10px 14px;font-size:14px;margin:0}
 footer{max-width:1600px;margin:0 auto;padding:18px 16px 28px;font-size:14px;color:var(--grey);display:grid;gap:8px;border-top:1px solid var(--line)}
 footer h2{font-size:17px;color:var(--ink);margin:6px 0 0}
@@ -108,7 +109,7 @@ footer a{color:var(--ink)}
 <button role="tab" id="t-lorry" aria-selected="false"><b id="l-lorry" style="font-weight:inherit">Vrachtwagen</b><span id="c-lorry"></span></button>
 </nav>
 <div class="tools"><label class="cc"><span id="cc-l">Land</span><select id="cc"></select></label><label><input type="checkbox" id="hw"> <span id="hw-l">Alleen A- en N-wegen</span></label><span id="sum"></span></div>
-<p class="ban" id="ban" hidden></p>
+<div class="ban" id="ban" hidden></div>
 <ul id="list"></ul>
 </aside>
 </main>
@@ -133,9 +134,9 @@ footer a{color:var(--ink)}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <dialog id="upd-d" aria-labelledby="upd-h"><h2 id="upd-h"></h2><ol id="upd-list"></ol><form method="dialog"><button id="upd-close"></button></form></dialog>
-<script src="i18n.js?v=13"></script>
-<script src="meldingen.js?v=13"></script>
-<script src="updates.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
+<script src="meldingen.js?v=14"></script>
+<script src="updates.js?v=14"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
