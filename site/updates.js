@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-16b', d: '2026-12-16',
+  nl: 'Luxemburg: onder het rijverbod staat nu een uitklapbare lijst met uitzonderingen (wat mag wel tijdens het verbod), met een link naar de wettekst.',
+  en: 'Luxembourg: below the driving ban there is now an expandable list of exemptions (what is allowed during the ban), with a link to the legal text.',
+  de: 'Luxemburg: Unter dem Fahrverbot gibt es jetzt eine aufklappbare Liste der Ausnahmen (was während des Verbots erlaubt ist), mit Link zum Gesetzestext.',
+  pl: 'Luksemburg: pod zakazem ruchu jest teraz rozwijana lista wyjątków (co jest dozwolone w czasie zakazu) z linkiem do tekstu przepisów.',
+  fr: 'Luxembourg : sous l’interdiction de circulation, une liste dépliable des dérogations (ce qui est permis pendant l’interdiction), avec un lien vers le texte légal.',
+  lt: 'Liuksemburgas: po eismo draudimu dabar yra išskleidžiamas išimčių sąrašas (kas leidžiama draudimo metu) su nuoroda į teisės aktą.',
+  lv: 'Luksemburga: zem braukšanas aizlieguma tagad ir izvēršams izņēmumu saraksts (kas atļauts aizlieguma laikā) ar saiti uz tiesību aktu.',
+  et: 'Luksemburg: sõidukeelu all on nüüd lahtikäiv erandite loend (mis on keelu ajal lubatud) koos lingiga õigusaktile.',
+  cs: 'Lucembursko: pod zákazem jízdy je nyní rozbalovací seznam výjimek (co je během zákazu povoleno) s odkazem na znění předpisu.',
+  hu: 'Luxemburg: a forgalmi tilalom alatt most lenyitható lista mutatja a kivételeket (mi szabad a tilalom alatt), a jogszabály linkjével.',
+  ro: 'Luxemburg: sub interdicția de circulație există acum o listă extensibilă cu excepțiile (ce este permis în timpul interdicției), cu link către textul legal.',
+  bg: 'Люксембург: под забраната за движение вече има разгъващ се списък с изключенията (какво е разрешено по време на забраната) с връзка към нормативния текст.' },
 { id: '2026-12-16a', d: '2026-12-16',
   nl: 'Luxemburg erbij: ongevallen, afsluitingen en wegwerkzaamheden op de Luxemburgse snelwegen (CITA), files berekend uit de snelheid op ongeveer 250 meetpunten, 6 vrachtwagenparkings (bij Berchem live hoeveel plaatsen vrij zijn) en het rijverbod op zon- en feestdagen voor doorgaande vrachtwagens > 7,5 t.',
   en: 'Luxembourg added: accidents, closures and roadworks on the Luxembourg motorways (CITA), traffic jams calculated from the speed at about 250 measuring points, 6 truck parking areas (live free spaces at Berchem) and the Sunday and public holiday ban for transit trucks > 7.5 t.',

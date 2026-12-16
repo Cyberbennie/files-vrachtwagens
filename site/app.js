@@ -166,6 +166,7 @@ async function loadParks(){
 }
 // Rijverboden voor vrachtwagens boven de lijst, alleen voor landen die in beeld zijn:
 // Frankrijk > 7,5 t (weekend/feestdagen en extra zaterdagen), Oostenrijk > 7,5 t (weekend/feestdagen, nacht, doseren Kufstein)
+let excOpen = false;
 function showBan(){
   const el = document.getElementById('ban');
   const day = iso => new Date(iso).toLocaleString(T.locale, {...tz, weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
@@ -191,6 +192,7 @@ function showBan(){
   }
   // Luxemburg: zon- en feestdagverbod > 7,5 t voor doorgaand verkeer, apart naar Frankrijk en naar Duitsland
   const lu = SRC.LU.d && SRC.LU.d.ban;
+  let luExc = '';
   if (lu && T.lu && (cc === 'all' || cc === 'LU')) {
     const B = T.lu.ban, kind = p => p.k === 'hol' ? ' (' + B.hol + ')' : '';
     for (const dir of ['fr', 'de']) {
@@ -201,9 +203,15 @@ function showBan(){
       on = on || !!(x.now && x.now.length);
     }
     if (cc === 'LU') lines.push(esc(B.extra));
+    // inklapbaar: uitzonderingen op het verbod (art. 2); blijft open of dicht bij het verversen
+    const X = T.lu.exc;
+    if (X) luExc = `<details class="exc"${excOpen ? ' open' : ''}><summary>${esc(X.sum)}</summary><ul>${X.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+      `<a href="https://legilux.public.lu/eli/etat/leg/rgd/1997/07/19/n2/consolide/20241223" target="_blank" rel="noopener">${esc(X.src)} ↗</a></details>`;
   }
   if (!lines.length) { el.hidden = true; return; }
-  el.innerHTML = lines.join('<br>');
+  el.innerHTML = lines.join('<br>') + luExc;
+  const d = el.querySelector('details.exc');
+  if (d) d.addEventListener('toggle', () => { excOpen = d.open; });
   el.classList.toggle('on', on);
   el.hidden = false;
 }
@@ -356,7 +364,7 @@ function applyLang(){
     `${esc(T.cc.WAL)}: Sources des données : ${a('https://geoportail.wallonie.be/', 'Service public de Wallonie (SPW)')} · <em>Aires autoroutières</em> (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}), <em>Plan hiver routes : tronçons sensibles</em>`,
     `${esc(T.cc.FR)}: ${a('https://www.bison-fute.gouv.fr/', 'Bison Futé')} · ${a('https://transport.data.gouv.fr/', 'transport.data.gouv.fr')} (${a('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')}): <em>Événements routiers sur le réseau routier national non concédé</em>, <em>Aires de stationnement poids lourds</em>`,
     `${esc(T.cc.AT)}: ${a('https://contentportal.asfinag.at/data', 'ASFINAG')} (${a('https://contentportal.asfinag.at/assets/licenses/cc-by-40-asf/de/cc-by-40-asf.html', 'CC BY 4.0 ASFINAG')}): <em>Verkehrsmeldungen zu ungeplanten und sicherheitsrelevanten Ereignissen</em>, <em>Verkehrsmeldungen zu geplanten Ereignissen</em>, <em>Rest-, Commuting and Truck Parking Areas</em> · ${a('https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=42', 'StVO § 42')} (RIS), ${a('https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/lkw-dosierung/', 'Land Tirol')} (<em>Dosierkalender</em>), ${a('https://www.asfinag.at/luegbruecke', 'ASFINAG')} (<em>Fahrkalender Luegbrücke</em>), ${a('https://www.wko.at/transport/fahrverbote', 'WKO')}`,
-    `${esc(T.cc.LU)}: ${a('https://data.public.lu/fr/organizations/administration-des-ponts-et-chaussees/', 'CITA – Administration des ponts et chaussées')} (data.public.lu, ${a('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')}): <em>Événements trafic en Datex-II v3.6</em>, <em>Données trafic en DATEX II</em>, <em>Infos parking / Données parking en DATEX II</em>, <em>Les échangeurs sur le réseau autoroutier national</em> · ${a('https://transports.public.lu/content/dam/transport/circulation-routiere/pdf-avistransit.pdf', 'transports.public.lu')} (<em>règlement grand-ducal du 19 juillet 1997</em>)`,
+    `${esc(T.cc.LU)}: ${a('https://data.public.lu/fr/organizations/administration-des-ponts-et-chaussees/', 'CITA – Administration des ponts et chaussées')} (data.public.lu, ${a('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')}): <em>Événements trafic en Datex-II v3.6</em>, <em>Données trafic en DATEX II</em>, <em>Infos parking / Données parking en DATEX II</em>, <em>Les échangeurs sur le réseau autoroutier national</em> · ${a('https://legilux.public.lu/eli/etat/leg/rgd/1997/07/19/n2/consolide/20241223', 'Legilux')} (<em>règlement grand-ducal du 19 juillet 1997</em>, version consolidée 23-12-2024)`,
     `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`,
     `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`
   ].map(x => `<li>${x}</li>`).join('');
