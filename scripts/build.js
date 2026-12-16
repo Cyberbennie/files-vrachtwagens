@@ -1,9 +1,9 @@
-// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de, scripts/be, scripts/wal, scripts/fr, scripts/at),
-// zijn eigen databestand (site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json, site/data-fr.json, site/data-at.json) en zijn eigen logboek (logs/nl.log, logs/de.log, logs/be.log, logs/wal.log, logs/fr.log, logs/at.log).
+// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de, scripts/be, scripts/wal, scripts/fr, scripts/at, scripts/lu),
+// zijn eigen databestand (site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json, site/data-fr.json, site/data-at.json, site/data-lu.json) en zijn eigen logboek (logs/nl.log, logs/de.log, logs/be.log, logs/wal.log, logs/fr.log, logs/at.log, logs/lu.log).
 // De landen draaien los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt.
 const fs = require("fs");
 const path = require("path");
-const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js"), fr: require("./fr/build.js"), at: require("./at/build.js") };
+const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js"), fr: require("./fr/build.js"), at: require("./at/build.js"), lu: require("./lu/build.js") };
 const LOGS = path.join(__dirname, "..", "logs");
 const MAX_REGELS = 500;
 
