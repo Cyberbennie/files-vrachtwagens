@@ -1,10 +1,8 @@
 name: Files bijwerken
+# Alleen nog met de hand te starten (Actions > Files bijwerken > Run workflow).
+# De echte site (trucktrafficinfo.com) draait op een eigen server; zie deploy/setup.sh.
 on:
-  schedule:
-    - cron: "*/10 * * * *"   # elke 10 minuten (GitHub kan een paar minuten later starten)
   workflow_dispatch: {}
-  push:
-    branches: [main]
 permissions:
   contents: read
   pages: write
