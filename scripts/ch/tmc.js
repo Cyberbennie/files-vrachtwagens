@@ -2,7 +2,7 @@
 // De meldingen en meetpunten van ASTRA noemen alleen een plaatscode; deze tabel geeft daar de coördinaten, naam en het wegnummer bij.
 // Alleen de genummerde wegen (A = Autobahn, H = Hauptstrasse) blijven over.
 //
-// parseTMC(zipBuffer) -> {v, roads: [[wegnummer, begin, eind], ...], pts: {code: [lat, lon, naam, weg-index, vorige code, volgende code]}}
+// parseTMC(zipBuffer) -> {v, roads: [[wegnummer, begin, eind], ...], pts: {code: [lat, lon, naam, weg-index, vorige code, volgende code, 1 = grenspost]}}
 const zlib = require("zlib");
 
 // kleine zip-lezer (Node heeft er zelf geen): {bestandsnaam zonder map: tekst} voor de .DAT-bestanden
@@ -48,6 +48,7 @@ function parseTMC(buf) {
     if (!idx.has(r.LCD)) { idx.set(r.LCD, out.roads.length); out.roads.push([r.ROADNUMBER, names.get(r.N1ID) || "", names.get(r.N2ID) || ""]); }
     const o = off.get(p.LCD) || {};
     out.pts[p.LCD] = [+p.YCOORD / 1e5, +p.XCOORD / 1e5, names.get(p.N1ID) || names.get(p.RNID) || "", idx.get(r.LCD), +o.NEG_OFF_LCD || 0, +o.POS_OFF_LCD || 0];
+    if (p.TCD === "3" && p.STCD === "15") out.pts[p.LCD].push(1); // Zollstation
   }
   return out;
 }
