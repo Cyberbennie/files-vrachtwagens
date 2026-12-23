@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-23a', d: '2026-12-23',
+  nl: 'Zwitserland erbij: files, ongevallen, afsluitingen en gesloten passen op de snelwegen en hoofdwegen (ASTRA), tijdelijke beperkingen in hoogte, breedte en gewicht, 200 vrachtwagenparkings en het nacht- en zondagsverbod voor vrachtwagens > 3,5 t met de uitzonderingen.',
+  en: 'Switzerland added: traffic jams, accidents, closures and closed passes on the motorways and main roads (ASTRA), temporary height, width and weight limits, 200 truck parking areas and the night and Sunday ban for trucks > 3.5 t with its exemptions.',
+  de: 'Die Schweiz ist dabei: Staus, Unfälle, Sperrungen und gesperrte Pässe auf Autobahnen und Hauptstrassen (ASTRA), vorübergehende Höhen-, Breiten- und Gewichtsbeschränkungen, 200 Lkw-Parkplätze und das Nacht- und Sonntagsfahrverbot für Lkw > 3,5 t mit den Ausnahmen.',
+  pl: 'Dodano Szwajcarię: korki, wypadki, zamknięcia i zamknięte przełęcze na autostradach i drogach głównych (ASTRA), tymczasowe ograniczenia wysokości, szerokości i masy, 200 parkingów dla ciężarówek oraz zakaz nocny i niedzielny dla ciężarówek > 3,5 t z wyjątkami.',
+  fr: 'La Suisse est ajoutée : bouchons, accidents, fermetures et cols fermés sur les autoroutes et routes principales (OFROU), limitations temporaires de hauteur, de largeur et de poids, 200 aires poids lourds et l’interdiction de nuit et du dimanche pour les PL > 3,5 t avec les dérogations.',
+  lt: 'Pridėta Šveicarija: spūstys, avarijos, uždarymai ir uždarytos perėjos greitkeliuose ir pagrindiniuose keliuose (ASTRA), laikini aukščio, pločio ir masės apribojimai, 200 sunkvežimių aikštelių ir naktinis bei sekmadienio draudimas sunkvežimiams > 3,5 t su išimtimis.',
+  lv: 'Pievienota Šveice: sastrēgumi, avārijas, slēgšanas un slēgtas pārejas uz automaģistrālēm un galvenajiem ceļiem (ASTRA), pagaidu augstuma, platuma un masas ierobežojumi, 200 kravas auto stāvvietas un nakts un svētdienas aizliegums kravas auto > 3,5 t ar izņēmumiem.',
+  et: 'Lisatud Šveits: ummikud, õnnetused, sulgemised ja suletud mäekurud kiirteedel ja põhimaanteedel (ASTRA), ajutised kõrguse-, laiuse- ja massipiirangud, 200 veokiparklat ning öine ja pühapäevane sõidukeeld veokitele > 3,5 t koos eranditega.',
+  cs: 'Přidáno Švýcarsko: kolony, nehody, uzavírky a zavřené průsmyky na dálnicích a hlavních silnicích (ASTRA), dočasná omezení výšky, šířky a hmotnosti, 200 parkovišť pro kamiony a noční a nedělní zákaz jízdy pro kamiony > 3,5 t s výjimkami.',
+  hu: 'Új: Svájc. Dugók, balesetek, lezárások és lezárt hágók az autópályákon és főutakon (ASTRA), ideiglenes magasság-, szélesség- és súlykorlátozások, 200 kamionparkoló, valamint az éjszakai és vasárnapi tilalom a 3,5 t feletti kamionokra a kivételekkel.',
+  ro: 'A fost adăugată Elveția: ambuteiaje, accidente, închideri și trecători închise pe autostrăzi și drumuri principale (ASTRA), limite temporare de înălțime, lățime și greutate, 200 de parcări pentru camioane și interdicția de noapte și de duminică pentru camioane > 3,5 t, cu excepțiile.',
+  bg: 'Добавена е Швейцария: задръствания, катастрофи, затваряния и затворени проходи по магистралите и главните пътища (ASTRA), временни ограничения на височина, ширина и тегло, 200 паркинга за камиони и нощната и неделната забрана за камиони > 3,5 т с изключенията.' },
 { id: '2026-12-16b', d: '2026-12-16',
   nl: 'Luxemburg: onder het rijverbod staat nu een uitklapbare lijst met uitzonderingen (wat mag wel tijdens het verbod), met een link naar de wettekst.',
   en: 'Luxembourg: below the driving ban there is now an expandable list of exemptions (what is allowed during the ban), with a link to the legal text.',
