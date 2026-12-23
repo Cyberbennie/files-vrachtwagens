@@ -104,7 +104,7 @@ async function run() {
   }, notes, "parkings");
   let fout = "";
   if (k.ASTRA_SITUATIONS || k.ASTRA_COUNTERS) {
-    const tmc = await cached("ch-tmc.json", 30 * DAY, async () => {
+    const tmc = await cached("ch-tmc-2.json", 30 * DAY, async () => {
       const d = parseTMC(await download(TMC_URL));
       if (Object.keys(d.pts).length < 1000) throw new Error("te weinig plaatscodes");
       return d;

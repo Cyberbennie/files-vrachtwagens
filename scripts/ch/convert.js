@@ -183,7 +183,8 @@ function eventsCH(list, tmc, now) {
 }
 
 // ---------- files uit de tellers ----------
-const SLOW = 50, REF = 80, HALF_MAX = 1000, MIN_FLOW = 180;
+// bij een grenspost (binnen 1 km) rijdt iedereen altijd 30 tot 50 km/u: daar is het pas een file onder 20 km/u
+const SLOW = 50, SLOW_BORDER = 20, BORDER = 1000, REF = 80, HALF_MAX = 1000, MIN_FLOW = 180;
 function sitesCH(xml) {
   const out = {};
   for (const m of allTags(xml, 'measurementSiteRecord')) {
@@ -221,6 +222,7 @@ function filesCH(xml, sites, tmc, now) {
   const stats = { lanes: 0, unknown: 0, old: 0, stations: 0, slow: 0 };
   const where = new Map();
   const ch = chains(tmc);
+  const posts = Object.values(tmc.pts).filter(p => p[6]);
   ch.forEach((c, ci) => c.codes.forEach((k, i) => where.set(k, [ci, i])));
   // rijstroken van hetzelfde meetpunt en dezelfde richting samen: gemiddelde snelheid, gewogen naar aantal voertuigen
   const st = new Map();
@@ -261,7 +263,7 @@ function filesCH(xml, sites, tmc, now) {
     }
     const key = ci + '|' + q.s[1];
     if (!by.has(key)) by.set(key, { c, dir: q.s[1], list: [] });
-    by.get(key).list.push({ x: at * q.s[1], p, v: q.fv / q.f, f: q.f, t: q.t });
+    by.get(key).list.push({ x: at * q.s[1], p, v: q.fv / q.f, f: q.f, t: q.t, slow: posts.some(b => dist(b, p) < BORDER) ? SLOW_BORDER : SLOW });
   }
   const files = [];
   for (const { c, dir, list } of by.values()) {
@@ -297,7 +299,7 @@ function filesCH(xml, sites, tmc, now) {
       files.push({ cc: 'CH', road: r[0], name: to && !name.endsWith(to) ? name + ' → ' + to : name, delay: Math.round(delay), est: true, len: Math.round(len), cs,
         ty: cs < 20 ? 'Stilstaand verkeer' : 'Langzaam rijdend verkeer', trend: '', st: iso(Math.max(first.t, last.t)), segs: [{ h: cs < 30, p: (pts.length > 1 ? pts : [pts[0], pts[0]]).map(P) }], dir });
     };
-    L.forEach((s, i) => { if (s.v < SLOW) run.push(i); else flush(); });
+    L.forEach((s, i) => { if (s.v < s.slow) run.push(i); else flush(); });
     flush();
   }
   return { files: files.sort((a, b) => b.delay - a.delay), stats };
