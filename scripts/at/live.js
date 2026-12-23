@@ -58,7 +58,35 @@ function computeLive(xmlU, xmlP, now) {
   const parts = com => com.split(/,\s*/);
   const roadFromCom = com => { const m = com.match(/^([AS])\s?0*(\d+)\b/); return m ? m[1] + m[2] : ''; };
   const dirFromCom = com => { const x = parts(com)[1] || ''; return /Richtung|beide/.test(x) ? x : ''; };
+  // plaatsnaam uit een stuk tekst: stoppen waar de omschrijving begint ("Die Höchstgeschwindigkeit ...", "Verkehr wird ...",
+  // "ist der linke ...", "veränderte ...", "gesperrt"); kleine woordjes in namen ("Bruck an der Mur", "Ende der A11") blijven staan
+  const SMALL = /^(an|der|am|im|bei|ob|a\.d\.|i\.T\.|in|und)$/;
+  const STOP = /^(Die|Der|Das|Verkehr|Fahrstreifen|Gegenverkehr|Höchstgeschwindigkeit|Sperre|Totalsperre|Baustelle)$/;
+  function cutName(x) {
+    const tk = String(x).split(',')[0].replace(/\s*\(km [\d.,]+\)/g, '').replace(/\b(Halb)?[Aa]nschlussstelle\s+/g, '').trim().split(/\s+/);
+    const out = [];
+    for (let i = 0; i < tk.length; i++) {
+      const t = tk[i];
+      if (STOP.test(t)) break;
+      if (/^[a-zäöüß0-9]/.test(t) && !(SMALL.test(t) && /^[A-ZÄÖÜ]/.test(tk[i + 1] || ''))) break;
+      out.push(t);
+    }
+    return out.join(' ').replace(/\s*[-/]$/, '').trim();
+  }
+  // geplande werken: "A2 Süd Autobahn: In Fahrtrichtung von Arnoldstein nach Wien zwischen Anschlussstelle Ilz-Fürstenfeld und
+  // Anschlussstelle Riegersdorf Die Höchstgeschwindigkeit ..." of "... nach Innsbruck bei Anschlussstelle Brenner Nord Auffahrtsrampe gesperrt"
+  function plannedName(com) {
+    const m = com.match(/In Fahrtrichtung von (.+?) nach (.+?) (zwischen|bei) (.+)/);
+    if (!m) return null;
+    const dir = `${m[1]} Richtung ${m[2]}`;
+    let place;
+    if (m[3] === 'zwischen') { const ab = m[4].split(/ und /); place = [cutName(ab[0]), cutName(ab.slice(1).join(' und '))].filter(Boolean).join(' → '); }
+    else place = cutName(m[4]);
+    return { place, dir };
+  }
   const nameOf = (w, com) => {
+    const pl = plannedName(com);
+    if (pl) { const dir = w.dir || pl.dir; return [pl.place, dir ? `(${dir})` : ''].filter(Boolean).join(' ') || dir; }
     let b = between(com);
     if (!b) { const x = parts(com)[2] || ''; if (x && !/aufgrund|gesperrt|Stau|Unfall/.test(x) && x.length < 80) b = x.replace(/\s*\(km [\d.,]+\)/, ''); }
     const dir = w.dir || dirFromCom(com);
@@ -150,7 +178,16 @@ function computeLive(xmlU, xmlP, now) {
       }
     }
   }
-  return { files: files.sort((a, b) => b.delay - a.delay), inc, stats };
+  // dezelfde file kan in twee meldingen staan (bv. ongeval op de hoofdrijbaan en op de oprit ernaast, met hetzelfde stuk weg):
+  // één keer tonen, liefst met de naam "A → B"
+  files.sort((a, b) => b.delay - a.delay || (/→/.test(b.name) - /→/.test(a.name)));
+  const fk = new Set(), uniq = [];
+  for (const f of files) {
+    const k = f.road + '|' + JSON.stringify(f.segs.map(x => x.p)) + '|' + f.delay;
+    if (fk.has(k)) { stats.dupFiles = (stats.dupFiles || 0) + 1; continue; }
+    fk.add(k); uniq.push(f);
+  }
+  return { files: uniq, inc, stats };
 }
 
 // vrachtwagenparkings van ASFINAG (ParkingTablePublication): alleen plekken met plaatsen voor vrachtwagens
