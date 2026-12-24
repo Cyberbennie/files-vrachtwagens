@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-24g', d: '2026-12-24',
+  nl: 'Tsjechië erbij: het rijverbod boven 7,5 t op zon- en feestdagen en in de zomer, 94 parkeerplaatsen voor vrachtwagens, en uitleg over tol, inhaalverbod, winterbanden en Praag. Live files zijn er nog niet; die geeft Tsjechië alleen na registratie.',
+  en: 'Czechia added: the driving ban above 7.5 t on Sundays, public holidays and in summer, 94 truck parking areas, and information on tolls, the overtaking ban, winter tyres and Prague. No live traffic jams yet; Czechia only provides them after registration.',
+  de: 'Tschechien ist dabei: das Fahrverbot über 7,5 t an Sonn- und Feiertagen und im Sommer, 94 Lkw-Parkplätze sowie Infos zu Maut, Überholverbot, Winterreifen und Prag. Live-Staus gibt es noch nicht; Tschechien stellt sie nur nach Registrierung bereit.',
+  pl: 'Dodano Czechy: zakaz ruchu powyżej 7,5 t w niedziele, święta i latem, 94 parkingi dla ciężarówek oraz informacje o mycie, zakazie wyprzedzania, oponach zimowych i Pradze. Korków na żywo jeszcze nie ma; Czechy udostępniają je tylko po rejestracji.',
+  fr: 'La Tchéquie est ajoutée : l’interdiction au-dessus de 7,5 t les dimanches, jours fériés et en été, 94 parkings poids lourds, et des infos sur le péage, l’interdiction de dépasser, les pneus hiver et Prague. Pas encore de bouchons en direct : la Tchéquie ne les fournit qu’après inscription.',
+  lt: 'Pridėta Čekija: draudimas virš 7,5 t sekmadieniais, per šventes ir vasarą, 94 sunkvežimių aikštelės bei informacija apie kelių mokestį, draudimą lenkti, žiemines padangas ir Prahą. Tiesioginių spūsčių dar nėra; Čekija jas teikia tik užsiregistravus.',
+  lv: 'Pievienota Čehija: aizliegums virs 7,5 t svētdienās, svētkos un vasarā, 94 kravas auto stāvvietas, kā arī informācija par ceļa nodevu, apdzīšanas aizliegumu, ziemas riepām un Prāgu. Tiešraides sastrēgumu vēl nav; Čehija tos sniedz tikai pēc reģistrācijas.',
+  et: 'Lisatud Tšehhi: üle 7,5 t sõidukeeld pühapäeviti, pühadel ja suvel, 94 veokiparklat ning info teemaksu, möödasõidukeelu, talverehvide ja Praha kohta. Reaalajas ummikuid veel pole; Tšehhi annab neid ainult pärast registreerimist.',
+  cs: 'Přidáno Česko: zákaz jízdy nad 7,5 t v neděli, o svátcích a v létě, 94 parkovišť pro kamiony a informace o mýtu, zákazu předjíždění, zimních pneumatikách a Praze. Živé kolony zatím chybí; Česko je poskytuje jen po registraci.',
+  hu: 'Új: Csehország. A 7,5 t feletti kamionstop vasárnap, ünnepnapokon és nyáron, 94 kamionparkoló, valamint tudnivalók az útdíjról, az előzési tilalomról, a téli gumiról és Prágáról. Élő dugók még nincsenek; Csehország csak regisztráció után adja ki őket.',
+  ro: 'Cehia adăugată: interdicția peste 7,5 t duminica, de sărbători și vara, 94 de parcări pentru camioane și informații despre taxa de drum, interdicția de depășire, anvelopele de iarnă și Praga. Încă fără ambuteiaje în timp real; Cehia le oferă doar după înregistrare.',
+  bg: 'Добавена е Чехия: забраната над 7,5 т в неделя, на празници и през лятото, 94 паркинга за камиони и информация за пътната такса, забраната за изпреварване, зимните гуми и Прага. Задръствания в реално време още няма; Чехия ги предоставя само след регистрация.' },
 { id: '2026-12-24f', d: '2026-12-24',
   nl: 'Polen erbij: files, ongevallen, afsluitingen en werken op de snelwegen en rijkswegen (GDDKiA), 415 parkeerplaatsen voor vrachtwagens, het rijverbod boven 12 t op feestdagen en in de zomervakantie, en uitleg over tol, inhaalverbod en milieuzones.',
   en: 'Poland added: traffic jams, accidents, closures and roadworks on motorways, expressways and national roads (GDDKiA), 415 truck parking areas, the driving ban above 12 t on public holidays and in the summer holidays, and information on tolls, the overtaking ban and low emission zones.',
