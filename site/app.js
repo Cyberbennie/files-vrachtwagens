@@ -85,7 +85,21 @@ function age(){
 // map
 const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], LU: [[49.44,5.73],[50.19,6.53]], CH: [[45.82,5.96],[47.81,10.49]], IT: [[36.6,6.6],[47.1,18.55]], ES: [[35.9,-9.4],[43.9,4.4]], all: [[35.9,-9.4],[55.06,18.55]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
-map.attributionControl.setPrefix('').addAttribution('NDW · Die Autobahn GmbH des Bundes · Verkeerscentrum Vlaanderen · SPW · Bison Futé · ASFINAG · Land Tirol · CITA (Ponts et Chaussées) · VDP ASTRA · CCISS · DGT · Servei Català de Trànsit · Trafikoa (Open Data Euskadi)');
+map.attributionControl.setPrefix('');
+// bronnen in de hoek van de kaart; alleen die van het gekozen land (zie showSources)
+const ATTR = {
+  NL: 'NDW',
+  DE: 'Die Autobahn GmbH des Bundes',
+  BE: 'Verkeerscentrum Vlaanderen',
+  WAL: 'SPW',
+  FR: 'Bison Futé',
+  AT: 'ASFINAG · Land Tirol',
+  LU: 'CITA (Ponts et Chaussées)',
+  CH: 'VDP ASTRA',
+  IT: 'CCISS · Overture Maps Foundation',
+  ES: 'DGT · Servei Català de Trànsit · Trafikoa (Open Data Euskadi)'
+};
+let attrNow = '';
 const css = getComputedStyle(document.documentElement);
 const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -347,6 +361,7 @@ ccSel.addEventListener('change', () => {
   try { localStorage.setItem('fw-cc', cc); } catch(e) {}
   map.closePopup();
   map.fitBounds(BOUNDS[cc]);
+  showSources();
   if (D.gen) { makeGroups(); render(); }
 });
 // "Nieuw"-knopje: rood bolletje zolang de bezoeker de nieuwste wijziging (bovenaan in updates.js) nog niet gezien heeft
@@ -392,6 +407,33 @@ async function checkVersion(){
   } catch(e) {}
 }
 setInterval(checkVersion, 600000);
+// Bronvermelding en uitleg onderaan, en de bronnen in de hoek van de kaart: alleen voor het gekozen land, bij "alle landen" alles.
+// Land erbij? Zet het in ATTR en in de lijst hieronder; <p id="note-xx"> in index.html gaat vanzelf mee.
+// Namen van bronnen en datasets blijven in hun eigen taal. Landcode '' = altijd tonen (de kaart zelf).
+function showSources(){
+  const inSel = c => cc === 'all' || cc === c;
+  for (const c in SRC) { const el = document.getElementById(c === 'NL' ? 'note' : 'note-' + c.toLowerCase()); if (el) el.hidden = !inSel(c); }
+  // "Hoe het werkt" gaat alleen over de NDW-gegevens
+  document.getElementById('how').hidden = document.getElementById('how-list').hidden = !inSel('NL');
+  if (attrNow) map.attributionControl.removeAttribution(attrNow);
+  attrNow = Object.keys(ATTR).filter(inSel).map(c => ATTR[c]).join(' · ');
+  if (attrNow) map.attributionControl.addAttribution(attrNow);
+  const a = (href, txt) => `<a href="${href}">${txt}</a>`;
+  document.getElementById('source').innerHTML = [
+    ['NL', `${esc(T.cc.NL)}: ${a('https://opendata.ndw.nu/', 'NDW open data')} (Nationaal Dataportaal Wegverkeer)`],
+    ['DE', `${esc(T.cc.DE)}: ${a('https://verkehr.autobahn.de/o/autobahn/', 'Die Autobahn GmbH des Bundes')}`],
+    ['BE', `${esc(T.cc.BE)}: ${a('https://www.verkeerscentrum.be/', 'Verkeerscentrum Vlaanderen')} (Agentschap Wegen en Verkeer)`],
+    ['WAL', `${esc(T.cc.WAL)}: Sources des données : ${a('https://geoportail.wallonie.be/', 'Service public de Wallonie (SPW)')} · <em>Aires autoroutières</em> (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}), <em>Plan hiver routes : tronçons sensibles</em>`],
+    ['FR', `${esc(T.cc.FR)}: ${a('https://www.bison-fute.gouv.fr/', 'Bison Futé')} · ${a('https://transport.data.gouv.fr/', 'transport.data.gouv.fr')} (${a('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')}): <em>Événements routiers sur le réseau routier national non concédé</em>, <em>Aires de stationnement poids lourds</em>`],
+    ['AT', `${esc(T.cc.AT)}: ${a('https://contentportal.asfinag.at/data', 'ASFINAG')} (${a('https://contentportal.asfinag.at/assets/licenses/cc-by-40-asf/de/cc-by-40-asf.html', 'CC BY 4.0 ASFINAG')}): <em>Verkehrsmeldungen zu ungeplanten und sicherheitsrelevanten Ereignissen</em>, <em>Verkehrsmeldungen zu geplanten Ereignissen</em>, <em>Rest-, Commuting and Truck Parking Areas</em> · ${a('https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=42', 'StVO § 42')} (RIS), ${a('https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/lkw-dosierung/', 'Land Tirol')} (<em>Dosierkalender</em>), ${a('https://www.asfinag.at/luegbruecke', 'ASFINAG')} (<em>Fahrkalender Luegbrücke</em>), ${a('https://www.wko.at/transport/fahrverbote', 'WKO')}`],
+    ['LU', `${esc(T.cc.LU)}: ${a('https://data.public.lu/fr/organizations/administration-des-ponts-et-chaussees/', 'CITA – Administration des ponts et chaussées')} (data.public.lu, ${a('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')}): <em>Événements trafic en Datex-II v3.6</em>, <em>Données trafic en DATEX II</em>, <em>Infos parking / Données parking en DATEX II</em>, <em>Les échangeurs sur le réseau autoroutier national</em> · ${a('https://legilux.public.lu/eli/etat/leg/rgd/1997/07/19/n2/consolide/20241223', 'Legilux')} (<em>règlement grand-ducal du 19 juillet 1997</em>, version consolidée 23-12-2024)`],
+    ['CH', `${esc(T.cc.CH)}: Datenquelle: ${a('https://opentransportdata.swiss/', 'Verkehrsdaten-Plattform (VDP) ASTRA')} (${a('https://opentransportdata.swiss/de/tac-fedro', 'Nutzungsbedingungen')}): <em>Verkehrsmeldungen</em>, <em>Verkehrszähler</em>, <em>LKW-Parkplätze</em>, <em>RDS-TMC location table</em> · ${a('https://www.fedlex.admin.ch/eli/cc/1962/1364_1409_1420/de', 'Fedlex')} (<em>Verkehrsregelnverordnung VRV, Art. 91 und 91a</em>)`],
+    ['IT', `${esc(T.cc.IT)}: Fonte: ${a('https://www.cciss.it/', 'CCISS – Ministero delle Infrastrutture e dei Trasporti')}: <em>Notizie di traffico (RSS)</em>, <em>Aree di sosta e parcheggi (Reg. UE 885/2013)</em> · ${a('https://www.mit.gov.it/', 'MIT')} (<em>D.M. n. 282 dell’11 dicembre 2026, divieti di circolazione 2027</em>) · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} / ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
+    ['ES', `${esc(T.cc.ES)}: Fuente: ${a('https://nap.dgt.es/', 'Dirección General de Tráfico (DGT)')} (<em>Incidencias DGT DATEX2 v3.7</em>, <em>Restricciones a la circulación</em>) · ${a('https://datos.gob.es/es/catalogo/a09002970-incidencias-viarias-en-las-carreteras-de-cataluna', 'Servei Català de Trànsit')} (<em>Incidències viàries a les carreteres de Catalunya</em>, Generalitat de Catalunya) · ${a('https://opendata.euskadi.eus/', 'Open Data Euskadi')} (<em>Incidencias de tráfico</em>, Trafikoa, Gobierno Vasco) · BOE: ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-1255', 'DGT')}, ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-6095', 'Cataluña')}, ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-2625', 'País Vasco')}, ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-26791', 'Navarra')}`],
+    ['BE', `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`],
+    ['', `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`]
+  ].filter(([c]) => !c || inSel(c)).map(([, x]) => `<li>${x}</li>`).join('');
+}
 // taal: vaste teksten en taalkeuze
 const sel = document.getElementById('lang');
 sel.innerHTML = LANGS.map(c => `<option value="${c}" lang="${c}">${esc(I18N[c].name)}</option>`).join('');
@@ -420,24 +462,9 @@ function applyLang(){
   document.getElementById('note').textContent = T.note;
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
-  // bronvermelding per land (namen van bronnen en datasets blijven in hun eigen taal) en disclaimer
   document.getElementById('disc').textContent = T.disclaimer;
   document.getElementById('src-h').textContent = T.srcH;
-  const a = (href, txt) => `<a href="${href}">${txt}</a>`;
-  document.getElementById('source').innerHTML = [
-    `${esc(T.cc.NL)}: ${a('https://opendata.ndw.nu/', 'NDW open data')} (Nationaal Dataportaal Wegverkeer)`,
-    `${esc(T.cc.DE)}: ${a('https://verkehr.autobahn.de/o/autobahn/', 'Die Autobahn GmbH des Bundes')}`,
-    `${esc(T.cc.BE)}: ${a('https://www.verkeerscentrum.be/', 'Verkeerscentrum Vlaanderen')} (Agentschap Wegen en Verkeer)`,
-    `${esc(T.cc.WAL)}: Sources des données : ${a('https://geoportail.wallonie.be/', 'Service public de Wallonie (SPW)')} · <em>Aires autoroutières</em> (${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}), <em>Plan hiver routes : tronçons sensibles</em>`,
-    `${esc(T.cc.FR)}: ${a('https://www.bison-fute.gouv.fr/', 'Bison Futé')} · ${a('https://transport.data.gouv.fr/', 'transport.data.gouv.fr')} (${a('https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'Licence Ouverte 2.0')}): <em>Événements routiers sur le réseau routier national non concédé</em>, <em>Aires de stationnement poids lourds</em>`,
-    `${esc(T.cc.AT)}: ${a('https://contentportal.asfinag.at/data', 'ASFINAG')} (${a('https://contentportal.asfinag.at/assets/licenses/cc-by-40-asf/de/cc-by-40-asf.html', 'CC BY 4.0 ASFINAG')}): <em>Verkehrsmeldungen zu ungeplanten und sicherheitsrelevanten Ereignissen</em>, <em>Verkehrsmeldungen zu geplanten Ereignissen</em>, <em>Rest-, Commuting and Truck Parking Areas</em> · ${a('https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011336&Paragraf=42', 'StVO § 42')} (RIS), ${a('https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/lkw-dosierung/', 'Land Tirol')} (<em>Dosierkalender</em>), ${a('https://www.asfinag.at/luegbruecke', 'ASFINAG')} (<em>Fahrkalender Luegbrücke</em>), ${a('https://www.wko.at/transport/fahrverbote', 'WKO')}`,
-    `${esc(T.cc.LU)}: ${a('https://data.public.lu/fr/organizations/administration-des-ponts-et-chaussees/', 'CITA – Administration des ponts et chaussées')} (data.public.lu, ${a('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')}): <em>Événements trafic en Datex-II v3.6</em>, <em>Données trafic en DATEX II</em>, <em>Infos parking / Données parking en DATEX II</em>, <em>Les échangeurs sur le réseau autoroutier national</em> · ${a('https://legilux.public.lu/eli/etat/leg/rgd/1997/07/19/n2/consolide/20241223', 'Legilux')} (<em>règlement grand-ducal du 19 juillet 1997</em>, version consolidée 23-12-2024)`,
-    `${esc(T.cc.CH)}: Datenquelle: ${a('https://opentransportdata.swiss/', 'Verkehrsdaten-Plattform (VDP) ASTRA')} (${a('https://opentransportdata.swiss/de/tac-fedro', 'Nutzungsbedingungen')}): <em>Verkehrsmeldungen</em>, <em>Verkehrszähler</em>, <em>LKW-Parkplätze</em>, <em>RDS-TMC location table</em> · ${a('https://www.fedlex.admin.ch/eli/cc/1962/1364_1409_1420/de', 'Fedlex')} (<em>Verkehrsregelnverordnung VRV, Art. 91 und 91a</em>)`,
-    `${esc(T.cc.IT)}: Fonte: ${a('https://www.cciss.it/', 'CCISS – Ministero delle Infrastrutture e dei Trasporti')}: <em>Notizie di traffico (RSS)</em>, <em>Aree di sosta e parcheggi (Reg. UE 885/2013)</em> · ${a('https://www.mit.gov.it/', 'MIT')} (<em>D.M. n. 282 dell’11 dicembre 2026, divieti di circolazione 2027</em>) · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} / ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`,
-    `${esc(T.cc.ES)}: Fuente: ${a('https://nap.dgt.es/', 'Dirección General de Tráfico (DGT)')} (<em>Incidencias DGT DATEX2 v3.7</em>, <em>Restricciones a la circulación</em>) · ${a('https://datos.gob.es/es/catalogo/a09002970-incidencias-viarias-en-las-carreteras-de-cataluna', 'Servei Català de Trànsit')} (<em>Incidències viàries a les carreteres de Catalunya</em>, Generalitat de Catalunya) · ${a('https://opendata.euskadi.eus/', 'Open Data Euskadi')} (<em>Incidencias de tráfico</em>, Trafikoa, Gobierno Vasco) · BOE: ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-1255', 'DGT')}, ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-6095', 'Cataluña')}, ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-2625', 'País Vasco')}, ${a('https://www.boe.es/buscar/act.php?id=BOE-A-2026-26791', 'Navarra')}`,
-    `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`,
-    `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`
-  ].map(x => `<li>${x}</li>`).join('');
+  showSources();
   updLang();
   if (D.gen) { makeGroups(); render(); } else document.getElementById('when').textContent = T.loading;
 }

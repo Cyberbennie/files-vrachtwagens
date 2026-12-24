@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-24c', d: '2026-12-24',
+  nl: 'Kies je een land, dan zie je onderaan en op de kaart alleen nog de bronnen en de uitleg van dat land. Bij alle landen staat alles er nog.',
+  en: 'When you choose a country, the bottom of the page and the map now show only the sources and explanation for that country. With all countries selected, everything is still listed.',
+  de: 'Wenn du ein Land wählst, stehen unten und auf der Karte nur noch die Quellen und Erklärungen für dieses Land. Bei allen Ländern steht weiterhin alles da.',
+  pl: 'Po wybraniu kraju na dole strony i na mapie widać tylko źródła i objaśnienia dla tego kraju. Przy wszystkich krajach nadal widać wszystko.',
+  fr: 'Quand vous choisissez un pays, le bas de la page et la carte n’affichent plus que les sources et les explications de ce pays. Avec tous les pays, tout reste affiché.',
+  lt: 'Pasirinkus šalį, puslapio apačioje ir žemėlapyje rodomi tik tos šalies šaltiniai ir paaiškinimai. Pasirinkus visas šalis, rodoma viskas.',
+  lv: 'Izvēloties valsti, lapas apakšā un kartē redzami tikai šīs valsts avoti un paskaidrojumi. Izvēloties visas valstis, joprojām redzams viss.',
+  et: 'Riigi valimisel näidatakse lehe allosas ja kaardil ainult selle riigi allikaid ja selgitusi. Kõigi riikide puhul on endiselt kõik näha.',
+  cs: 'Po výběru země se dole na stránce a na mapě zobrazí jen zdroje a vysvětlivky pro tuto zemi. Při výběru všech zemí je stále vidět vše.',
+  hu: 'Ha országot választasz, az oldal alján és a térképen csak az adott ország forrásai és magyarázatai láthatók. Az összes ország választásakor továbbra is minden látszik.',
+  ro: 'Când alegi o țară, în partea de jos a paginii și pe hartă apar doar sursele și explicațiile pentru acea țară. Cu toate țările selectate, apare în continuare totul.',
+  bg: 'Когато изберете държава, най-долу на страницата и на картата се показват само източниците и обясненията за нея. При всички държави все още се вижда всичко.' },
 { id: '2026-12-24b', d: '2026-12-24',
   nl: 'Spanje erbij: afsluitingen, werken, ongevallen, pech en sneeuw in heel Spanje (DGT, Catalonië en Baskenland), files, en de rijverboden voor vrachtwagens > 7,5 t per weg en tijd, met de wegen die altijd verboden zijn, zoals de N-121-A bij Pamplona.',
   en: 'Spain added: closures, roadworks, accidents, breakdowns and snow across Spain (DGT, Catalonia and the Basque Country), traffic jams, and the driving bans for trucks > 7.5 t per road and time, including roads that are always banned, such as the N-121-A near Pamplona.',
