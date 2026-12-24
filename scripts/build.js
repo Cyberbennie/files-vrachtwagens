@@ -1,9 +1,9 @@
-// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de, scripts/be, scripts/wal, scripts/fr, scripts/at, scripts/lu, scripts/ch, scripts/it, scripts/es, scripts/pt),
-// zijn eigen databestand (site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json, site/data-fr.json, site/data-at.json, site/data-lu.json, site/data-ch.json, site/data-it.json, site/data-es.json, site/data-pt.json) en zijn eigen logboek (logs/nl.log, logs/de.log, logs/be.log, logs/wal.log, logs/fr.log, logs/at.log, logs/lu.log, logs/ch.log, logs/it.log, logs/es.log, logs/pt.log).
+// Werkt de gegevens van alle landen bij. Elk land heeft zijn eigen map (scripts/nl, scripts/de, scripts/be, scripts/wal, scripts/fr, scripts/at, scripts/lu, scripts/ch, scripts/it, scripts/es, scripts/pt, scripts/dk),
+// zijn eigen databestand (site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json, site/data-fr.json, site/data-at.json, site/data-lu.json, site/data-ch.json, site/data-it.json, site/data-es.json, site/data-pt.json, site/data-dk.json) en zijn eigen logboek (logs/nl.log, logs/de.log, logs/be.log, logs/wal.log, logs/fr.log, logs/at.log, logs/lu.log, logs/ch.log, logs/it.log, logs/es.log, logs/pt.log, logs/dk.log).
 // De landen draaien los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt.
 const fs = require("fs");
 const path = require("path");
-const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js"), fr: require("./fr/build.js"), at: require("./at/build.js"), lu: require("./lu/build.js"), ch: require("./ch/build.js"), it: require("./it/build.js"), es: require("./es/build.js"), pt: require("./pt/build.js") };
+const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js"), fr: require("./fr/build.js"), at: require("./at/build.js"), lu: require("./lu/build.js"), ch: require("./ch/build.js"), it: require("./it/build.js"), es: require("./es/build.js"), pt: require("./pt/build.js"), dk: require("./dk/build.js") };
 const LOGS = path.join(__dirname, "..", "logs");
 const MAX_REGELS = 500;
 

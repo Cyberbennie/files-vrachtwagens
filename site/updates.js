@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-24e', d: '2026-12-24',
+  nl: 'Denemarken erbij: files, ongevallen, pech, afsluitingen, werken en harde wind op de snelwegen en rijkswegen (Vejdirektoratet), parkeerplaatsen voor vrachtwagens, en de regels: geen algemeen rijverbod, wel kilometerheffing, vanaf 5 januari 2027 ook boven 3,5 t.',
+  en: 'Denmark added: traffic jams, accidents, breakdowns, closures, roadworks and strong wind on motorways and state roads (Vejdirektoratet), truck parking areas, and the rules: no general driving ban, but a distance-based toll, from 5 January 2027 also above 3.5 t.',
+  de: 'Dänemark ist dabei: Staus, Unfälle, Pannen, Sperrungen, Baustellen und starker Wind auf Autobahnen und Staatsstraßen (Vejdirektoratet), Lkw-Parkplätze und die Regeln: kein allgemeines Fahrverbot, aber Kilometermaut, ab 5. Januar 2027 auch über 3,5 t.',
+  pl: 'Dodano Danię: korki, wypadki, awarie, zamknięcia, roboty drogowe i silny wiatr na autostradach i drogach państwowych (Vejdirektoratet), parkingi dla ciężarówek oraz przepisy: brak ogólnego zakazu ruchu, ale opłata za kilometr, od 5 stycznia 2027 także powyżej 3,5 t.',
+  fr: 'Le Danemark est ajouté : bouchons, accidents, pannes, fermetures, travaux et vents forts sur les autoroutes et routes nationales (Vejdirektoratet), des parkings poids lourds et les règles : pas d’interdiction générale, mais un péage au kilomètre, dès le 5 janvier 2027 aussi au-dessus de 3,5 t.',
+  lt: 'Pridėta Danija: spūstys, avarijos, gedimai, uždarymai, kelio darbai ir stiprus vėjas greitkeliuose ir valstybiniuose keliuose (Vejdirektoratet), sunkvežimių aikštelės ir taisyklės: bendro draudimo nėra, bet yra mokestis už kilometrą, nuo 2027 m. sausio 5 d. ir virš 3,5 t.',
+  lv: 'Pievienota Dānija: sastrēgumi, avārijas, bojājumi, slēgšanas, ceļa darbi un stiprs vējš uz automaģistrālēm un valsts ceļiem (Vejdirektoratet), kravas auto stāvvietas un noteikumi: vispārēja aizlieguma nav, bet ir maksa par kilometru, no 2027. gada 5. janvāra arī virs 3,5 t.',
+  et: 'Lisatud Taani: ummikud, õnnetused, rikked, sulgemised, teetööd ja tugev tuul kiirteedel ja riigiteedel (Vejdirektoratet), veokiparklad ning reeglid: üldist sõidukeeldu pole, kuid kehtib kilomeetripõhine teemaks, alates 5. jaanuarist 2027 ka üle 3,5 t.',
+  cs: 'Přidáno Dánsko: kolony, nehody, poruchy, uzavírky, práce a silný vítr na dálnicích a státních silnicích (Vejdirektoratet), parkoviště pro kamiony a pravidla: žádný obecný zákaz jízdy, ale kilometrové mýto, od 5. ledna 2027 i nad 3,5 t.',
+  hu: 'Új: Dánia. Dugók, balesetek, műszaki hibák, lezárások, útépítések és erős szél az autópályákon és állami utakon (Vejdirektoratet), kamionparkolók és a szabályok: nincs általános kamionstop, de van kilométerdíj, 2027. január 5-től 3,5 t felett is.',
+  ro: 'A fost adăugată Danemarca: ambuteiaje, accidente, pene, închideri, lucrări și vânt puternic pe autostrăzi și drumuri de stat (Vejdirektoratet), parcări pentru camioane și regulile: fără interdicție generală, dar cu taxă pe kilometru, din 5 ianuarie 2027 și peste 3,5 t.',
+  bg: 'Добавена е Дания: задръствания, катастрофи, аварии, затваряния, ремонти и силен вятър по магистралите и държавните пътища (Vejdirektoratet), паркинги за камиони и правилата: няма обща забрана, но има такса на километър, от 5 януари 2027 г. и над 3,5 т.' },
 { id: '2026-12-24d', d: '2026-12-24',
   nl: 'Portugal erbij: het rijverbod voor vrachtwagens op de binnenring VCI van Porto, de verboden voor gevaarlijke stoffen en parkeerplaatsen voor vrachtwagens. Live files zijn er nog niet, want daar is in Portugal geen open bron voor.',
   en: 'Portugal added: the truck ban on Porto’s inner ring road VCI, the bans for dangerous goods, and truck parking areas. No live traffic jams yet, because Portugal has no open source for them.',
