@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-24d', d: '2026-12-24',
+  nl: 'Portugal erbij: het rijverbod voor vrachtwagens op de binnenring VCI van Porto, de verboden voor gevaarlijke stoffen en parkeerplaatsen voor vrachtwagens. Live files zijn er nog niet, want daar is in Portugal geen open bron voor.',
+  en: 'Portugal added: the truck ban on Porto’s inner ring road VCI, the bans for dangerous goods, and truck parking areas. No live traffic jams yet, because Portugal has no open source for them.',
+  de: 'Portugal ist dabei: das Lkw-Fahrverbot auf dem inneren Ring VCI in Porto, die Verbote für Gefahrgut und Lkw-Parkplätze. Live-Staus gibt es noch nicht, weil es in Portugal dafür keine offene Quelle gibt.',
+  pl: 'Dodano Portugalię: zakaz dla ciężarówek na wewnętrznej obwodnicy VCI w Porto, zakazy dla towarów niebezpiecznych i parkingi dla ciężarówek. Bieżących korków jeszcze nie ma, bo w Portugalii brakuje otwartego źródła.',
+  fr: 'Le Portugal est ajouté : l’interdiction des PL sur la rocade intérieure VCI de Porto, les interdictions pour les matières dangereuses et des parkings poids lourds. Pas encore de bouchons en direct : le Portugal n’a pas de source ouverte.',
+  lt: 'Pridėta Portugalija: draudimas sunkvežimiams Porto vidiniame žiede VCI, draudimai pavojingiems kroviniams ir sunkvežimių aikštelės. Tiesioginių spūsčių dar nėra, nes Portugalijoje nėra atviro šaltinio.',
+  lv: 'Pievienota Portugāle: aizliegums kravas auto Porto iekšējā lokā VCI, aizliegumi bīstamām kravām un kravas auto stāvvietas. Tiešsaistes sastrēgumu vēl nav, jo Portugālē nav atvērta avota.',
+  et: 'Lisatud Portugal: veokite sõidukeeld Porto siseringteel VCI, ohtlike veoste keelud ja veokiparklad. Reaalajas ummikuid veel pole, sest Portugalis pole selleks avatud allikat.',
+  cs: 'Přidáno Portugalsko: zákaz kamionů na vnitřním okruhu VCI v Portu, zákazy pro nebezpečné věci a parkoviště pro kamiony. Aktuální kolony zatím nejsou, protože v Portugalsku není otevřený zdroj.',
+  hu: 'Új: Portugália. A teherautók tilalma Porto belső körgyűrűjén (VCI), a veszélyes áruk tilalmai és kamionparkolók. Élő dugók még nincsenek, mert Portugáliában nincs hozzá nyílt forrás.',
+  ro: 'A fost adăugată Portugalia: interdicția pentru camioane pe inelul interior VCI din Porto, interdicțiile pentru mărfuri periculoase și parcări pentru camioane. Ambuteiaje în timp real nu sunt încă, fiindcă Portugalia nu are o sursă deschisă.',
+  bg: 'Добавена е Португалия: забраната за камиони по вътрешния ринг VCI в Порто, забраните за опасни товари и паркинги за камиони. Задръствания в реално време още няма, защото в Португалия липсва отворен източник.' },
 { id: '2026-12-24c', d: '2026-12-24',
   nl: 'Kies je een land, dan zie je onderaan en op de kaart alleen nog de bronnen en de uitleg van dat land. Bij alle landen staat alles er nog.',
   en: 'When you choose a country, the bottom of the page and the map now show only the sources and explanation for that country. With all countries selected, everything is still listed.',
