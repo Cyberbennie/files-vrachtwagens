@@ -2,3 +2,4 @@ site/data*.json
 site/data*.json.tmp
 logs/
 cache/
+site/parkings-pl.json
