@@ -11,6 +11,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 const { computeFR, splitSituations, isEnded, banFR } = require("./convert.js");
+const { metCodes } = require("../codes.js");
 
 const BASE = "http://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/";
 const PARK = {
@@ -162,7 +163,7 @@ async function run() {
   if (!ev.sits.length) throw new Error("Bison Futé: geen meldingen");
   const out = computeFR(ev.sits);
   out.ban = banFR();
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   let pk = "";
   try { pk = await updateParkings(); } catch (e) { pk = ", parkings FOUT: " + e.message; }

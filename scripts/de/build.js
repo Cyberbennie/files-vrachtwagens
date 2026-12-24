@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { computeDE } = require("./convert.js");
+const { metCodes } = require("../codes.js");
 const BASE = "https://verkehr.autobahn.de/o/autobahn/";
 const DEST = path.join(__dirname, "..", "..", "site", "data-de.json");
 const MIN_AGE_MS = 3.5 * 60 * 1000; // niet vaker dan ongeveer elke 4 minuten ophalen
@@ -39,7 +40,7 @@ async function run({ force = false } = {}) {
   if (failed > roads.length / 2) throw new Error("Autobahn API: " + failed + " verzoeken mislukt");
   const out = computeDE(R);
   out.stats.failed = failed;
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   return `${out.files.length} files, ${out.inc.length} meldingen (${failed} verzoeken mislukt)`;
 }

@@ -44,6 +44,19 @@ Op de server: `tail -n 20 /opt/files-vrachtwagens/logs/de.log`.
 
 Let op: GitHub zet geplande taken stil als er 60 dagen niets aan de repository verandert. Dan krijg je een mail en zet je hem met één klik weer aan.
 
+## Codes en maten voor de app en de routeplanner
+`scripts/codes.js` voegt in elk databestand (`site/data-*.json`) aan elke file en melding een vaste `code` toe, en waar bekend de maat als getal in `max`. De oude velden blijven staan; de site gebruikt die. Bouw de app op `code` en `max`, niet op de Nederlandse teksten.
+```
+{ "t": "Afsluiting", "sub": "Hoogtebeperking", "com": "4,38 m", "code": "height_limit", "max": { "height": 4.38 }, ... }
+```
+- Dicht: `road_closed`, `carriageway_closed`, `tunnel_closed`, `lane_closed`, `ramp_closed` (op- of afrit, verbindingsweg of parallelbaan: de snelweg zelf is open), `closure_other`, `roadworks`.
+- Maten: `height_limit`, `width_limit`, `length_limit` (meter), `weight_limit` (ton). `max` heeft `height`, `width`, `length` of `weight`. Geeft de bron geen maat, dan ontbreekt `max`. In Duitsland kan `max.width` ook bij een andere code staan.
+- Alleen waarschuwen: `snow_chains`, `winter_ban_possible`, `extra_ban_possible`, `truck_metering`.
+- Overig: `accident`, `breakdown`, `obstacle`, `wrong_way_driver`, `queue`, `other`. Files: `stationary`, `queue`, `slow`.
+- `lorry: true` betekent nog steeds: geldt alleen voor vrachtwagens.
+
+Testen: `node --test scripts/codes.test.js`
+
 ## Lokaal draaien
 ```
 node scripts/build.js   # schrijft site/data-nl.json, site/data-de.json, site/data-be.json, site/data-wal.json, site/data-fr.json en site/data-at.json (Node 20+)

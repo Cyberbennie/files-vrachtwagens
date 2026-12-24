@@ -8,6 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const { eventsLU, filesLU, parkingsLU, parkingStatusLU, banLU } = require("./convert.js");
+const { metCodes } = require("../codes.js");
 const ROOT = path.join(__dirname, "..", "..");
 const DEST = path.join(ROOT, "site", "data-lu.json");
 const CACHE = path.join(ROOT, "cache");
@@ -69,7 +70,7 @@ async function run() {
       notes.push(`${out.parkings.length} parkings (${n} met bezetting)`);
     } catch (e) { notes.push(`${out.parkings.length} parkings, bezetting: ` + e.message); }
   }
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   return notes.join(", ");
 }
