@@ -49,7 +49,7 @@ const inCc = x => cc === 'all' || (x.cc || 'NL') === cc;
 function merge(){
   const ds = Object.values(SRC).map(s => s.d).filter(Boolean);
   const live = ds.filter(d => !d.static);
-  D = {gen: (live.length ? live : ds).map(d => d.gen).sort()[0] || '', files: ds.flatMap(d => d.files).sort((a,b) => b.delay - a.delay), inc: ds.flatMap(d => d.inc), parkings: ds.flatMap(d => d.parkings || [])};
+  D = {gen: (live.length ? live : ds).map(d => d.gen).sort()[0] || '', files: ds.flatMap(d => d.files).sort((a,b) => b.delay - a.delay || (b.st||'').localeCompare(a.st||'')), inc: ds.flatMap(d => d.inc), parkings: ds.flatMap(d => d.parkings || [])};
 }
 function makeGroups(){
 const F = D.files.filter(inCc), I = D.inc.filter(inCc);
@@ -275,7 +275,7 @@ function render(){
   showBan();
   list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(tab !== 'lorry' && cc === 'WAL' ? T.noLiveWAL : tab !== 'lorry' && cc === 'AT' && SRC.AT.d && SRC.AT.d.static ? T.at.noLive : tab !== 'lorry' && cc === 'CH' && SRC.CH.d && SRC.CH.d.static ? T.ch.noLive : tab !== 'lorry' && cc === 'IT' && SRC.IT.d && SRC.IT.d.static ? T.it.noLive : T.empty)}</p>`;
   const s = document.getElementById('sum');
-  if (tab === 'files') s.textContent = T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
+  if (tab === 'files') s.textContent = items.length && items.every(f => f.nd) ? T.newest : T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
   else s.textContent = T.newest;
   try { localStorage.setItem('fw-tab', tab); localStorage.setItem('fw-hw', hw.checked ? '1' : '0'); } catch(e) {}
 }

@@ -47,6 +47,7 @@ function parseIT(xml) {
 function roadIT(title) {
   const m = String(title).match(/^(A|SS|RA|R|NSA|T)\s?0*(\d{1,3})\s?(bis|ter|quater|racc|dir|var|a|r)?\b(?:\s(bis|racc|dir|var)\b)?/i);
   if (!m) return '';
+  if (/^RA?$/i.test(m[1]) && m[2] === '32') return 'SS675';   // Raccordo Viterbo-Terni
   const p = m[1].toUpperCase() === 'R' ? 'RA' : m[1].toUpperCase();
   return p + m[2] + (m[3] || m[4] || '').toLowerCase();
 }
@@ -282,6 +283,8 @@ const LETTERLIJK = [[/autostrada del sole|autosole|milano\s*\/\s*bologna|milano 
   [/milano\s*\/\s*genova/i, 'A7'], [/piacenza\s*\/\s*torino|torino\s*\/\s*alessandria/i, 'A21'], [/savona\s*\/\s*torino/i, 'A6'], [/aosta\s*\/\s*torino/i, 'A5'], [/bologna\s*\/\s*padova/i, 'A13'], [/santhi.\s*\/\s*ivrea|ivrea\s*\/\s*santhi/i, 'A4']];
 function parkingsIT(rows, geo) {
   const list = [], missed = [];
+  // A22 (Brennero km 0 - Modena km 313): de lijst noemt bijna altijd de kilometer, die rekenen we uit langs de weg
+  const a22 = pathIT('A22', nearestIT(geo.roads.A22, [47.007, 11.507]).p, nearestIT(geo.roads.A22, [44.665, 10.86]).p, geo), L22 = a22 ? lenIT(a22) : 0;
   const all = [];
   for (const k in geo.jun) if (k[0] === 'A' || k.startsWith('RA')) for (const j of geo.jun[k]) if (j.svc) all.push({ ...j, k });
   for (const r of rows) {
@@ -292,17 +295,20 @@ function parkingsIT(rows, geo) {
     const m = D.match(/(?:^|Autostrada |Uscita )A\s?\/?\s?(\d{1,2})\b/);
     let road = m ? 'A' + m[1] : hit ? hit[1] : '';
     if (road === 'A3' && /\((SA|PZ|CS|CZ|RC|VV)\)/.test(D)) road = 'A2';   // A3 Salerno-Reggio Calabria heet nu A2
+    if (/mestre/i.test(D)) road = 'A57';
     const nt = tokIT(c('C').replace(/^\W*area di (servizio|sosta)\W*/i, '')), dirs = ['nord', 'sud', 'est', 'ovest', 'interna', 'esterna'];
     const core = nt.filter(x => !dirs.includes(x)), dw = nt.find(x => dirs.includes(x));
     let p = null;
-    if (core.length) {
+    const km = road === 'A22' && L22 ? D.match(/km\.? ?(\d{1,3}(?:[.,]\d+)?)/i) : null;
+    if (km) p = alongIT(a22, Math.min(parseFloat(km[1].replace(',', '.')) / 313, 1) * L22).p;
+    if (!p && core.length) {
       const q = all.filter(j => (!road || j.k === road) && core.every(x => j.t.includes(x)));
       const one = q.find(j => dw && j.t.includes(dw)) || q[0];
       if (one && (road || q.every(j => distIT(j.p, one.p) < 3000))) { p = one.p; road = road || one.k; }
     }
     if (!p && road && geo.roads[road]) {
       const q = D.match(/\d{4,5} (.+?)(?: - .*| – .*)? ?\(/), names = q ? [q[1], ...q[1].split(/[-/]| di /)] : [];
-      for (const n of [...names, core.join(' ')]) { const f = findIT(n, road, geo)[0]; if (f && f.s > 50) { p = f.p; break; } }
+      for (const n of names.length ? names : [core.join(' ')]) { const f = findIT(n, road, geo)[0]; if (f && f.s > 50) { p = f.p; break; } }
     }
     if (!p) { missed.push(c('C') + ' | ' + D); continue; }
     const name = c('C').replace(/^area di (servizio|sosta)\s*-?\s*/i, '').replace(/([A-ZÀ-Ú])([A-ZÀ-Ú']+)/g, (x, a, b) => a + b.toLowerCase());
