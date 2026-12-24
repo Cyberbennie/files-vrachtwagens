@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-24a', d: '2026-12-24',
+  nl: 'Italië erbij: files, ongevallen, pech en afsluitingen op de tolsnelwegen en staatswegen (CCISS), vrachtwagenparkings en het rijverbod voor vrachtwagens > 7,5 t met alle dagen van 2027 en de uitzonderingen.',
+  en: 'Italy added: traffic jams, accidents, breakdowns and closures on the toll motorways and state roads (CCISS), truck parking areas and the driving ban for trucks > 7.5 t with all days of 2027 and the exemptions.',
+  de: 'Italien ist dabei: Staus, Unfälle, Pannen und Sperrungen auf Mautautobahnen und Staatsstraßen (CCISS), Lkw-Parkplätze und das Fahrverbot für Lkw > 7,5 t mit allen Tagen von 2027 und den Ausnahmen.',
+  pl: 'Dodano Włochy: korki, wypadki, awarie i zamknięcia na autostradach płatnych i drogach krajowych (CCISS), parkingi dla ciężarówek oraz zakaz ruchu dla ciężarówek > 7,5 t ze wszystkimi dniami 2027 roku i wyjątkami.',
+  fr: 'L’Italie est ajoutée : bouchons, accidents, pannes et fermetures sur les autoroutes à péage et les routes nationales (CCISS), aires poids lourds et l’interdiction pour les PL > 7,5 t avec tous les jours de 2027 et les dérogations.',
+  lt: 'Pridėta Italija: spūstys, avarijos, gedimai ir uždarymai mokamuose greitkeliuose ir valstybiniuose keliuose (CCISS), sunkvežimių aikštelės ir draudimas sunkvežimiams > 7,5 t su visomis 2027 m. dienomis ir išimtimis.',
+  lv: 'Pievienota Itālija: sastrēgumi, avārijas, bojājumi un slēgšanas uz maksas automaģistrālēm un valsts ceļiem (CCISS), kravas auto stāvvietas un aizliegums kravas auto > 7,5 t ar visām 2027. gada dienām un izņēmumiem.',
+  et: 'Lisatud Itaalia: ummikud, õnnetused, rikked ja sulgemised tasulistel kiirteedel ja riigimaanteedel (CCISS), veokiparklad ning sõidukeeld veokitele > 7,5 t koos kõigi 2027. aasta päevade ja eranditega.',
+  cs: 'Přidána Itálie: kolony, nehody, poruchy a uzavírky na placených dálnicích a státních silnicích (CCISS), parkoviště pro kamiony a zákaz jízdy pro kamiony > 7,5 t se všemi dny roku 2027 a výjimkami.',
+  hu: 'Új: Olaszország. Dugók, balesetek, műszaki hibák és lezárások a fizetős autópályákon és állami utakon (CCISS), kamionparkolók, valamint a 7,5 t feletti kamionok tilalma 2027 összes napjával és a kivételekkel.',
+  ro: 'A fost adăugată Italia: ambuteiaje, accidente, pene și închideri pe autostrăzile cu taxă și drumurile de stat (CCISS), parcări pentru camioane și interdicția pentru camioane > 7,5 t cu toate zilele din 2027 și excepțiile.',
+  bg: 'Добавена е Италия: задръствания, катастрофи, аварии и затваряния по платените магистрали и държавните пътища (CCISS), паркинги за камиони и забраната за камиони > 7,5 т с всички дни на 2027 г. и изключенията.' },
 { id: '2026-12-23a', d: '2026-12-23',
   nl: 'Zwitserland erbij: files, ongevallen, afsluitingen en gesloten passen op de snelwegen en hoofdwegen (ASTRA), tijdelijke beperkingen in hoogte, breedte en gewicht, 200 vrachtwagenparkings en het nacht- en zondagsverbod voor vrachtwagens > 3,5 t met de uitzonderingen.',
   en: 'Switzerland added: traffic jams, accidents, closures and closed passes on the motorways and main roads (ASTRA), temporary height, width and weight limits, 200 truck parking areas and the night and Sunday ban for trucks > 3.5 t with its exemptions.',
