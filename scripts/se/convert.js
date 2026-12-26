@@ -62,7 +62,7 @@ const roadSE = d => {
 
 // eerste regel die past; waarde = Nederlandse sleutel die op de site vertaald wordt. (?<!..) in plaats van \b: \b werkt niet bij å, ä en ö
 const QUEUE_SE = /(?<![a-zåäö])kö(?:er|bildning|ande)?(?![a-zåäö])|queu|stationaryTraffic|slowTraffic|långsam(?:t|ma)? (?:trafik|kö)|stillastående/i;
-const CLOSED_SE = /(?:väg(?:en|bana|banan)?|körbana(?:n)?|bro(?:n)?|tunnel(?:n)?) (?:är )?(?:helt |tillfälligt )?avstängd|avstängd (?:väg|körbana|bro|tunnel)|roadClosed|carriagewayClosures|bridgeClosed|tunnelClosed/i;
+const CLOSED_SE = /(?:väg(?:en|bana|banan)?|körbana(?:n)?|bro(?:n)?|tunnel(?:n)?) (?:är )?(?:helt |tillfälligt )?avstängd(?! för (?:tung|lastbil))|avstängd (?:väg|körbana|bro|tunnel)|roadClosed|carriagewayClosures|bridgeClosed|tunnelClosed/i;
 const RAMP_SE = /påfart|avfart|(?<![a-zåäö])ramp|slipRoad|entryClosed|exitClosed/i;
 const CAUSE_SE = [[/olycka|accident/i, 'Ongeval'], [/broarbet|bridge.?(?:work|maint)/i, 'Werk aan brug'], [/tunnelarbet/i, 'Werk aan tunnel'], [/beläggning|resurfacing/i, 'Wegdek vernieuwen'], [/räcke|barrier/i, 'Werk aan vangrails'],
   [/bärgning|recovery/i, 'Bergingswerkzaamheden'], [/fordonshaveri|haveri|brokenDown/i, 'Voertuig met pech'], [/tappad last|tappat gods|shedLoad/i, 'Verloren lading'], [/översväm|vatten på|flooding/i, 'Water op de weg'],
