@@ -3,7 +3,7 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
-{ id: '2026-12-26e', d: '2026-12-26',
+{ id: '2026-12-26f', d: '2026-12-26',
   nl: 'Zweden: de live files, afsluitingen, ongevallen, werken en gewichtsbeperkingen van de Zweedse wegbeheerder staan nu op de site.',
   en: 'Sweden: live traffic jams, closures, accidents, roadworks and weight limits from the Swedish road authority are now on the site.',
   de: 'Schweden: Live-Staus, Sperrungen, Unfälle, Baustellen und Gewichtsbeschränkungen der schwedischen Straßenbehörde stehen jetzt auf der Seite.',
@@ -16,6 +16,19 @@ window.UPDATES = [
   hu: 'Svédország: a svéd közútkezelő élő dugó-, lezárás-, baleset-, útépítés- és súlykorlátozás-adatai már az oldalon vannak.',
   ro: 'Suedia: ambuteiajele, închiderile, accidentele, lucrările și limitele de greutate în timp real de la administratorul suedez sunt acum pe site.',
   bg: 'Швеция: задръстванията, затварянията, катастрофите, ремонтите и ограниченията на теглото в реално време от шведската пътна администрация вече са на сайта.' },
+{ id: '2026-12-26e', d: '2026-12-26',
+  nl: 'Engeland erbij: 116 vrachtwagenparkings en de regels voor de HGV levy, Londen, Dartford en de maximumsnelheden. Live afsluitingen volgen later.',
+  en: 'England added: 116 truck parking areas and the rules on the HGV levy, London, Dartford and speed limits. Live closures will follow later.',
+  de: 'England ist dabei: 116 Lkw-Parkplätze und die Regeln zu HGV Levy, London, Dartford und Tempolimits. Live-Sperrungen folgen später.',
+  pl: 'Dodano Anglię: 116 parkingów dla ciężarówek oraz zasady dotyczące HGV levy, Londynu, Dartford i ograniczeń prędkości. Zamknięcia na żywo pojawią się później.',
+  fr: 'L’Angleterre est ajoutée : 116 parkings PL et les règles sur la HGV levy, Londres, Dartford et les limitations de vitesse. Les fermetures en direct suivront plus tard.',
+  lt: 'Pridėta Anglija: 116 sunkvežimių aikštelių ir taisyklės dėl HGV levy, Londono, Dartfordo ir greičio ribų. Tiesioginiai uždarymai bus vėliau.',
+  lv: 'Pievienota Anglija: 116 kravas auto stāvvietas un noteikumi par HGV levy, Londonu, Dartfordu un ātruma ierobežojumiem. Tiešsaistes slēgšanas būs vēlāk.',
+  et: 'Lisatud Inglismaa: 116 veokiparklat ning HGV levy, Londoni, Dartfordi ja kiiruspiirangute reeglid. Reaalajas sulgemised lisanduvad hiljem.',
+  cs: 'Přidána Anglie: 116 parkovišť pro kamiony a pravidla pro HGV levy, Londýn, Dartford a rychlostní limity. Živé uzavírky přibudou později.',
+  hu: 'Új ország: Anglia, 116 kamionparkolóval, valamint a HGV levy, London, Dartford és a sebességhatárok szabályaival. Az élő lezárások később következnek.',
+  ro: 'A fost adăugată Anglia: 116 parcări pentru camioane și regulile privind HGV levy, Londra, Dartford și limitele de viteză. Închiderile în direct vor urma mai târziu.',
+  bg: 'Добавена е Англия: 116 паркинга за камиони и правилата за HGV levy, Лондон, Дартфорд и ограниченията на скоростта. Затварянията на живо ще последват по-късно.' },
 { id: '2026-12-26d', d: '2026-12-26',
   nl: 'Noorwegen erbij: files, ongevallen, afsluitingen, winterdichte bergpassen en beperkingen voor vrachtwagens, 65 rustplaatsen voor vrachtwagens en de regels voor de tolbadge, winterbanden en sneeuwkettingen.',
   en: 'Norway added: traffic jams, accidents, closures, mountain passes closed for winter and truck restrictions, 65 truck rest areas and the rules on the toll tag, winter tyres and snow chains.',
