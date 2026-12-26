@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26b', d: '2026-12-26',
+  nl: 'Denemarken: de live files, ongevallen, afsluitingen en werken komen nu wel binnen.',
+  en: 'Denmark: live traffic jams, accidents, closures and roadworks are now coming in.',
+  de: 'Dänemark: Live-Staus, Unfälle, Sperrungen und Baustellen kommen jetzt an.',
+  pl: 'Dania: korki, wypadki, zamknięcia i roboty drogowe na żywo są już dostępne.',
+  fr: 'Danemark : les bouchons, accidents, fermetures et travaux en direct arrivent maintenant.',
+  lt: 'Danija: tiesioginė informacija apie spūstis, avarijas, uždarymus ir kelio darbus jau gaunama.',
+  lv: 'Dānija: tiešsaistes dati par sastrēgumiem, avārijām, slēgšanu un ceļa darbiem tagad ir pieejami.',
+  et: 'Taani: reaalajas ummikud, õnnetused, sulgemised ja teetööd jõuavad nüüd meieni.',
+  cs: 'Dánsko: živé kolony, nehody, uzavírky a práce na silnici už přicházejí.',
+  hu: 'Dánia: az élő dugók, balesetek, lezárások és útmunkák most már megérkeznek.',
+  ro: 'Danemarca: ambuteiajele, accidentele, închiderile și lucrările în timp real sunt acum disponibile.',
+  bg: 'Дания: задръстванията, катастрофите, затварянията и ремонтите в реално време вече пристигат.' },
 { id: '2026-12-26a', d: '2026-12-26',
   nl: 'Denemarken: de live files en meldingen komen op dit moment niet altijd binnen. De site zegt dat nu duidelijk; de regels en de 64 parkeerplaatsen voor vrachtwagens staan er wel.',
   en: 'Denmark: live traffic jams and messages do not always reach us at the moment. The site now says so clearly; the rules and the 64 truck parking areas are still shown.',
