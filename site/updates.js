@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26a', d: '2026-12-26',
+  nl: 'Denemarken: de live files en meldingen komen op dit moment niet altijd binnen. De site zegt dat nu duidelijk; de regels en de 64 parkeerplaatsen voor vrachtwagens staan er wel.',
+  en: 'Denmark: live traffic jams and messages do not always reach us at the moment. The site now says so clearly; the rules and the 64 truck parking areas are still shown.',
+  de: 'Dänemark: Live-Staus und Meldungen kommen zurzeit nicht immer an. Die Seite sagt das jetzt deutlich; die Regeln und die 64 Lkw-Parkplätze sind weiterhin da.',
+  pl: 'Dania: korki i komunikaty na żywo obecnie nie zawsze do nas docierają. Strona teraz wyraźnie o tym informuje; przepisy i 64 parkingi dla ciężarówek są nadal widoczne.',
+  fr: 'Danemark : les bouchons et messages en direct ne nous parviennent pas toujours en ce moment. Le site le dit maintenant clairement ; les règles et les 64 parkings poids lourds restent affichés.',
+  lt: 'Danija: tiesioginės spūstys ir pranešimai šiuo metu mus pasiekia ne visada. Dabar svetainė tai aiškiai nurodo; taisyklės ir 64 sunkvežimių aikštelės rodomos toliau.',
+  lv: 'Dānija: tiešsaistes sastrēgumi un ziņojumi pašlaik ne vienmēr mūs sasniedz. Vietne to tagad skaidri norāda; noteikumi un 64 kravas auto stāvvietas joprojām ir redzamas.',
+  et: 'Taani: reaalajas ummikud ja teated ei jõua praegu alati meieni. Leht ütleb seda nüüd selgelt; reeglid ja 64 veokiparklat on endiselt näha.',
+  cs: 'Dánsko: živé kolony a zprávy k nám teď nepřicházejí vždy. Stránka to nyní jasně uvádí; pravidla a 64 parkovišť pro kamiony zůstávají.',
+  hu: 'Dánia: az élő dugók és üzenetek jelenleg nem mindig érkeznek meg. Az oldal ezt most egyértelműen jelzi; a szabályok és a 64 kamionparkoló továbbra is látható.',
+  ro: 'Danemarca: ambuteiajele și mesajele în timp real nu ajung mereu la noi în acest moment. Site-ul spune acum clar acest lucru; regulile și cele 64 de parcări pentru camioane rămân afișate.',
+  bg: 'Дания: задръстванията и съобщенията в реално време в момента не винаги достигат до нас. Сайтът вече го казва ясно; правилата и 64-те паркинга за камиони остават.' },
 { id: '2026-12-24g', d: '2026-12-24',
   nl: 'Tsjechië erbij: het rijverbod boven 7,5 t op zon- en feestdagen en in de zomer, 94 parkeerplaatsen voor vrachtwagens, en uitleg over tol, inhaalverbod, winterbanden en Praag. Live files zijn er nog niet; die geeft Tsjechië alleen na registratie.',
   en: 'Czechia added: the driving ban above 7.5 t on Sundays, public holidays and in summer, 94 truck parking areas, and information on tolls, the overtaking ban, winter tyres and Prague. No live traffic jams yet; Czechia only provides them after registration.',
