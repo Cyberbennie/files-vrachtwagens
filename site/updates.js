@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26h', d: '2026-12-26',
+  nl: 'Litouwen toegevoegd: werk, afsluitingen, zwakke bruggen en beperkingen, berekende files op de A-wegen, 14 vrachtwagenparkings en de tol per kilometer vanaf 1 januari 2027. Wat we niet konden bevestigen, staat er duidelijk bij.',
+  en: 'Lithuania added: roadworks, closures, weak bridges and restrictions, calculated traffic jams on the A roads, 14 truck parking areas and the toll per kilometre from 1 January 2027. What we could not confirm is clearly marked.',
+  de: 'Litauen hinzugefügt: Baustellen, Sperrungen, schwache Brücken und Beschränkungen, berechnete Staus auf den A-Straßen, 14 Lkw-Parkplätze und die Maut pro Kilometer ab 1. Januar 2027. Was wir nicht bestätigen konnten, ist klar gekennzeichnet.',
+  pl: 'Dodano Litwę: roboty, zamknięcia, słabe mosty i ograniczenia, obliczone korki na drogach A, 14 parkingów dla ciężarówek i opłata za kilometr od 1 stycznia 2027 r. To, czego nie udało się potwierdzić, jest wyraźnie zaznaczone.',
+  fr: 'Lituanie ajoutée : travaux, fermetures, ponts fragiles et restrictions, bouchons calculés sur les routes A, 14 parkings PL et le péage au kilomètre à partir du 1er janvier 2027. Ce que nous n’avons pas pu confirmer est clairement indiqué.',
+  lt: 'Pridėta Lietuva: kelio darbai, uždarymai, silpni tiltai ir apribojimai, apskaičiuotos spūstys A keliuose, 14 sunkvežimių aikštelių ir rinkliava už kilometrą nuo 2027 m. sausio 1 d. Kas nepatvirtinta, aiškiai pažymėta.',
+  lv: 'Pievienota Lietuva: ceļa darbi, slēgšanas, vāji tilti un ierobežojumi, aprēķināti sastrēgumi uz A ceļiem, 14 kravas auto stāvvietas un nodeva par kilometru no 2027. gada 1. janvāra. Tas, ko nevarējām apstiprināt, ir skaidri norādīts.',
+  et: 'Lisatud Leedu: teetööd, sulgemised, nõrgad sillad ja piirangud, arvutatud ummikud A-teedel, 14 veokiparklat ja kilomeetripõhine teemaks alates 1. jaanuarist 2027. Kinnitamata info on selgelt märgitud.',
+  cs: 'Přidána Litva: práce, uzavírky, slabé mosty a omezení, vypočtené kolony na silnicích A, 14 parkovišť pro kamiony a mýto za kilometr od 1. ledna 2027. Co se nepodařilo potvrdit, je jasně označeno.',
+  hu: 'Új ország: Litvánia, útépítésekkel, lezárásokkal, gyenge hidakkal és korlátozásokkal, számított dugókkal az A-utakon, 14 kamionparkolóval és a 2027. január 1-jétől érvényes kilométerdíjjal. Amit nem tudtunk megerősíteni, azt egyértelműen jelöljük.',
+  ro: 'Am adăugat Lituania: lucrări, închideri, poduri slăbite și restricții, ambuteiaje calculate pe drumurile A, 14 parcări pentru camioane și taxa pe kilometru de la 1 ianuarie 2027. Ce nu am putut confirma este marcat clar.',
+  bg: 'Добавена е Литва: ремонти, затваряния, слаби мостове и ограничения, изчислени задръствания по пътищата A, 14 паркинга за камиони и такса на километър от 1 януари 2027 г. Това, което не успяхме да потвърдим, е ясно отбелязано.' },
 { id: '2026-12-26g', d: '2026-12-26',
   nl: 'Engeland is nu het hele Verenigd Koninkrijk: regels voor Schotland, Wales en Noord-Ierland, 135 vrachtwagenparkings en live meldingen uit Wales en Noord-Ierland. Live meldingen uit Engeland en Schotland zijn er nog niet.',
   en: 'England is now the whole United Kingdom: rules for Scotland, Wales and Northern Ireland, 135 truck parking areas and live messages from Wales and Northern Ireland. There are no live messages from England and Scotland yet.',
