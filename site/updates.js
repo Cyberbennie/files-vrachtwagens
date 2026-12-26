@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26i', d: '2026-12-26',
+  nl: 'Letland toegevoegd: vignet, regels in Riga, snelheid, de grens met Rusland en Belarus en 9 vrachtwagenparkings. Live meldingen volgen zodra onze toegang bij de Letse wegbeheerder klaar is. Wat we niet konden bevestigen, staat er duidelijk bij.',
+  en: 'Latvia added: vignette, rules in Riga, speed limits, the border with Russia and Belarus and 9 truck parking areas. Live messages will follow once our access to the Latvian road authority’s data is ready. What we could not confirm is clearly marked.',
+  de: 'Lettland hinzugefügt: Vignette, Regeln in Riga, Tempolimits, die Grenze zu Russland und Belarus und 9 Lkw-Parkplätze. Live-Meldungen folgen, sobald unser Zugang bei der lettischen Straßenbehörde bereit ist. Was wir nicht bestätigen konnten, ist klar gekennzeichnet.',
+  pl: 'Dodano Łotwę: winieta, zasady w Rydze, prędkość, granica z Rosją i Białorusią oraz 9 parkingów dla ciężarówek. Komunikaty na żywo pojawią się, gdy będziemy mieć dostęp do danych łotewskiego zarządcy dróg. To, czego nie udało się potwierdzić, jest wyraźnie zaznaczone.',
+  fr: 'Lettonie ajoutée : vignette, règles à Riga, vitesses, frontière avec la Russie et le Bélarus et 9 parkings PL. Les messages en direct suivront dès que notre accès aux données du gestionnaire letton sera prêt. Ce que nous n’avons pas pu confirmer est clairement indiqué.',
+  lt: 'Pridėta Latvija: vinjetė, taisyklės Rygoje, greitis, siena su Rusija ir Baltarusija ir 9 sunkvežimių aikštelės. Tiesioginiai pranešimai atsiras, kai turėsime prieigą prie Latvijos kelių valdytojo duomenų. Kas nepatvirtinta, aiškiai pažymėta.',
+  lv: 'Pievienota Latvija: vinjete, noteikumi Rīgā, ātrums, robeža ar Krieviju un Baltkrieviju un 9 kravas auto stāvvietas. Tiešsaistes ziņojumi sekos, tiklīdz būs gatava mūsu piekļuve Latvijas Valsts ceļu datiem. Tas, ko nevarējām apstiprināt, ir skaidri norādīts.',
+  et: 'Lisatud Läti: vinjett, reeglid Riias, kiirus, piir Venemaa ja Valgevenega ning 9 veokiparklat. Reaalajas teated lisanduvad, kui meie ligipääs Läti teedeameti andmetele on valmis. Kinnitamata info on selgelt märgitud.',
+  cs: 'Přidáno Lotyšsko: viněta, pravidla v Rize, rychlost, hranice s Ruskem a Běloruskem a 9 parkovišť pro kamiony. Živá hlášení přibudou, až budeme mít přístup k datům lotyšského správce silnic. Co se nepodařilo potvrdit, je jasně označeno.',
+  hu: 'Új ország: Lettország, a matricával, a rigai szabályokkal, a sebességgel, az orosz és a belarusz határral és 9 kamionparkolóval. Az élő bejelentések akkor jönnek, amikor elkészül a hozzáférésünk a lett közútkezelő adataihoz. Amit nem tudtunk megerősíteni, azt egyértelműen jeleztük.',
+  ro: 'Am adăugat Letonia: vinieta, regulile din Riga, viteza, granița cu Rusia și Belarus și 9 parcări pentru camioane. Mesajele în timp real vor urma când accesul nostru la datele administratorului leton va fi gata. Ce nu am putut confirma este marcat clar.',
+  bg: 'Добавена е Латвия: винетка, правила в Рига, скорост, границата с Русия и Беларус и 9 паркинга за камиони. Съобщенията в реално време ще се появят, когато получим достъп до данните на латвийската пътна администрация. Каквото не успяхме да потвърдим, е ясно отбелязано.' },
 { id: '2026-12-26h', d: '2026-12-26',
   nl: 'Litouwen toegevoegd: werk, afsluitingen, zwakke bruggen en beperkingen, berekende files op de A-wegen, 14 vrachtwagenparkings en de tol per kilometer vanaf 1 januari 2027. Wat we niet konden bevestigen, staat er duidelijk bij.',
   en: 'Lithuania added: roadworks, closures, weak bridges and restrictions, calculated traffic jams on the A roads, 14 truck parking areas and the toll per kilometre from 1 January 2027. What we could not confirm is clearly marked.',
