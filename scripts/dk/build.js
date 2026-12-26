@@ -6,26 +6,38 @@
 // Mislukt het ophalen, dan blijft de laatste stand staan met zijn oude tijd (de site toont dan dat hij oud is).
 // Is er nog nooit live informatie geweest, dan komt er een leeg bestand met static: true en zegt de site dat er geen live gegevens zijn.
 // Google weigert sommige servers op locatie (HTTP 403, "not available in your location"), bijvoorbeeld als het IP-adres verkeerd is ingedeeld.
+// Op onze server (OVH) geldt dat alleen voor IPv6 (26 dec 2026: IPv4 200, IPv6 403); daarom halen we deze bron alleen via IPv4 op.
 const fs = require("fs");
 const path = require("path");
+const https = require("https");
 const { eventsDK, makeGeoDK } = require("./convert.js");
 const DEST = path.join(__dirname, "..", "..", "site", "data-dk.json");
 const BASE = "https://storage.googleapis.com/trafikkort-data/geojson/";
 const LAYERS = ["current-queue", "current-other-traffic-announcements", "current-roadblocks", "current-blocking-events", "current-slippery-road", "current-strong-wind-traffic-announcements", "current-blocking-roadwork", "current-roadwork"];
 const MAX_OUD = 60 * 60e3;
 
+// fetch kan niet per aanvraag IPv4 kiezen, https.get wel
+function get4(url) {
+  return new Promise((ok, fail) => {
+    https.get(url, { family: 4, signal: AbortSignal.timeout(25000) }, r => {
+      const b = [];
+      r.on("data", d => b.push(d)).on("error", fail).on("end", () => ok({ status: r.statusCode, headers: r.headers, text: Buffer.concat(b).toString("utf8") }));
+    }).on("error", fail);
+  });
+}
+
 async function get(name) {
   for (let i = 1; ; i++) {
     try {
-      const r = await fetch(BASE + name + ".json", { signal: AbortSignal.timeout(25000) });
-      if (!r.ok) {
-        const loc = r.status === 403 && (await r.text().catch(() => "")).includes("not available in your location");
+      const r = await get4(BASE + name + ".json");
+      if (r.status !== 200) {
+        const loc = r.status === 403 && r.text.includes("not available in your location");
         throw new Error("HTTP " + r.status + (loc ? " (Google weigert de locatie van deze server)" : ""));
       }
-      const j = await r.json();
+      const j = JSON.parse(r.text);
       if (!Array.isArray(j.features)) throw new Error("onverwacht antwoord");
-      return { ...j, t: Date.parse(r.headers.get("last-modified") || "") || Date.now() };
-    } catch (e) { if (i === 2) throw new Error(name + ": " + ((e.cause && (e.cause.code || e.cause.message)) || e.message)); await new Promise(res => setTimeout(res, 2000)); }
+      return { ...j, t: Date.parse(r.headers["last-modified"] || "") || Date.now() };
+    } catch (e) { if (i === 2) throw new Error(name + ": " + (e.message || e.code)); await new Promise(res => setTimeout(res, 2000)); }
   }
 }
 
