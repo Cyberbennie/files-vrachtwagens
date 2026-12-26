@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26c', d: '2026-12-26',
+  nl: 'Zweden erbij: 153 parkeerplaatsen voor vrachtwagens en de regels voor het wegenvignet, winterbanden, Stockholm en Malmö, milieuzones en bruggeld. Live files en meldingen volgen zodra de koppeling met de Zweedse wegbeheerder aanstaat.',
+  en: 'Sweden added: 153 truck parking areas and the rules on the road vignette, winter tyres, Stockholm and Malmö, low emission zones and bridge charges. Live traffic jams and messages will follow once the connection to the Swedish road authority is switched on.',
+  de: 'Schweden ist dabei: 153 Lkw-Parkplätze und die Regeln zu Vignette, Winterreifen, Stockholm und Malmö, Umweltzonen und Brückengebühren. Live-Staus und Meldungen folgen, sobald die Verbindung zur schwedischen Straßenbehörde aktiv ist.',
+  pl: 'Dodano Szwecję: 153 parkingi dla ciężarówek oraz zasady dotyczące winiety, opon zimowych, Sztokholmu i Malmö, stref ekologicznych i opłat za mosty. Korki i komunikaty na żywo pojawią się po uruchomieniu połączenia ze szwedzkim zarządcą dróg.',
+  fr: 'La Suède est ajoutée : 153 parkings poids lourds et les règles sur la vignette, les pneus hiver, Stockholm et Malmö, les zones environnementales et les péages de pont. Les bouchons et messages en direct suivront dès que la liaison avec le gestionnaire suédois sera active.',
+  lt: 'Pridėta Švedija: 153 sunkvežimių aikštelės ir taisyklės dėl vinjetės, žieminių padangų, Stokholmo ir Malmės, taršos zonų ir tiltų mokesčio. Tiesioginės spūstys ir pranešimai atsiras įjungus ryšį su Švedijos kelių valdytoju.',
+  lv: 'Pievienota Zviedrija: 153 kravas auto stāvvietas un noteikumi par vinjeti, ziemas riepām, Stokholmu un Malmi, zemo emisiju zonām un tiltu maksu. Tiešsaistes sastrēgumi un ziņojumi sekos, kad būs ieslēgts savienojums ar Zviedrijas ceļu pārvaldi.',
+  et: 'Lisatud Rootsi: 153 veokiparklat ning reeglid teekleebise, talverehvide, Stockholmi ja Malmö, keskkonnatsoonide ja sillamaksu kohta. Reaalajas ummikud ja teated lisanduvad, kui ühendus Rootsi teedevalitsusega on sisse lülitatud.',
+  cs: 'Přidáno Švédsko: 153 parkovišť pro kamiony a pravidla pro dálniční známku, zimní pneumatiky, Stockholm a Malmö, nízkoemisní zóny a mostné. Živé kolony a zprávy přibudou, až bude zapnuto spojení se švédským správcem silnic.',
+  hu: 'Új ország: Svédország, 153 kamionparkolóval és a matrica, a téli gumi, Stockholm és Malmö, a környezetvédelmi zónák és a hídpénz szabályaival. Az élő dugók és üzenetek akkor jönnek, ha a svéd közútkezelővel létrejön a kapcsolat.',
+  ro: 'A fost adăugată Suedia: 153 de parcări pentru camioane și regulile privind vinieta, anvelopele de iarnă, Stockholm și Malmö, zonele de mediu și taxele de pod. Ambuteiajele și mesajele în timp real vor urma după activarea conexiunii cu administratorul suedez.',
+  bg: 'Добавена е Швеция: 153 паркинга за камиони и правилата за винетката, зимните гуми, Стокхолм и Малмьо, екологичните зони и таксите за мостове. Задръстванията и съобщенията в реално време ще се появят, когато връзката с шведската пътна администрация бъде включена.' },
 { id: '2026-12-26b', d: '2026-12-26',
   nl: 'Denemarken: de live files, ongevallen, afsluitingen en werken komen nu wel binnen.',
   en: 'Denmark: live traffic jams, accidents, closures and roadworks are now coming in.',
