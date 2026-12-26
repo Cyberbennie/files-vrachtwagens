@@ -40,11 +40,13 @@ function activeSE(d, now) {
   });
 }
 
+// Gemeente en provincie ("i Skåne län (M)") laten we weg.
 // "E4 från Trafikplats Häggvik till Trafikplats Kista i riktning mot Stockholm" -> "Tpl Häggvik – Tpl Kista (→ Stockholm)"
 function placeSE(s) {
   s = String(s || '').replace(/\s+/g, ' ').trim();
   const raw = s;
-  s = s.replace(/^(?:Europaväg|Riksväg|Länsväg|Väg|E)\s?\d+(?:\.\d+)?,?\s*/i, '').replace(/\btrafikplats\s+/gi, 'Tpl ').replace(/,?\s*i (?:båda|bägge) riktningar(?:na)?\.?/i, '').replace(/\.$/, '').trim();
+  s = s.replace(/^(?:Europaväg|Riksväg|Länsväg|Väg|E)\s?\d+(?:\.\d+)?,?\s*/i, '').replace(/\btrafikplats\s+/gi, 'Tpl ').replace(/,?\s*(?:i )?(?:båda|bägge) riktningar(?:na)?\.?/i, '')
+    .replace(/\s+i (?:[A-ZÅÄÖ][\wåäöÅÄÖ-]*\s+)+(?:kommun|stad)(?=\s+i |$)/, '').replace(/\s+i (?:[A-ZÅÄÖ][\wåäöÅÄÖ-]*\s+)+[Ll]än(?:\s*\([A-Z]+\))?$/, '').replace(/\.$/, '').trim();
   let to = '';
   const d = s.match(/,?\s*(?:i )?riktning (?:mot )?(.+)$/i) || s.match(/\s+mot (.+)$/i);
   if (d) { to = d[1]; s = s.slice(0, d.index); }
@@ -60,7 +62,7 @@ const roadSE = d => {
 
 // eerste regel die past; waarde = Nederlandse sleutel die op de site vertaald wordt. (?<!..) in plaats van \b: \b werkt niet bij å, ä en ö
 const QUEUE_SE = /(?<![a-zåäö])kö(?:er|bildning|ande)?(?![a-zåäö])|queu|stationaryTraffic|slowTraffic|långsam(?:t|ma)? (?:trafik|kö)|stillastående/i;
-const CLOSED_SE = /(?:väg(?:en|bana|banan)?|körbana(?:n)?|bro(?:n)?|tunnel(?:n)?) (?:är )?(?:helt |tillfälligt )?avstängd|avstängd (?:väg|körbana|bro|tunnel)|roadClosed|carriagewayClosures|bridgeClosed|tunnelClosed/i;
+const CLOSED_SE = /(?:väg(?:en|bana|banan)?|körbana(?:n)?|bro(?:n)?|tunnel(?:n)?) (?:är )?(?:helt |tillfälligt )?avstängd(?! för (?:tung|lastbil))|avstängd (?:väg|körbana|bro|tunnel)|roadClosed|carriagewayClosures|bridgeClosed|tunnelClosed/i;
 const RAMP_SE = /påfart|avfart|(?<![a-zåäö])ramp|slipRoad|entryClosed|exitClosed/i;
 const CAUSE_SE = [[/olycka|accident/i, 'Ongeval'], [/broarbet|bridge.?(?:work|maint)/i, 'Werk aan brug'], [/tunnelarbet/i, 'Werk aan tunnel'], [/beläggning|resurfacing/i, 'Wegdek vernieuwen'], [/räcke|barrier/i, 'Werk aan vangrails'],
   [/bärgning|recovery/i, 'Bergingswerkzaamheden'], [/fordonshaveri|haveri|brokenDown/i, 'Voertuig met pech'], [/tappad last|tappat gods|shedLoad/i, 'Verloren lading'], [/översväm|vatten på|flooding/i, 'Water op de weg'],
@@ -100,29 +102,55 @@ function limitsSE(s) {
   return out;
 }
 
+// Een situatie zet hetzelfde vaak in meerdere stukken neer (het werk, de afsluiting en de gewichtsbeperking los). Hier maken we er één geheel van:
+// plaats en toelichting overnemen van het dichtstbijzijnde stuk, dubbele weg, en geen "werk" of "rijstrook dicht" naast "weg dicht" op dezelfde plek.
+function tidySE(recs) {
+  for (const x of recs) if (!x.name) {
+    const o = recs.filter(y => y.name && y.road === x.road && distSE(x.p, y.p) < 10000).sort((a, b) => distSE(x.p, a.p) - distSE(x.p, b.p))[0];
+    if (o) { x.from = o.name; if (!x.det && o.det) x.det = o.det; }
+  }
+  for (const x of recs) if (x.from) { x.name = x.from; delete x.from; }
+  const same = (a, b) => a.road === b.road && a.name === b.name, closed = x => /^(?:Weg|Op- of afrit) dicht$/.test(x.sub), out = [];
+  for (const x of recs) {
+    if (closed(x) && recs.some(y => y.sub === 'Veerpont vaart niet' && y.road === x.road)) continue;
+    if (/^(?:Wegwerkzaamheden|Rijstrook dicht|Rijstrook geblokkeerd)$/.test(x.sub)) {
+      const c = recs.find(y => closed(y) && same(x, y));
+      if (c) { if (!c.cause) c.cause = x.cause || (x.sub === 'Wegwerkzaamheden' ? x.sub : ''); continue; }
+    }
+    // gewichtsbeperking zonder getal: weg als hetzelfde stuk weg er een met getal heeft, of helemaal dicht is voor vrachtwagens
+    if (x.sub === 'Gewichtsbeperking' && !x.ev.length && recs.some(y => y.road === x.road && (y.sub === 'Verboden voor vrachtwagens' || (y.sub === x.sub && y.ev.length)))) continue;
+    const o = out.find(y => y.t === x.t && y.sub === x.sub && same(x, y) && (!x.lorry || y.ev.join() === x.ev.join()));
+    if (o) { if (!o.cause) o.cause = x.cause; if (!o.det && x.det) o.det = x.det; continue; }
+    out.push(x);
+  }
+  return out;
+}
+
 function situationsSE(list, now) {
-  const files = [], inc = [], seen = new Set(), stats = { items: 0, skipped: 0, unknown: [] };
+  const files = [], inc = [], seen = new Set(), stats = { items: 0, skipped: {}, unknown: [] }, skip = why => { stats.skipped[why] = (stats.skipped[why] || 0) + 1; };
   for (const sit of list) {
     const devs = sit.Deleted ? [] : listSE(sit.Deviation);
     const main = devs.some(d => /olycka|hinder|vägarbete/i.test(d.MessageType || ''));
+    const first = inc.length;
     for (const d of devs) {
       stats.items++;
       const g = d.Geometry || {}, pt = wktSE((g.Point || {}).WGS84 || g.WGS84), ln = wktSE((g.Line || {}).WGS84);
       const p = pt[0] || ln[Math.floor(ln.length / 2)], line = ln.length > 1 ? ln : null;
       const st = msSE(d.StartTime), en = msSE(d.EndTime), type = String(d.MessageType || '');
-      if (!inSE(p) || d.Suspended || (st && st > now + 5 * 60e3) || (en && en <= now && !d.ValidUntilFurtherNotice) || !activeSE(d, now) || /viktig/i.test(type)) { stats.skipped++; continue; }
+      const no = !inSE(p) ? 'geen plaats' : d.Suspended ? 'inactief' : st && st > now + 5 * 60e3 ? 'nog niet begonnen' : en && en <= now && !d.ValidUntilFurtherNotice ? 'voorbij' : !activeSE(d, now) ? 'buiten werktijd' : /viktig/i.test(type) ? 'algemeen bericht' : '';
+      if (no) { skip(no); continue; }
       const text = [d.Header, d.Message].filter(Boolean).join('. ').replace(/\s+/g, ' ').trim();
       const code = [d.MessageCode, d.MessageCodeValue, d.TrafficRestrictionType].filter(Boolean).join(', ');
       const n = +d.RoadNumberNumeric || +(roadSE(d).match(/\d+/) || [0])[0], road = roadSE(d), small = road[0] !== 'E' && n >= 500;
       const base = { cc: 'SE', road, name: placeSE(d.LocationDescriptor) || d.RoadName || '', ...(small || !road ? { hw: false } : {}) };
       const id = [road, base.name, type, code, text, p].join('|');
-      if (seen.has(id)) { stats.skipped++; continue; }
+      if (seen.has(id)) { skip('dubbel'); continue; }
       seen.add(id);
       const both = d.AffectedDirectionValue === 'BothDirections', ramp = RAMP_SE.test(d.LocationDescriptor || '') || RAMP_SE.test(code), cause = pickSE(CAUSE_SE, code + ' ' + text) || '';
-      const rec = (t, sub, extra) => { inc.push({ ...base, t, sub, cause: '', com: '', lorry: false, st: isoSE(st), en: en > now ? isoSE(en) : '', p, line, both, slip: ramp, ...(d.Message ? { det: String(d.Message).replace(/\s+/g, ' ').trim().slice(0, 400) } : {}), ...extra }); };
+      const rec = (t, sub, extra) => { inc.push({ ...base, t, sub, cause: '', com: '', lorry: false, ev: [], st: isoSE(st), en: en > now ? isoSE(en) : '', p, line, both, slip: ramp, ...(d.Message ? { det: String(d.Message).replace(/\s+/g, ' ').trim().slice(0, 400) } : {}), ...extra }); };
       // veerponten horen in Zweden bij het wegennet: alleen melden als de pont niet vaart
       if (/färj/i.test(type)) {
-        if (/inställ|ur trafik|trafikerar inte|går inte/i.test(text)) rec('Afsluiting', 'Veerpont vaart niet', { name: d.Header || d.JourneyReference || base.name, slip: false }); else stats.skipped++;
+        if (/inställ|ur trafik|trafikerar inte|går inte/i.test(text)) rec('Afsluiting', 'Veerpont vaart niet', { name: d.Header || d.JourneyReference || base.name, slip: false }); else skip('veerpont vaart');
         continue;
       }
       if (QUEUE_SE.test(code)) {
@@ -141,22 +169,33 @@ function situationsSE(list, now) {
       const lane = ev.find(e => /^Rijstrook/.test(e));
       if (work) {
         // werk zonder hinder, en klein werk op kleine wegen: niet tonen
-        if (!lim.length && !lane && (+d.SeverityCode === 1 || (small && !(+d.SeverityCode > 2)))) { stats.skipped++; continue; }
+        if (!lim.length && !lane && (+d.SeverityCode === 1 || (small && !(+d.SeverityCode > 2)))) { skip('werk zonder hinder'); continue; }
         if (!lim.length || lane) rec('Afsluiting', lane || 'Wegwerkzaamheden', { cause: cause || (lane ? 'Wegwerkzaamheden' : ''), ev: ev.filter(e => e !== lane) });
         continue;
       }
+      // gewicht of snelheid als los stuk bij een andere melding; zonder getal alleen het gewicht noemen
+      if (/viktbegränsning|weightRestriction/i.test(code)) { if (!lim.length) rec('Afsluiting', 'Gewichtsbeperking', { lorry: true, cause }); continue; }
+      if (/hastighetsbegränsning|speedRestriction/i.test(code)) { if (!lim.length) skip('alleen snelheid'); continue; }
       if (/restriktion/i.test(type)) {
         // een rijstrook die dicht is door een ongeval of werk uit dezelfde situatie: die staat er al
-        if (lane && !main) rec('Afsluiting', lane, { cause, ev: ev.filter(e => e !== lane) }); else if (!lim.length) stats.skipped++;
+        if (lane && !main) rec('Afsluiting', lane, { cause, ev: ev.filter(e => e !== lane) }); else if (!lim.length) skip('beperking hoort bij andere melding');
         continue;
       }
-      if (main && !/hinder/i.test(type)) { stats.skipped++; continue; }
+      if (main && !/hinder/i.test(type)) { skip('beperking hoort bij andere melding'); continue; }
       const [t, sub] = pickSE(INC_SE, code || 'x')[1] !== 'Verkeersmelding' ? pickSE(INC_SE, code || 'x') : pickSE(INC_SE, text || 'x');
-      if (sub === 'Verkeersmelding') stats.unknown.push(code || type);
-      rec(t, sub, { ev });
+      if (sub === 'Verkeersmelding') { if (lim.length) continue; stats.unknown.push(code || type); }
+      rec(t, sub, { ev: sub === 'Verkeerslicht kapot' ? ev.filter(e => e !== 'Tijdelijk verkeerslicht') : ev });
     }
+    inc.push(...tidySE(inc.splice(first)));
   }
   return { files, inc, stats };
+}
+
+// "E4/E20 N Hallinge - Salem (145)" -> "Hallinge – Salem (145) (→ N)"; Zweeds O/Ö en V worden E en W
+function routeNameSE(s) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  const m = s.match(/^((?:E ?\d+|(?:Väg|Rv|Lv) ?\d+)(?:\/(?:E ?)?\d+)*) (?:([NSOÖV]) (?=\S))?(.+)$/i), d = m && m[2] && { N: 'N', S: 'S', O: 'E', Ö: 'E', V: 'W' }[m[2]];
+  return ((m ? m[3] : s) + (d ? ` (→ ${d})` : '')).replace(/ - /g, ' – ');
 }
 
 function routesSE(list, now) {
@@ -166,7 +205,7 @@ function routesSE(list, now) {
     if (x.Deleted || !(t > 0) || !(free > 0) || !(len >= 300) || l.length < 2 || !l.every(inSE) || !m || now - m > 15 * 60e3) continue;
     if (t < 1.5 * free || t - free < 60) continue;
     const cs = Math.round(len / t * 3.6), ns = Math.round(len / free * 3.6), r = String(x.Name || '').match(/(?<![a-zåäö\d])(?:(E)\s?|(?:rv|väg|riksväg|lv)\s?)(\d{1,3})(?!\d)/i);
-    c.push({ cc: 'SE', road: r ? (r[1] ? 'E' : 'Väg ') + r[2] : '', name: String(x.Name || '').trim(), delay: Math.round(t - free), len: Math.round(len), cs, ns, st: '', segs: [{ h: cs < ns * 0.4, p: l }] });
+    c.push({ cc: 'SE', road: r ? (r[1] ? 'E' : 'Väg ') + r[2] : '', name: routeNameSE(x.Name), delay: Math.round(t - free), len: Math.round(len), cs, ns, st: '', segs: [{ h: cs < ns * 0.4, p: l }] });
   }
   // trajecten overlappen elkaar: het korte traject wijst de file het best aan, dus dat gaat voor
   const out = [];
@@ -198,4 +237,4 @@ function mergeSE(reported, measured) {
   return measured.concat(keep).sort((a, b) => b.delay - a.delay);
 }
 
-if (typeof module !== 'undefined') module.exports = { situationsSE, routesSE, mergeSE, placeSE, activeSE, wktSE };
+if (typeof module !== 'undefined') module.exports = { situationsSE, routesSE, mergeSE, tidySE, routeNameSE, placeSE, activeSE, wktSE };

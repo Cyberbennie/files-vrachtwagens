@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26f', d: '2026-12-26',
+  nl: 'Zweden: de live files, afsluitingen, ongevallen, werken en gewichtsbeperkingen van de Zweedse wegbeheerder staan nu op de site.',
+  en: 'Sweden: live traffic jams, closures, accidents, roadworks and weight limits from the Swedish road authority are now on the site.',
+  de: 'Schweden: Live-Staus, Sperrungen, Unfälle, Baustellen und Gewichtsbeschränkungen der schwedischen Straßenbehörde stehen jetzt auf der Seite.',
+  pl: 'Szwecja: korki, zamknięcia, wypadki, roboty i ograniczenia masy od szwedzkiego zarządcy dróg są już na stronie na żywo.',
+  fr: 'Suède : les bouchons, fermetures, accidents, travaux et limites de poids en direct du gestionnaire suédois sont maintenant sur le site.',
+  lt: 'Švedija: tiesioginės spūstys, uždarymai, avarijos, kelio darbai ir svorio ribojimai iš Švedijos kelių valdytojo jau svetainėje.',
+  lv: 'Zviedrija: tiešsaistes sastrēgumi, slēgšanas, avārijas, ceļa darbi un svara ierobežojumi no Zviedrijas ceļu pārvaldes tagad ir vietnē.',
+  et: 'Rootsi: Rootsi teedevalitsuse reaalajas ummikud, sulgemised, õnnetused, teetööd ja massipiirangud on nüüd lehel.',
+  cs: 'Švédsko: živé kolony, uzavírky, nehody, práce a hmotnostní omezení od švédského správce silnic jsou nyní na stránce.',
+  hu: 'Svédország: a svéd közútkezelő élő dugó-, lezárás-, baleset-, útépítés- és súlykorlátozás-adatai már az oldalon vannak.',
+  ro: 'Suedia: ambuteiajele, închiderile, accidentele, lucrările și limitele de greutate în timp real de la administratorul suedez sunt acum pe site.',
+  bg: 'Швеция: задръстванията, затварянията, катастрофите, ремонтите и ограниченията на теглото в реално време от шведската пътна администрация вече са на сайта.' },
 { id: '2026-12-26e', d: '2026-12-26',
   nl: 'Engeland erbij: 116 vrachtwagenparkings en de regels voor de HGV levy, Londen, Dartford en de maximumsnelheden. Live afsluitingen volgen later.',
   en: 'England added: 116 truck parking areas and the rules on the HGV levy, London, Dartford and speed limits. Live closures will follow later.',
