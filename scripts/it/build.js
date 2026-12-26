@@ -9,6 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const { parseIT, mergeIT, makeGeoIT, eventsIT, parkingsIT, banIT } = require("./convert.js");
 const { xlsxSheets } = require("../xlsx.js");
+const { metCodes } = require("../codes.js");
 const ROOT = path.join(__dirname, "..", "..");
 const DEST = path.join(ROOT, "site", "data-it.json");
 const CACHE = path.join(ROOT, "cache");
@@ -64,7 +65,7 @@ async function run() {
     try { old = JSON.parse(fs.readFileSync(DEST, "utf8")); } catch (e) {}
     if (old && !old.static) Object.assign(out, { gen: old.gen, static: false, files: old.files, inc: old.inc, stats: old.stats });
   }
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   if (fout) throw new Error([fout, ...notes].join(", "));
   return notes.join(", ");
