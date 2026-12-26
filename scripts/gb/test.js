@@ -1,6 +1,6 @@
 // Test de omzetting en het ophalen voor Engeland, zonder sleutel en zonder internet: node --test scripts/gb/test.js
 // De voorbeelden hebben de vorm van echte antwoorden van National Highways (DATEX II 3.4, JSON); de waarden zijn verzonnen.
-const { test } = require("node:test");
+const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http");
 const { closuresGB, signsGB, buildGB, stretchGB, aheadGB, placeGB } = require("./convert.js");
@@ -75,10 +75,16 @@ async function server(answer) {
   await new Promise(ok => s.listen(0, "127.0.0.1", ok));
   return { asked, url: "http://127.0.0.1:" + s.address().port, stop: () => new Promise(ok => { s.close(ok); s.closeAllConnections(); }) };
 }
+// Wales en Noord-Ierland staan in deze tests stil: lege feeds
+const feeds = { url: "", asked: 0, answer: r => r.end(rss()) };
+const rss = (...items) => `<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>${items.join("")}</channel></rss>`;
+const feedServer = http.createServer((q, r) => { feeds.asked++; feeds.answer(r, q); });
+before(() => new Promise(ok => feedServer.listen(0, "127.0.0.1", () => { feeds.url = "http://127.0.0.1:" + feedServer.address().port; ok(); })));
+after(() => { feedServer.closeAllConnections(); feedServer.close(); });
 function place(env) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "gb-")), f = n => path.join(d, n);
   if (env !== null) fs.writeFileSync(f("env"), env);
-  Object.assign(process.env, { NATIONALHIGHWAYS_ENV: f("env"), GB_DEST: f("data.json"), GB_CACHE: f("cache.json") });
+  Object.assign(process.env, { NATIONALHIGHWAYS_ENV: f("env"), GB_DEST: f("data.json"), GB_CACHE: f("cache.json"), GB_CACHE_REGIO: f("regio.json"), TRAFFICWALES: feeds.url, TRAFFICWATCHNI: feeds.url });
   const file = n => JSON.parse(fs.readFileSync(f(n), "utf8"));
   return { file, has: n => fs.existsSync(f(n)), run: () => { delete require.cache[require.resolve("./build.js")]; return require("./build.js").run(); },
     // net doen of er tijd voorbij is
@@ -89,7 +95,7 @@ const live = () => { const t = Date.now(), iso = h => new Date(t + h * 3600e3).t
 test("ophalen: standaard uit, ook met een sleutel", async () => {
   const s = await server((q, r) => r.end("{}")); process.env.NATIONALHIGHWAYS_API = s.url;
   try {
-    for (const env of [null, `NATIONAL_HIGHWAYS_KEY=${KEY}\n`, `NATIONAL_HIGHWAYS_KEY=${KEY}\nNATIONAL_HIGHWAYS_AAN=nee\n`, "NATIONAL_HIGHWAYS_AAN=ja\n"]) { const p = place(env); await p.run(); assert.equal(p.file("data.json").static, true); }
+    for (const env of [null, `NATIONAL_HIGHWAYS_KEY=${KEY}\n`, `NATIONAL_HIGHWAYS_KEY=${KEY}\nNATIONAL_HIGHWAYS_AAN=nee\n`, "NATIONAL_HIGHWAYS_AAN=ja\n"]) { const p = place(env); await p.run(); assert.deepEqual(p.file("data.json").reg, [false, false, true, true], "Engeland uit, Wales en Noord-Ierland aan"); }
     assert.equal(s.asked.length, 0);
   } finally { await s.stop(); }
 });
@@ -106,14 +112,14 @@ test("ophalen: één lijst per ronde, pagina's volgen, kopie bij uitval, wissen 
     const p = place(`NATIONAL_HIGHWAYS_KEY=${KEY}\nNATIONAL_HIGHWAYS_AAN=ja\n`);
     await p.run();
     assert.equal(s.asked.length, 2); assert.match(s.asked[0].url, /closureType=unplanned&startDateTime=[\d-]+T[\d%A]+&/); assert.match(s.asked[1].url, /pageCursor=abc123/); assert.equal(s.asked[0].key, KEY);
-    assert.equal(p.file("data.json").static, false); assert.equal(p.file("data.json").inc.length, 1);
+    assert.equal(p.file("data.json").reg[0], true); assert.equal(p.file("data.json").inc.length, 1);
     await p.run(); assert.equal(s.asked.length, 2, "binnen een minuut niet nog eens");
     p.later(2 * 60e3); await p.run(); assert.match(s.asked[2].url, /^\/dvms/);
     p.later(2 * 60e3); await p.run(); assert.match(s.asked[3].url, /closureType=planned/);
     down = true; p.later(6 * 60e3);
     await assert.rejects(p.run(), e => /HTTP 500/.test(e.message) && !e.message.includes(KEY));
     assert.equal(p.file("data.json").inc.length, 1, "laatste stand blijft staan");
-    p.later(4 * 3600e3); await p.run().catch(() => {}); assert.equal(p.file("data.json").static, true, "na 3 uur weg");
+    p.later(4 * 3600e3); await p.run().catch(() => {}); assert.equal(p.file("data.json").reg[0], false, "na 3 uur weg");
     fs.writeFileSync(process.env.NATIONALHIGHWAYS_ENV, `NATIONAL_HIGHWAYS_KEY=${KEY}\nNATIONAL_HIGHWAYS_AAN=nee\n`); await p.run(); assert.equal(p.has("cache.json"), false);
   } finally { await s.stop(); }
 });
@@ -127,4 +133,60 @@ test("ophalen: nooit naar een andere server, en rustig na een weigering", async 
     await place(env).run(); mode = "redirect"; await assert.rejects(place(env).run()); assert.equal(other.asked.length, 0);
     mode = "429"; const p = place(env), n = s.asked.length; await assert.rejects(p.run(), /429/); p.later(5 * 60e3); await p.run(); assert.equal(s.asked.length, n + 1, "10 minuten niets vragen");
   } finally { await s.stop(); await other.stop(); }
+});
+
+// ---------- Wales en Noord-Ierland ----------
+const { parseWLS, parseNIR, buildRegio, inHours, uk } = require("./regio.js");
+const AT = Date.parse("2026-12-26T19:30:00Z");
+const wls = (title, text = "") => rss(`<item><title>${title}</title><description>Description: ${title}, Start time: 26/12/2026 16:13 , ${text}</description><pubDate>Sat, 26 Dec 2026 16:13:24 +0000</pubDate><guid isPermaLink="false">R1</guid><georss:point>53.216312 -4.186006</georss:point></item>`);
+const showW = (title, now = AT, work = false, text) => buildRegio(parseWLS(wls(title, text), work), now);
+const nir = (title, text, pub = "Sat, 26 Dec 2026 17:00:00 GMT") => rss(`<item><title>${title}</title><description><![CDATA[ ${text} ]]></description><pubDate>${pub}</pubDate><guid isPermaLink="false">T1</guid></item>`);
+const GEO_NI = { roads: { A1: { "": [[54.3, -6.3]], "LISBURN ROAD": [[54.58, -5.95], [54.57, -5.96]] }, M1: { "": [[54.45, -6.45], [54.57, -5.97]] } }, junc: { M1: { 10: [54.46, -6.4] } }, places: { BELFAST: [[54.596, -5.93]], LISBURN: [[54.51, -6.04]] } };
+const showN = (title, text, work = false, now = AT, pub) => buildRegio(parseNIR(nir(title, text, pub), work, GEO_NI), now);
+
+test("Wales: echte berichten van 26 december", () => {
+  const wind = showW("A55 : Both directions : Britannia Bridge : Speed limit 30 mph : Due to high winds : Until further notice", AT, false, "Expected end time:  27/12/2026 16:13").inc;
+  assert.equal(wind.length, 1); assert.equal(wind[0].sub, "Harde wind"); assert.equal(wind[0].name, "Britannia Bridge"); assert.equal(wind[0].both, true); assert.equal(wind[0].st, "2026-12-26T16:13:00Z"); assert.equal(wind[0].en, "", "tot nader order");
+  const t = "M48 : Both directions : Dewstoe overbridge to Crick overbridge : 20/10/26-31/03/27 2000-0600 : Improvement work : Lane closed :", end = "End Date:  31/03/2027 6:00";
+  const work = showW(t, Date.parse("2026-12-26T21:00:00Z"), true, end).inc;
+  assert.equal(work.length, 1); assert.equal(work[0].sub, "Rijstrook dicht"); assert.equal(work[0].cause, "Wegwerkzaamheden"); assert.equal(work[0].en, "2027-03-31T05:00:00Z", "zomertijd");
+  assert.equal(showW(t, AT, true, end).inc.length, 0, "alleen tussen 20 en 6 uur"); assert.equal(showW(t, Date.parse("2027-04-01T21:00:00Z"), true, end).inc.length, 0, "voorbij");
+});
+test("Wales: soorten", () => {
+  const one = x => { const r = showW("M4 : Eastbound : J24 Coldra : " + x); return r.files.length ? "File" : r.inc.map(i => [i.t, i.sub, i.cause, i.lorry].join("|"))[0]; };
+  assert.equal(one("Road closed : Due to a collision"), "Afsluiting|Weg dicht|Ongeval|false");
+  assert.equal(one("Lane closed : Due to broken down vehicle"), "Afsluiting|Rijstrook dicht|Gestrand voertuig|false");
+  assert.equal(one("Exit slip road closed : Flooding"), "Afsluiting|Op- of afrit dicht|Overstroming|false");
+  assert.equal(one("Closed to high sided vehicles : High winds"), "Afsluiting|Weg dicht|Harde wind|true");
+  assert.equal(one("Collision"), "Ongeval|||false"); assert.equal(one("Congestion"), "File"); assert.equal(one("Road re-opened"), undefined); assert.equal(one("Now clear"), undefined);
+});
+test("Noord-Ierland: incidenten zonder coördinaten", () => {
+  const closed = showN("Belfast - Lisburn Rd - Closed, Belfast", "Road users are advised that the A1 Lisburn Rd is currently closed due to a serious RTC. (17:01)").inc;
+  assert.equal(closed.length, 1); assert.equal(closed[0].sub, "Weg dicht"); assert.equal(closed[0].cause, "Ongeval"); assert.deepEqual(closed[0].p, [54.58, -5.95]);
+  assert.deepEqual(showN("M1 East Bound, M1, Craigavon", "A traffic collision on the M1 between J10 and J9").inc[0].p, [54.46, -6.4]);
+  for (const s of ["the A1 Lisburn Rd has now been cleared and the road has been reopened. (17:45)", "the earlier traffic collision on the A1 has now been CLEARED. (14.30)", "The A1 Lisburn Rd has now reopened West bound"]) assert.equal(showN("A1, Belfast", s).inc.length, 0, s);
+  assert.equal(showN("A1 Lisburn Road, Belfast", "Road closed", false, AT, "Fri, 25 Dec 2026 17:00:00 GMT").inc.length, 0, "ouder dan 12 uur");
+  assert.equal(showN("Moyola Drive, Londonderry", "Security alert, road closed").inc.length, 0, "geen M- of A-weg");
+});
+test("Noord-Ierland: werk", () => {
+  const w = (street, kind, dates, extra = "") => showN(`A0001, ${street}, BELFAST - ${kind}, A0001, ${street}, BELFAST`, `<div><p>Roadworks will operate ${dates}.<br></p><p><strong>Reason:</strong> Resurfacing<br></p>${extra}</div>`, true).inc;
+  const long = "from 23:00 on Tue 27th Oct 2026 to 06:00 on Mon 18th Jan 2027", now = "from Mon 7th Sep 2026 to Fri 1st Jan 2027";
+  assert.equal(w("LISBURN ROAD", "Lane closure", long).length, 0, "19:30 valt buiten 23-6 uur"); assert.equal(w("LISBURN ROAD", "Road closure", long).length, 1, "een dichte weg blijft staan");
+  const x = w("LISBURN ROAD", "Lane closure", now)[0];
+  assert.equal(x.road, "A1"); assert.equal(x.name, "Lisburn Road, Belfast"); assert.equal(x.det, "Resurfacing"); assert.equal(x.en, "2027-01-02T00:00:00Z"); assert.deepEqual(x.ev, ["Volgens planning"]);
+  assert.equal(w("LISBURN ROAD", "Road closure", now, "<p>This is Footpath closure only.</p>").length, 0);
+  assert.equal(w("LISBURN ROAD", "15 min Obstruction", now).length, 0); assert.equal(w("LISBURN ROAD", "Lane closure", "as follows:- 0700 - 1200").length, 0); assert.equal(w("LISBURN ROAD", "Road closure", "from Mon 4th Jan 2027 to Fri 8th Jan 2027").length, 0, "nog niet begonnen");
+});
+test("regio's: tijden en uitval", async () => {
+  assert.equal(new Date(uk(2026, 7, 1, 12)).toISOString(), "2026-07-01T11:00:00.000Z"); assert.equal(inHours([1200, 360], Date.parse("2026-12-26T02:00:00Z")), true); assert.equal(inHours([570, 990], AT), false);
+  const old = feeds.answer;
+  try {
+    const p = place(null), back = ms => { const c = p.file("regio.json"); for (const k in c) for (const t of ["at", "next"]) c[k][t] -= ms; fs.writeFileSync(process.env.GB_CACHE_REGIO, JSON.stringify(c)); };
+    feeds.answer = (r, q) => q.url === "/incidents-events/rss.xml" ? r.end(wls("A55 : Both directions : Britannia Bridge : Road closed").replaceAll("26/12/2026 16:13", "01/01/2026 00:00")) : old(r);
+    await p.run(); assert.equal(p.file("data.json").inc.length, 1); const n = feeds.asked; await p.run(); assert.equal(feeds.asked, n, "niet elke ronde ophalen");
+    feeds.answer = r => { r.statusCode = 503; r.end(); };
+    back(20 * 60e3); await assert.rejects(p.run(), /503/); assert.equal(p.file("data.json").inc.length, 1, "laatste stand blijft staan");
+    back(3600e3); await assert.rejects(p.run(), /503/); assert.deepEqual(p.file("data.json").reg, [false, false, false, false]); assert.equal(p.file("data.json").static, true); assert.equal(p.file("data.json").inc.length, 0);
+    feeds.answer = r => r.end("<html>storing</html>"); back(20 * 60e3); await assert.rejects(p.run(), /RSS/);
+  } finally { feeds.answer = old; }
 });
