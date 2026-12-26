@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26d', d: '2026-12-26',
+  nl: 'Noorwegen erbij: files, ongevallen, afsluitingen, winterdichte bergpassen en beperkingen voor vrachtwagens, 65 rustplaatsen voor vrachtwagens en de regels voor de tolbadge, winterbanden en sneeuwkettingen.',
+  en: 'Norway added: traffic jams, accidents, closures, mountain passes closed for winter and truck restrictions, 65 truck rest areas and the rules on the toll tag, winter tyres and snow chains.',
+  de: 'Norwegen ist dabei: Staus, Unfälle, Sperrungen, Pässe mit Wintersperre und Lkw-Beschränkungen, 65 Lkw-Rastplätze und die Regeln zu Mautbox, Winterreifen und Schneeketten.',
+  pl: 'Dodano Norwegię: korki, wypadki, zamknięcia, przełęcze zamknięte na zimę i ograniczenia dla ciężarówek, 65 miejsc odpoczynku oraz zasady dotyczące urządzenia do opłat, opon zimowych i łańcuchów.',
+  fr: 'La Norvège est ajoutée : bouchons, accidents, fermetures, cols fermés en hiver et restrictions pour PL, 65 aires de repos pour PL et les règles sur le badge de péage, les pneus hiver et les chaînes.',
+  lt: 'Pridėta Norvegija: spūstys, avarijos, uždarymai, žiemai uždarytos kalnų perėjos ir apribojimai sunkvežimiams, 65 poilsio aikštelės ir taisyklės dėl rinkliavos įrenginio, žieminių padangų ir grandinių.',
+  lv: 'Pievienota Norvēģija: sastrēgumi, avārijas, slēgšanas, ziemā slēgtas kalnu pārejas un ierobežojumi kravas auto, 65 atpūtas vietas un noteikumi par nodevas ierīci, ziemas riepām un ķēdēm.',
+  et: 'Lisatud Norra: ummikud, õnnetused, sulgemised, talveks suletud mäekurud ja veokipiirangud, 65 veokite puhkekohta ning reeglid teemaksuseadme, talverehvide ja lumekettide kohta.',
+  cs: 'Přidáno Norsko: kolony, nehody, uzavírky, průsmyky zavřené na zimu a omezení pro kamiony, 65 odpočívek pro kamiony a pravidla pro mýtnou jednotku, zimní pneumatiky a řetězy.',
+  hu: 'Új ország: Norvégia, dugókkal, balesetekkel, lezárásokkal, télre lezárt hágókkal és kamionos korlátozásokkal, 65 pihenőhellyel, valamint az útdíjegység, a téli gumi és a hólánc szabályaival.',
+  ro: 'A fost adăugată Norvegia: ambuteiaje, accidente, închideri, trecători închise iarna și restricții pentru camioane, 65 de locuri de odihnă și regulile privind dispozitivul de taxare, anvelopele de iarnă și lanțurile.',
+  bg: 'Добавена е Норвегия: задръствания, катастрофи, затваряния, затворени за зимата проходи и ограничения за камиони, 65 места за почивка и правилата за устройството за такси, зимните гуми и веригите.' },
 { id: '2026-12-26c', d: '2026-12-26',
   nl: 'Zweden erbij: 153 parkeerplaatsen voor vrachtwagens en de regels voor het wegenvignet, winterbanden, Stockholm en Malmö, milieuzones en bruggeld. Live files en meldingen volgen zodra de koppeling met de Zweedse wegbeheerder aanstaat.',
   en: 'Sweden added: 153 truck parking areas and the rules on the road vignette, winter tyres, Stockholm and Malmö, low emission zones and bridge charges. Live traffic jams and messages will follow once the connection to the Swedish road authority is switched on.',
