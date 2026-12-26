@@ -45,7 +45,7 @@ async function run() {
   if (!k) { write({ gen, static: true, files: [], inc: [], parkings: [] }); return "geen sleutel (trafikverket.env), alleen regels en parkeerplaatsen"; }
   const [sit, routes] = await Promise.allSettled([
     query(k, "Situation", 'schemaversion="1.6" namespace="Road.TrafficInfo"', '<FILTER><OR><GT name="Deviation.EndTime" value="$now"/><EQ name="Deviation.ValidUntilFurtherNotice" value="true"/></OR></FILTER>'),
-    query(k, "TravelTimeRoute", 'schemaversion="1.5"', '<FILTER><IN name="TrafficStatus" value="heavy,congested,impossible"/></FILTER>')
+    query(k, "TravelTimeRoute", 'schemaversion="1.5" namespace="Road.TrafficInfo"', '<FILTER><IN name="TrafficStatus" value="heavy,congested,impossible"/></FILTER>')
   ]);
   if (sit.status === "rejected") throw sit.reason;
   // nul meldingen in heel Zweden kan niet: dan is er iets mis met de bron en blijft de vorige stand staan

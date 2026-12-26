@@ -16,7 +16,7 @@ const isoSE = t => t == null || !isFinite(t) ? '' : new Date(t).toISOString().re
 const listSE = x => x == null ? [] : Array.isArray(x) ? x : [x];
 const msSE = s => { const t = Date.parse(s || ''); return isNaN(t) ? null : t; };
 
-// "POINT (18.06 59.33)" of "LINESTRING (18.06 59.33, ...)" -> [[lat, lon], ...], zonder dubbele punten
+// "POINT (18.06 59.33)" of "LINESTRING Z (18.06 59.33 12, ...)" (hoogte wordt overgeslagen) -> [[lat, lon], ...], zonder dubbele punten
 function wktSE(s) {
   const out = [];
   for (const m of String(s || '').matchAll(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)) {
