@@ -4,6 +4,8 @@
 // "OOV2 Trafikmeldinger", nr. 222) na registratie te krijgen bij Dataudveksleren: https://du-portal-ui.dataudveksler.app.vd.dk/
 // - wegnummers en plaatsen: geo.json, vrachtwagenparkings: site/parkings-dk.json (allebei vast, gemaakt met maak-geo.py)
 // Mislukt het ophalen, dan blijft de laatste stand staan met zijn oude tijd (de site toont dan dat hij oud is).
+// Is er nog nooit live informatie geweest, dan komt er een leeg bestand met static: true en zegt de site dat er geen live gegevens zijn.
+// Google weigert sommige servers op locatie (HTTP 403, "not available in your location"), bijvoorbeeld als het IP-adres verkeerd is ingedeeld.
 const fs = require("fs");
 const path = require("path");
 const { eventsDK, makeGeoDK } = require("./convert.js");
@@ -16,7 +18,10 @@ async function get(name) {
   for (let i = 1; ; i++) {
     try {
       const r = await fetch(BASE + name + ".json", { signal: AbortSignal.timeout(25000) });
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!r.ok) {
+        const loc = r.status === 403 && (await r.text().catch(() => "")).includes("not available in your location");
+        throw new Error("HTTP " + r.status + (loc ? " (Google weigert de locatie van deze server)" : ""));
+      }
       const j = await r.json();
       if (!Array.isArray(j.features)) throw new Error("onverwacht antwoord");
       return { ...j, t: Date.parse(r.headers.get("last-modified") || "") || Date.now() };
@@ -24,7 +29,23 @@ async function get(name) {
   }
 }
 
+function write(out) {
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.renameSync(DEST + ".tmp", DEST);
+}
+const iso = t => new Date(t).toISOString().replace(/\.\d+Z$/, "Z");
+
 async function run() {
+  try { return await live(); }
+  catch (e) {
+    let old = null;
+    try { old = JSON.parse(fs.readFileSync(DEST, "utf8")); } catch (_) {}
+    if (!old || old.static) write({ gen: iso(Date.now()), static: true, files: [], inc: [], parkings: [], stats: {} });
+    throw e;
+  }
+}
+
+async function live() {
   const now = Date.now();
   // de lijnen zijn extra: lukt dat niet, dan staan de meldingen als punt op de kaart
   const [points, lines] = await Promise.all([Promise.all(LAYERS.map(n => get(n + ".point"))), Promise.allSettled(LAYERS.map(n => get(n + ".line")))]);
@@ -33,9 +54,8 @@ async function run() {
   const layers = Object.fromEntries(LAYERS.map((n, i) => [n, { point: points[i], line: lines[i].status === "fulfilled" ? lines[i].value : null }]));
   const geo = makeGeoDK(JSON.parse(fs.readFileSync(path.join(__dirname, "geo.json"), "utf8")));
   const r = eventsDK(layers, geo, now);
-  const out = { gen: new Date(now).toISOString().replace(/\.\d+Z$/, "Z"), static: false, files: r.files, inc: r.inc, parkings: [], stats: r.stats };
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
-  fs.renameSync(DEST + ".tmp", DEST);
+  const out = { gen: iso(now), static: false, files: r.files, inc: r.inc, parkings: [], stats: r.stats };
+  write(out);
   const fout = lines.filter(l => l.status === "rejected").length;
   return [`${r.files.length} files, ${r.inc.length} meldingen`, fout && `${fout} lijnlagen mislukt`, r.stats.unknown.length && "onbekend soort: " + r.stats.unknown.slice(0, 3).join(" | ")].filter(Boolean).join(", ");
 }
