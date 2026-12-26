@@ -14,7 +14,8 @@ let D = {gen:'', files:[], inc:[]};
 // CZ uit data-cz.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban
 // SE uit data-se.json (Trafikverket: nationaal wegennet; files gemeten of zonder minuten: nd; static: true zolang de sleutel ontbreekt); geen rijverbod, wel vaste regels in T.se
 // NO uit data-no.json (Statens vegvesen: hele wegennet; files gemeten per traject); geen rijverbod, wel vaste regels in T.no
-// GB uit data-gb.json (National Highways: snelwegen en grote A-wegen van Engeland; files alleen van matrixborden: dt of nd; static: true zolang het ophalen uitstaat); geen rijverbod, wel vaste regels in T.gb
+// GB uit data-gb.json (Verenigd Koninkrijk: National Highways voor Engeland, met files alleen van matrixborden: dt of nd; Traffic Wales en TrafficwatchNI voor gemelde ongevallen, afsluitingen en werk;
+// .reg zegt per landsdeel of er live gegevens zijn, in de volgorde van T.gb.reg); geen rijverbod, wel vaste regels in T.gb
 const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}, AT: {url:'data-at.json', d:null}, LU: {url:'data-lu.json', d:null}, CH: {url:'data-ch.json', d:null}, IT: {url:'data-it.json', d:null}, ES: {url:'data-es.json', d:null}, PT: {url:'data-pt.json', d:null}, DK: {url:'data-dk.json', d:null}, PL: {url:'data-pl.json', d:null}, CZ: {url:'data-cz.json', d:null}, SE: {url:'data-se.json', d:null}, NO: {url:'data-no.json', d:null}, GB: {url:'data-gb.json', d:null}};
 // vaste lijsten met vrachtwagenparkings die niet in het land-bestand zitten (één keer laden): [lat, lon, naam, weg, plaatsen, beveiligd]
 const PARKS = {FR: 'parkings-fr.json', PT: 'parkings-pt.json', DK: 'parkings-dk.json', PL: 'parkings-pl.json', CZ: 'parkings-cz.json', SE: 'parkings-se.json', NO: 'parkings-no.json', GB: 'parkings-gb.json'};
@@ -52,6 +53,8 @@ const fmtDT = iso => new Date(iso).toLocaleString(T.locale, {...tz, day:'numeric
 const clean = s => s.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 const roadTag = r => r ? `<span class="road${r[0]==='N'?' n':''}">${esc(r)}</span>` : '';
 
+// Verenigd Koninkrijk: per landsdeel (Engeland, Schotland, Wales, Noord-Ierland) of er nu live gegevens zijn
+const gbLive = () => (SRC.GB.d && SRC.GB.d.reg) || [false, false, false, false];
 let groups = {};
 const inCc = x => cc === 'all' || (x.cc || 'NL') === cc;
 function merge(){
@@ -69,8 +72,8 @@ groups = {
 };
 ['inc','dicht','lorry'].forEach(g => groups[g].forEach((x,i) => x.k = g+i));
 const nFiles = groups.files.length;
-// Portugal en Tsjechië hebben geen live bron, Denemarken en Zweden soms niet: "0 files" zou lijken alsof er geen files zijn
-document.getElementById('title').innerHTML = cc === 'PT' || cc === 'CZ' || ((cc === 'DK' || cc === 'SE' || cc === 'GB') && SRC[cc].d && SRC[cc].d.static) ? esc(T.cc[cc]) : T.title(nFiles, groups.inc.length);
+// Portugal en Tsjechië hebben geen live bron, Denemarken, Zweden en Engeland soms niet: "0 files" zou lijken alsof er geen files zijn
+document.getElementById('title').innerHTML = cc === 'PT' || cc === 'CZ' || ((cc === 'DK' || cc === 'SE') && SRC[cc].d && SRC[cc].d.static) || (cc === 'GB' && !gbLive()[0]) ? esc(T.cc[cc]) : T.title(nFiles, groups.inc.length);
 for (const g in groups) document.getElementById('c-'+g).textContent = groups[g].length;
 age();
 }
@@ -93,7 +96,7 @@ function age(){
 }
 
 // map
-const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], LU: [[49.44,5.73],[50.19,6.53]], CH: [[45.82,5.96],[47.81,10.49]], IT: [[36.6,6.6],[47.1,18.55]], ES: [[35.9,-9.4],[43.9,4.4]], PT: [[36.95,-9.55],[42.16,-6.18]], DK: [[54.5,8.0],[57.8,12.75]], PL: [[49.0,14.1],[54.9,24.2]], CZ: [[48.55,12.09],[51.06,18.86]], SE: [[55.3,10.9],[69.1,24.2]], NO: [[57.9,4.6],[71.2,31.1]], GB: [[49.9,-5.8],[55.85,1.8]], all: [[35.9,-9.55],[71.2,31.1]]};
+const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], LU: [[49.44,5.73],[50.19,6.53]], CH: [[45.82,5.96],[47.81,10.49]], IT: [[36.6,6.6],[47.1,18.55]], ES: [[35.9,-9.4],[43.9,4.4]], PT: [[36.95,-9.55],[42.16,-6.18]], DK: [[54.5,8.0],[57.8,12.75]], PL: [[49.0,14.1],[54.9,24.2]], CZ: [[48.55,12.09],[51.06,18.86]], SE: [[55.3,10.9],[69.1,24.2]], NO: [[57.9,4.6],[71.2,31.1]], GB: [[49.9,-8.2],[59.3,1.8]], all: [[35.9,-9.55],[71.2,31.1]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
 map.attributionControl.setPrefix('');
 // bronnen in de hoek van de kaart; alleen die van het gekozen land (zie showSources)
@@ -114,7 +117,7 @@ const ATTR = {
   CZ: 'Overture Maps Foundation',
   SE: 'Trafikverket · Overture Maps Foundation',
   NO: 'Statens vegvesen',
-  GB: 'Powered by National Highways\' Transport Data Feeds · Overture Maps Foundation'
+  GB: 'Powered by National Highways\' Transport Data Feeds · Traffic Wales · TrafficwatchNI · Overture Maps Foundation'
 };
 let attrNow = '';
 const css = getComputedStyle(document.documentElement);
@@ -122,8 +125,8 @@ const col = n => css.getPropertyValue(n).trim() || '#ccc';
 const dark = document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className: dark ? 'tiles dark' : 'tiles', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 
-// Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/). ENG = alleen Engeland.
-const COUNTRIES = ['NL', 'DE', 'BE', 'FR', 'AT', 'LU', 'CH', 'IT', 'ES', 'PT', 'DK', 'PL', 'CZ', 'SE', 'NO', 'ENG'];
+// Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/).
+const COUNTRIES = ['NL', 'DE', 'BE', 'FR', 'AT', 'LU', 'CH', 'IT', 'ES', 'PT', 'DK', 'PL', 'CZ', 'SE', 'NO', 'GB'];
 map.createPane('landen').style.zIndex = 250;
 for (const c of COUNTRIES) fetch('landen/' + c + '.json').then(r => r.ok ? r.json() : null).then(rings => {
   if (rings) L.polygon(rings, {pane:'landen', interactive:false, color:'#1565c0', weight:1, opacity:.6, fillColor:'#1e88e5', fillOpacity: dark ? .18 : .14}).addTo(map);
@@ -211,7 +214,7 @@ async function loadParks(){
 // Rijverboden voor vrachtwagens boven de lijst, alleen voor landen die in beeld zijn:
 // Frankrijk > 7,5 t (weekend/feestdagen en extra zaterdagen), Oostenrijk > 7,5 t (weekend/feestdagen, nacht, doseren Kufstein),
 // Luxemburg > 7,5 t (doorgaand), Zwitserland > 3,5 t (nacht, zon- en feestdagen), Italië > 7,5 t, Spanje > 7,5 t (per weg)
-// en Portugal (binnenring VCI van Porto, en gevaarlijke stoffen). Denemarken, Zweden, Noorwegen en Engeland hebben geen rijverbod: daar alleen de andere regels, als het land gekozen is
+// en Portugal (binnenring VCI van Porto, en gevaarlijke stoffen). Denemarken, Zweden, Noorwegen en het Verenigd Koninkrijk hebben geen rijverbod: daar alleen de andere regels, als het land gekozen is
 let excOpen = false, excOpenCH = false, excOpenIT = false, excOpenES = false, listOpenES = false, listOpenPT = false, listOpenDK = false, excOpenPL = false, listOpenPL = false, excOpenCZ = false, listOpenCZ = false, listOpenSE = false, listOpenNO = false, listOpenGB = false;
 function showBan(){
   const el = document.getElementById('ban');
@@ -389,13 +392,14 @@ function showBan(){
     noExc = `<details class="exc" data-c="NO"${listOpenNO ? ' open' : ''}><summary>${esc(X.sum)}</summary><ul>${X.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
       [a('https://www.autopass.no/en/user/compulsory-tag/', 'AutoPASS'), a('https://www.vegvesen.no/en/vehicles/professional-transport/tyres-and-chains/', 'Tyres and chains'), a('https://www.vegvesen.no/en/vehicles/professional-transport/', 'Professional transport'), a('https://www.vegvesen.no/trafikk/', 'vegvesen.no/trafikk')].join(' · ') + '</details>';
   }
-  // Engeland: geen landelijk rijverbod; wel HGV levy, Londen, Dartford en maximumsnelheden (vaste tekst)
+  // Verenigd Koninkrijk: geen landelijk rijverbod; wel HGV levy, steden, bruggen en maximumsnelheden (vaste tekst), en van welke landsdelen er nu niets binnenkomt
   let gbExc = '';
   if (T.gb && T.pl && cc === 'GB') {
-    const X = T.gb, a = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${esc(txt)} ↗</a>`;
+    const X = T.gb, off = X.reg.filter((x, i) => !gbLive()[i]), a = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${esc(txt)} ↗</a>`;
     lines.push(`<b>${esc(X.gen)}</b>`, `<b>${esc(T.pl.tollT)}</b> ${esc(X.toll)}`);
+    if (off.length && off.length < 4) lines.push(`<b>${esc(X.off)}</b> ${esc(off.join(', '))}`);
     gbExc = `<details class="exc" data-c="GB"${listOpenGB ? ' open' : ''}><summary>${esc(X.sum)}</summary><ul>${X.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
-      [a('https://www.gov.uk/hgv-levy', 'HGV levy'), a('https://www.londoncouncils.gov.uk/services/london-lorry-control', 'London Lorry Control'), a('https://tfl.gov.uk/modes/driving/direct-vision-standard-and-hgv-safety-permit', 'HGV safety permit'), a('https://tfl.gov.uk/modes/driving/low-emission-zone/your-vehicle-and-lez', 'LEZ'), a('https://www.gov.uk/pay-dartford-crossing-charge', 'Dart Charge'), a('https://www.gov.uk/speed-limits', 'Speed limits')].join(' · ') + '</details>';
+      [a('https://www.gov.uk/hgv-levy', 'HGV levy'), a('https://www.londoncouncils.gov.uk/services/london-lorry-control', 'London Lorry Control'), a('https://tfl.gov.uk/modes/driving/direct-vision-standard-and-hgv-safety-permit', 'HGV safety permit'), a('https://tfl.gov.uk/modes/driving/low-emission-zone/your-vehicle-and-lez', 'LEZ'), a('https://www.gov.uk/pay-dartford-crossing-charge', 'Dart Charge'), a('https://www.gov.uk/speed-limits', 'Speed limits'), a('https://www.mygov.scot/low-emission-zones', 'LEZ Scotland'), a('https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/the-severn-bridges/m48-severn-bridge-weight-restriction/', 'M48 Severn Bridge'), a('https://www.gov.wales/a5-menai-bridge-frequently-asked-questions', 'A5 Menai Bridge'), a('https://www.legislation.gov.uk/ssi/2026/366/made', 'SSI 2026/366'), a('https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them', 'Speed limits NI')].join(' · ') + '</details>';
   }
   if (!lines.length) { el.hidden = true; return; }
   el.innerHTML = lines.join('<br>') + luExc + chExc + itExc + esExc + ptExc + dkExc + plExc + czExc + seExc + noExc + gbExc;
@@ -549,7 +553,7 @@ function showSources(){
     ['SE', `${esc(T.cc.SE)}: ${a('https://www.trafikverket.se/e-tjanster/trafikverkets-oppna-api-for-trafikinformation/', 'Trafikverket')} (<em>öppna API för trafikinformation</em>, ${a('https://creativecommons.org/publicdomain/zero/1.0/', 'CC0')}) · ${a('https://data.riksdagen.se/dokument/sfs-1997-1137.text', 'Lag (1997:1137) om vägavgift')} · ${a('https://www.transportstyrelsen.se/', 'Transportstyrelsen')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['NO', `${esc(T.cc.NO)}: ${a('https://www.vegvesen.no/en/fag/technology/open-data/a-selection-of-open-data/datex/what-is-datex/', 'Statens vegvesen')} (<em>DATEX, NVDB</em>, ${a('https://data.norge.no/nlod/en/2.0', 'NLOD 2.0')})`],
     // deze zin is verplicht volgens de voorwaarden van National Highways: letterlijk laten staan, zonder logo
-    ['GB', `${esc(T.cc.GB)}: ${a('https://developer.data.nationalhighways.co.uk/terms', 'Powered by National Highways\' Transport Data Feeds')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
+    ['GB', `${esc(T.cc.GB)}: ${a('https://developer.data.nationalhighways.co.uk/terms', 'Powered by National Highways\' Transport Data Feeds')} · ${a('https://traffic.wales/', 'Traffic Wales')} (&copy; Crown copyright), ${a('https://trafficwatchni.com/', 'TrafficwatchNI')} (DfI Traffic Information and Control Centre, ${a('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', 'Open Government Licence')}) · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['BE', `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`],
     ['', `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`]
   ].filter(([c]) => !c || inSel(c)).map(([, x]) => `<li>${x}</li>`).join('');

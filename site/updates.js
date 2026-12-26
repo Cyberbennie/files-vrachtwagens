@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-26g', d: '2026-12-26',
+  nl: 'Engeland is nu het hele Verenigd Koninkrijk: regels voor Schotland, Wales en Noord-Ierland, 135 vrachtwagenparkings en live meldingen uit Wales en Noord-Ierland. Live meldingen uit Engeland en Schotland zijn er nog niet.',
+  en: 'England is now the whole United Kingdom: rules for Scotland, Wales and Northern Ireland, 135 truck parking areas and live messages from Wales and Northern Ireland. There are no live messages from England and Scotland yet.',
+  de: 'Aus England wird das ganze Vereinigte Königreich: Regeln für Schottland, Wales und Nordirland, 135 Lkw-Parkplätze und Live-Meldungen aus Wales und Nordirland. Live-Meldungen aus England und Schottland gibt es noch nicht.',
+  pl: 'Zamiast Anglii jest teraz cała Wielka Brytania: zasady dla Szkocji, Walii i Irlandii Północnej, 135 parkingów dla ciężarówek i komunikaty na żywo z Walii i Irlandii Północnej. Komunikatów na żywo z Anglii i Szkocji jeszcze nie ma.',
+  fr: 'L’Angleterre devient le Royaume-Uni entier : règles pour l’Écosse, le pays de Galles et l’Irlande du Nord, 135 parkings PL et messages en direct du pays de Galles et d’Irlande du Nord. Il n’y a pas encore de messages en direct d’Angleterre ni d’Écosse.',
+  lt: 'Vietoj Anglijos dabar visa Jungtinė Karalystė: Škotijos, Velso ir Šiaurės Airijos taisyklės, 135 sunkvežimių aikštelės ir tiesioginiai pranešimai iš Velso ir Šiaurės Airijos. Tiesioginių pranešimų iš Anglijos ir Škotijos dar nėra.',
+  lv: 'Anglijas vietā tagad visa Apvienotā Karaliste: noteikumi Skotijai, Velsai un Ziemeļīrijai, 135 kravas auto stāvvietas un tiešsaistes ziņojumi no Velsas un Ziemeļīrijas. No Anglijas un Skotijas tiešsaistes ziņojumu vēl nav.',
+  et: 'Inglismaa asemel on nüüd kogu Ühendkuningriik: Šotimaa, Walesi ja Põhja-Iirimaa reeglid, 135 veokiparklat ning reaalajas teated Walesist ja Põhja-Iirimaalt. Inglismaalt ja Šotimaalt reaalajas teateid veel ei ole.',
+  cs: 'Místo Anglie je tu celé Spojené království: pravidla pro Skotsko, Wales a Severní Irsko, 135 parkovišť pro kamiony a živá hlášení z Walesu a Severního Irska. Živá hlášení z Anglie a Skotska zatím nejsou.',
+  hu: 'Anglia helyett már az egész Egyesült Királyság szerepel: skóciai, walesi és észak-írországi szabályok, 135 kamionparkoló és élő jelzések Walesből és Észak-Írországból. Angliából és Skóciából még nincsenek élő jelzések.',
+  ro: 'În loc de Anglia există acum tot Regatul Unit: reguli pentru Scoția, Țara Galilor și Irlanda de Nord, 135 de parcări pentru camioane și mesaje în direct din Țara Galilor și Irlanda de Nord. Din Anglia și Scoția nu există încă mesaje în direct.',
+  bg: 'Вместо Англия вече е цялото Обединено кралство: правила за Шотландия, Уелс и Северна Ирландия, 135 паркинга за камиони и съобщения на живо от Уелс и Северна Ирландия. От Англия и Шотландия още няма съобщения на живо.' },
 { id: '2026-12-26f', d: '2026-12-26',
   nl: 'Zweden: de live files, afsluitingen, ongevallen, werken en gewichtsbeperkingen van de Zweedse wegbeheerder staan nu op de site.',
   en: 'Sweden: live traffic jams, closures, accidents, roadworks and weight limits from the Swedish road authority are now on the site.',

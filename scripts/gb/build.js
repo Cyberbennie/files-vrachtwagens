@@ -1,10 +1,15 @@
-// Engeland: schrijft site/data-gb.json. Bron: National Highways (snelwegen en grote A-wegen), "Powered by National Highways' Transport Data Feeds".
+// Verenigd Koninkrijk: schrijft site/data-gb.json. Elk landsdeel heeft een eigen wegbeheerder; .reg zegt van welke er nu live gegevens zijn.
+// - Wales (Traffic Wales) en Noord-Ierland (TrafficwatchNI): open RSS-feeds zonder account, zie regio.js. Ze worden om de 5 minuten ververst;
+//   de lijst met werk in Noord-Ierland is groot (bijna 1 MB) en halen we om de 15 minuten op. Kopie in cache/gb-regio.json, hooguit 1 uur oud.
+// - Schotland: nog geen live gegevens (Traffic Scotland geeft DATEX II pas na registratie en goedkeuring).
+// - Engeland: National Highways (snelwegen en grote A-wegen), "Powered by National Highways' Transport Data Feeds".
 //
-// HET OPHALEN STAAT STANDAARD UIT. Het begint pas als in /etc/files-vrachtwagens/nationalhighways.env (ander pad: zet NATIONALHIGHWAYS_ENV)
+// HET OPHALEN VOOR ENGELAND STAAT STANDAARD UIT. Het begint pas als in /etc/files-vrachtwagens/nationalhighways.env (ander pad: zet NATIONALHIGHWAYS_ENV)
 // allebei deze regels staan:
 //   NATIONAL_HIGHWAYS_KEY=...    sleutel uit https://developer.data.nationalhighways.co.uk/ (DE SLEUTEL HOORT NIET IN GITHUB)
 //   NATIONAL_HIGHWAYS_AAN=ja
-// Makkelijkst met deploy/engeland.sh. Uit of zonder sleutel: static: true, de site toont dan alleen de regels en de parkeerplaatsen.
+// Makkelijkst met deploy/engeland.sh. Uit of zonder sleutel: de site zegt dat er van Engeland geen live meldingen zijn.
+// Komt er van geen enkel landsdeel iets binnen, dan is static: true en toont de site alleen de regels en de parkeerplaatsen.
 //
 // Zuinig ophalen: de bron staat 10 aanvragen per minuut toe, en elke pagina is er een. We halen daarom per ronde hooguit één lijst op
 // (hooguit 8 pagina's) en bewaren het resultaat in cache/gb.json. Tussendoor rekenen we met die kopie.
@@ -12,16 +17,27 @@
 const fs = require("fs");
 const path = require("path");
 const { closuresGB, signsGB, buildGB } = require("./convert.js");
+const { parseWLS, parseNIR, buildRegio, feedTime } = require("./regio.js");
 const ROOT = path.join(__dirname, "..", "..");
 const DEST = process.env.GB_DEST || path.join(ROOT, "site", "data-gb.json"), CACHE = process.env.GB_CACHE || path.join(ROOT, "cache", "gb.json");
+const CACHE_REGIO = process.env.GB_CACHE_REGIO || path.join(ROOT, "cache", "gb-regio.json");
 const API = process.env.NATIONALHIGHWAYS_API || "https://api.data.nationalhighways.co.uk";
-const MIN = 60e3, H = 60 * MIN, MAX_PAGES = 8, BUDGET = 60e3, KEEP = 3 * H;
+const MIN = 60e3, H = 60 * MIN, MAX_PAGES = 8, BUDGET = 60e3, KEEP = 3 * H, KEEP_REGIO = H;
 // de bron wil tijden in UTC zonder Z erachter
 const stamp = t => new Date(t).toISOString().slice(0, 19);
 const FEEDS = {
   unplanned: { every: 5 * MIN, path: "/roads/v2.0/closures", ask: now => ({ closureType: "unplanned", startDateTime: stamp(now - 24 * H), endDateTime: stamp(now + H) }), read: closuresGB, root: "situation" },
   signs: { every: 9 * MIN, path: "/dvms/v1.0/vms", ask: () => ({ bBox: "49.8,-6.5,55.9,1.9" }), read: signsGB, root: "vmsControllerStatus" },
   planned: { every: 30 * MIN, path: "/roads/v2.0/closures", ask: now => ({ closureType: "planned", startDateTime: stamp(now - H), endDateTime: stamp(now + H) }), read: closuresGB, root: "situation" }
+};
+
+const WLS = process.env.TRAFFICWALES || "https://traffic.wales/feeds", NIR = process.env.TRAFFICWATCHNI || "https://rss.trafficwatchni.com";
+const geoNI = () => require("./geo-ni.json");
+const REGIO = {
+  wls: { reg: 2, every: 5 * MIN, url: WLS + "/incidents-events/rss.xml", read: x => parseWLS(x, false) },
+  wlsWork: { every: 5 * MIN, url: WLS + "/roadworks/rss.xml", read: x => parseWLS(x, true) },
+  nir: { reg: 3, every: 5 * MIN, url: NIR + "/trafficwatchni_incidents_rss.xml", read: x => parseNIR(x, false, geoNI()) },
+  nirWork: { every: 15 * MIN, url: NIR + "/trafficwatchni_roadworks_rss.xml", read: x => parseNIR(x, true, geoNI()) }
 };
 
 function settings() {
@@ -62,17 +78,41 @@ async function pages(key, feed, now) {
   return { out, all: false };
 }
 
-async function run() {
-  const now = Date.now(), { key, on } = settings();
+// Wales en Noord-Ierland; een feed die uitvalt houdt de andere niet tegen
+async function regions(now) {
+  let c = {};
+  try { c = JSON.parse(fs.readFileSync(CACHE_REGIO, "utf8")); } catch (e) {}
+  const errors = [], noPlace = [];
+  await Promise.all(Object.entries(REGIO).filter(([n]) => !c[n] || now >= c[n].next).map(async ([n, f]) => {
+    const o = c[n] = c[n] || { at: 0, d: [] };
+    o.next = now + f.every - 30e3;
+    try {
+      const r = await fetch(f.url, { headers: { "User-Agent": "files-vrachtwagens" }, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const xml = await r.text(), made = feedTime(xml);
+      const d = f.read(xml);
+      if (made && now - made > KEEP_REGIO) throw new Error("feed staat al meer dan een uur stil");
+      noPlace.push(...(d.noPlace || []));
+      o.d = [...d]; o.at = now;
+    } catch (e) { o.next = now + 4 * MIN; errors.push(n + ": " + ((e.cause && (e.cause.code || e.cause.message)) || e.message)); }
+  }));
+  write(CACHE_REGIO, c);
+  const ok = Object.keys(REGIO).filter(n => c[n] && now - c[n].at < KEEP_REGIO);
+  const main = ok.filter(n => REGIO[n].reg);
+  return { ...buildRegio(ok.flatMap(n => c[n].d), now), reg: main.map(n => REGIO[n].reg), times: main.map(n => c[n].at), errors, noPlace };
+}
+
+// Engeland
+async function england(now) {
+  const { key, on } = settings();
   if (!key || !on) {
     fs.rmSync(CACHE, { force: true });               // uitgezet: dan ook geen oude gegevens meer gebruiken
-    write(DEST, { gen: stamp(now) + "Z", static: true, files: [], inc: [], parkings: [] });
-    return (key ? "ophalen staat uit (NATIONAL_HIGHWAYS_AAN)" : "geen sleutel (nationalhighways.env)") + ", alleen regels en parkeerplaatsen";
+    return { files: [], inc: [], stats: {}, times: [], errors: [], notes: ["Engeland: " + (key ? "ophalen staat uit (NATIONAL_HIGHWAYS_AAN)" : "geen sleutel (nationalhighways.env)")] };
   }
   let c = {};
   try { c = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch (e) {}
   const notes = [];
-  let error = null;
+  const errors = [];
   // de lijst die het langst over tijd is; een lijst die nog nooit is opgehaald gaat voor
   const late = n => c[n] ? (now - c[n].tried) / FEEDS[n].every : Infinity;
   const pick = Object.keys(FEEDS).filter(n => !c[n] || now >= c[n].next).sort((a, b) => late(b) === late(a) ? 0 : late(b) - late(a))[0];
@@ -85,7 +125,7 @@ async function run() {
       o.d = f.read(out); o.at = now;
       notes.push(`${pick}: ${out.length} pagina's` + (all ? "" : " (niet alles opgehaald)"));
     } catch (e) {
-      error = new Error(pick + ": " + String(e.message).replaceAll(key, "***"));
+      errors.push(pick + ": " + String(e.message).replaceAll(key, "***"));
       o.next = now + (e.wait || 4 * MIN);
       if (/429/.test(e.message)) c.hold = o.next;    // de grens geldt per sleutel, dus voor alle lijsten
     }
@@ -93,12 +133,24 @@ async function run() {
     write(CACHE, c);
   }
   const live = n => c[n] && now - c[n].at < KEEP ? c[n].d : [];
-  // de getoonde tijd is die van de oudste live lijst
   const times = ["unplanned", "signs"].filter(n => c[n] && now - c[n].at < KEEP).map(n => c[n].at);
   const b = buildGB([...live("unplanned"), ...live("planned")], live("signs"), require("./geo.json"), now);
-  write(DEST, { gen: stamp(times.length ? Math.min(...times) : now) + "Z", static: !times.length, files: b.files, inc: b.inc, parkings: [], stats: { ...b.stats, noPlace: b.stats.noPlace.slice(0, 20) } });
-  if (error) throw error;
-  return [`${b.files.length} files, ${b.inc.length} meldingen`, ...notes, b.stats.noPlace.length && "afrit onbekend: " + b.stats.noPlace.slice(0, 3).join(" | ")].filter(Boolean).join(", ");
+  if (b.stats.noPlace.length) notes.push("afrit onbekend: " + b.stats.noPlace.slice(0, 3).join(" | "));
+  return { files: b.files, inc: b.inc, stats: { ...b.stats, noPlace: b.stats.noPlace.slice(0, 20) }, times, errors, notes };
+}
+
+async function run() {
+  const now = Date.now();
+  // ook als Engeland mislukt (bijvoorbeeld een onleesbaar sleutelbestand) komen Wales en Noord-Ierland op de site
+  const [r, e] = await Promise.all([regions(now), england(now).catch(x => ({ files: [], inc: [], stats: {}, times: [], errors: [x.message], notes: [] }))]);
+  const times = [...r.times, ...e.times], reg = [!!e.times.length, false, r.reg.includes(2), r.reg.includes(3)];
+  const files = [...e.files, ...r.files].sort((a, b) => b.delay - a.delay), inc = [...e.inc, ...r.inc];
+  // de getoonde tijd is die van de oudste live lijst
+  write(DEST, { gen: stamp(times.length ? Math.min(...times) : now) + "Z", static: !times.length, reg, files, inc, parkings: [], stats: { ...e.stats, noPlaceNI: r.noPlace.slice(0, 20) } });
+  const errors = [...e.errors, ...r.errors];
+  const text = [`${files.length} files, ${inc.length} meldingen (Wales en Noord-Ierland: ${r.files.length + r.inc.length})`, ...e.notes, r.noPlace.length && `Noord-Ierland zonder plek: ${r.noPlace.length}`].filter(Boolean).join(", ");
+  if (errors.length) throw new Error(errors.join("; ") + " (" + text + ")");
+  return text;
 }
 
 if (require.main === module) run().then(m => console.log("GB klaar: " + m)).catch(e => { console.error("GB: " + e.message); process.exit(1); });
