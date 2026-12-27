@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-27c', d: '2026-12-27',
+  nl: 'Estland uitgebreid: zodra onze toegang bij de Estse wegbeheerder klaar is, zie je ook gladheid, slecht zicht en extreem weer. Nieuwe vrachtwagenparkings van de Estse wegbeheerder komen er dan vanzelf bij.',
+  en: 'Estonia extended: once our access to the Estonian road authority’s data is ready, you will also see slippery roads, poor visibility and extreme weather. New truck parking areas from the road authority will then be added automatically.',
+  de: 'Estland erweitert: Sobald unser Zugang bei der estnischen Straßenbehörde bereit ist, siehst du auch Glätte, schlechte Sicht und Unwetter. Neue Lkw-Parkplätze der Straßenbehörde kommen dann automatisch hinzu.',
+  pl: 'Rozszerzono Estonię: gdy będziemy mieć dostęp do danych estońskiego zarządcy dróg, zobaczysz też śliskie drogi, słabą widoczność i ekstremalną pogodę. Nowe parkingi dla ciężarówek od zarządcy dróg będą wtedy dodawane automatycznie.',
+  fr: 'Estonie complétée : dès que notre accès aux données du gestionnaire estonien sera prêt, vous verrez aussi les routes glissantes, la mauvaise visibilité et les intempéries. Les nouveaux parkings PL du gestionnaire s’ajouteront alors automatiquement.',
+  lt: 'Estija papildyta: kai turėsime prieigą prie Estijos kelių valdytojo duomenų, matysite ir slidžius kelius, prastą matomumą bei ekstremalius orus. Naujos kelių valdytojo sunkvežimių aikštelės tada atsiras automatiškai.',
+  lv: 'Igaunija papildināta: tiklīdz būs gatava mūsu piekļuve Igaunijas ceļu pārvaldītāja datiem, redzēsiet arī slidenus ceļus, sliktu redzamību un ekstremālus laikapstākļus. Jaunas ceļu pārvaldītāja kravas auto stāvvietas tad parādīsies automātiski.',
+  et: 'Eesti täiendatud: kui meie ligipääs Transpordiameti andmetele on valmis, näed ka libedust, halba nähtavust ja erakorralist ilma. Transpordiameti uued veokiparklad lisanduvad siis automaatselt.',
+  cs: 'Estonsko rozšířeno: až budeme mít přístup k datům estonského správce silnic, uvidíte i kluzké silnice, špatnou viditelnost a extrémní počasí. Nová parkoviště pro kamiony od správce silnic pak přibudou automaticky.',
+  hu: 'Észtország bővült: amint elkészül a hozzáférésünk az észt közútkezelő adataihoz, a csúszós utakat, a rossz látási viszonyokat és a szélsőséges időjárást is látod. A közútkezelő új kamionparkolói ekkor automatikusan megjelennek.',
+  ro: 'Estonia extinsă: când accesul nostru la datele administratorului eston va fi gata, vei vedea și drumuri alunecoase, vizibilitate redusă și vreme extremă. Parcările noi pentru camioane ale administratorului vor apărea atunci automat.',
+  bg: 'Естония е разширена: когато получим достъп до данните на естонската пътна администрация, ще виждате и хлъзгави пътища, лоша видимост и екстремно време. Новите паркинги за камиони на администрацията ще се добавят автоматично.' },
 { id: '2026-12-27b', d: '2026-12-27',
   nl: 'Finland toegevoegd: live ongevallen, afsluitingen, werk en beperkingen, berekende files rond de steden, regels in Helsinki, winterbanden, de dichte grens met Rusland en 51 vrachtwagenparkings. Wat we niet konden bevestigen, staat er duidelijk bij.',
   en: 'Finland added: live accidents, closures, roadworks and restrictions, calculated traffic jams around the cities, rules in Helsinki, winter tyres, the closed border with Russia and 51 truck parking areas. What we could not confirm is clearly marked.',

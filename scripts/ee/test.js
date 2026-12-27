@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http");
 const { execFile } = require("child_process");
-const { situationsEE, srtiEE, buildEE, noteEE } = require("./convert.js");
+const { situationsEE, srtiEE, parkingsEE, buildEE, noteEE } = require("./convert.js");
 const TOWNS = require("./plaatsen.json");
 const NOW = Date.parse("2026-12-27T10:00:00Z"), at = min => new Date(NOW + min * 60e3).toISOString();
 let n = 0;
@@ -69,6 +69,21 @@ test("ongeval en obstakels uit beide lijsten, zonder dubbele", () => {
   assert.deepEqual([inc[3].name, inc[3].st], ["Tartu", "2026-12-27T09:50:00Z"]);
   assert.deepEqual(stats.unknown, ["IetsNieuws"]);
 });
+test("weer: stations bij elkaar worden één melding, ook als het al dagen glad is; gewone regen niet", () => {
+  const w = (lat, lon, x) => ({ situationRecordCreationTime: NOW - 48 * 36e5, locationReference: { pointByCoordinates: { pointCoordinates: { latitude: lat, longitude: lon } } }, ...x });
+  const slip = { weatherRelatedRoadConditionType: [{ value: "SLIPPERY" }] }, env = v => ({ poorEnvironmentType: [{ value: v }] });
+  const { inc, stats } = buildEE(srtiEE(srti(w(59.437, 24.7536, slip), w(59.36, 24.9, slip), w(58.3776, 26.729, slip), w(59.2814, 24.7857, env("VISIBILITY_REDUCED")), w(58.3776, 26.729, env("HEAVY_SNOWFALL")),
+    w(58.3776, 26.729, env("STRONG_WINDS")), w(58.3776, 26.729, env("THUNDERSTORMS")), w(58.3776, 26.729, env("DENSE_FOG")), w(58.3776, 26.729, env("RAIN")))), TOWNS, NOW);
+  assert.deepEqual(inc.map(x => x.sub).sort(), ["Gladheid", "Gladheid", "Harde wind", "Mist", "Slecht weer", "Slecht zicht", "Sneeuw"]);
+  assert.ok(inc.every(x => x.t === "Obstakel op de weg" && !x.road));
+  assert.match(inc.find(x => x.sub === "Gladheid").name, /^Tallinn, \S/);
+  assert.equal(stats.skipped, 1);
+});
+const park = (name, lat, lon, n) => `<parkingRecord xsi:type="InterUrbanParkingSite" id="p"><parkingName><values><value lang="et">${name}</value></values></parkingName><parkingNumberOfSpaces>${n}</parkingNumberOfSpaces><parkingLocation xsi:type="Point">${pnt(lat, lon)}</parkingLocation>
+  <parkingAccess><primaryRoad><nameOfRoad><values><value lang="et">Lelle - Vahastu</value></values></nameOfRoad><roadIdentifier><values><value lang="et">E20</value></values></roadIdentifier></primaryRoad></parkingAccess></parkingRecord>`;
+test("parkings van Transpordiamet, zonder die bij de dichte grens", () => {
+  assert.deepEqual(parkingsEE(feed(park("Märjamaa Circle K", 58.9, 24.43, 6), park("Koidula ooteala", 57.84, 27.6, 50))), [{ cc: "EE", p: [58.9, 24.43], name: "Märjamaa Circle K", road: "", pl: 6, guarded: false }]);
+});
 test("leeg antwoord mag, een andere pagina niet", () => {
   assert.deepEqual(situationsEE(feed()), []);
   assert.deepEqual(srtiEE({ publicationTime: 1, situation: null }), []);
@@ -86,7 +101,7 @@ test("ophalen: zonder sleutel, met sleutel, kopie, storing en foute sleutel", as
     asked.push(q.url);
     if (mode === "403" || q.headers["x-datex-api-key"] !== KEY) { r.statusCode = 403; return r.end(KEY); }
     if (mode === "weg") { r.statusCode = 302; r.setHeader("Location", "/elders"); return r.end(); }
-    r.end(q.url === "/restrictions" ? feed(sit(rec(RCLM, lane("roadClosed"), L3, { st: new Date(Date.now() - 6e5).toISOString() }))) : JSON.stringify(srti()));
+    r.end(q.url === "/restrictions" ? feed(sit(rec(RCLM, lane("roadClosed"), L3, { st: new Date(Date.now() - 6e5).toISOString() })))  : q.url === "/truckParkingSites" ? feed(park("Nieuw", 58.9, 24.43, 6), park("Veneküla veokiparkla", 59.43302, 24.91946, 104)) : JSON.stringify(srti()));
   });
   await new Promise(ok => srv.listen(0, "127.0.0.1", ok));
   const F = n => path.join(dir, n), read = f => JSON.parse(fs.readFileSync(F(f), "utf8"));
@@ -100,9 +115,10 @@ test("ophalen: zonder sleutel, met sleutel, kopie, storing en foute sleutel", as
     const r = await build(env);
     assert.equal(r.code, 0, r.txt);
     assert.deepEqual([read("data.json").static, read("data.json").inc.length, read("data.json").inc[0].road], [false, 1, "3"]);
-    assert.equal(asked.length, 4);
+    assert.equal(asked.length, 8);
+    assert.deepEqual(read("data.json").parkings.map(p => p.name), ["Nieuw"]);   // Veneküla staat al in de vaste lijst
     await build(env);
-    assert.equal(asked.length, 4);                       // tweede ronde komt uit de kopie
+    assert.equal(asked.length, 8);                       // tweede ronde komt uit de kopie
     mode = "weg"; old(36e5);
     assert.equal((await build(env)).code, 1);
     assert.ok(!asked.includes("/elders"));               // de sleutel gaat nooit mee naar een ander adres
