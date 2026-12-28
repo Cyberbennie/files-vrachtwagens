@@ -66,6 +66,21 @@ Een simpele website met actuele files, ongevallen, pechgevallen en afsluitingen 
 
 Op de server: `tail -n 20 /opt/files-vrachtwagens/logs/de.log`.
 
+## Tol per land (ook voor andere apps)
+`https://trucktrafficinfo.com/tol.json` geeft per land hoe de vrachtwagentol werkt, **zonder prijzen**. Een andere app kan dit bestand lezen; er is geen sleutel nodig.
+- `countries.<land>.rules`: de regels. Een regel geldt als vandaag tussen `valid_from` en `valid_until` ligt (`null` = geen grens, beide dagen tellen mee).
+  - `system`: `per_km`, `per_period` (vignet) of `per_section` (tolpoort of traject).
+  - `scope`: `all_roads`, `main_roads` (snelwegen en een deel van de andere wegen), `motorways`, `some_motorways` of `listed_roads` (de wegen in `roads`, vaak alleen een deel daarvan).
+  - `min_weight_t`: grens in ton; `min_weight_included` zegt of de grens zelf meetelt (12 t en meer) of niet (boven 3,5 t). `null` = alle voertuigen, of geen grens bekend.
+  - `device`: tolkastje `required`, `optional` of `not_used`. `status`: `in_force` of `draft` (nog niet definitief).
+- `text.<taal>` is de uitleg in 12 talen, `official_site` de site voor de chauffeur, `sources` waar het vandaan komt, `checked` de dag van nakijken.
+- `toll_status` is `toll` of `none_found` (niets gevonden, niet officieel bevestigd: Finland).
+- Het zijn vaste gegevens, geen live data, en er staat niet per weggedeelte in of er tol is.
+
+Aanpassen: feiten in `scripts/tol/landen.js`, tekst in `site/i18n.js` (`tol`, of `toll` bij het land), daarna `node scripts/tol/maak-tol.js`. Test: `node --test scripts/tol/test.js`. **Nakijken**: LU rond 26 maart 2027 (nog een voorstel), Álava (Spanje) en Grand Est (Frankrijk, gepland april 2027).
+
+Websites op een ander domein mogen het bestand pas lezen als de webserver dat toestaat. Nieuwe servers krijgen dat via `setup.sh`; op een bestaande server eenmalig: `sudo bash /opt/files-vrachtwagens/deploy/tol.sh`. Zonder die stap werkt ook `https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/site/tol.json`.
+
 ## Instellen (eenmalig)
 1. Repository op **public** zetten (gratis GitHub Pages werkt alleen bij publieke repositories).
 2. Settings > Pages > Source: **GitHub Actions**.

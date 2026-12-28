@@ -1,0 +1,1173 @@
+{
+ "format": 1,
+ "source": "https://trucktrafficinfo.com",
+ "checked": "2026-12-28",
+ "prices_included": false,
+ "languages": [
+  "nl",
+  "en",
+  "de",
+  "pl",
+  "fr",
+  "lt",
+  "lv",
+  "et",
+  "cs",
+  "hu",
+  "ro",
+  "bg"
+ ],
+ "countries": {
+  "NL": {
+   "name": {
+    "nl": "Nederland",
+    "en": "Netherlands",
+    "de": "Niederlande",
+    "pl": "Holandia",
+    "fr": "Pays-Bas",
+    "lt": "Nyderlandai",
+    "lv": "Nīderlande",
+    "et": "Holland",
+    "cs": "Nizozemsko",
+    "hu": "Hollandia",
+    "ro": "Țările de Jos",
+    "bg": "Нидерландия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Vrachtwagenheffing",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": "2026-07-01",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "vrachtwagenheffing per kilometer boven 3,5 t op bijna alle snelwegen en een klein deel van de andere wegen, ook voor buitenlandse vrachtwagens. Een tolkastje (OBU) met contract is verplicht. Het Eurovignet geldt hier niet meer.",
+    "en": "truck levy per kilometre above 3.5 t on almost all motorways and a small part of the other roads, also for foreign trucks. An on-board unit (OBU) with a contract is mandatory. The Eurovignette is no longer valid here.",
+    "de": "Lkw-Maut pro Kilometer über 3,5 t auf fast allen Autobahnen und einem kleinen Teil der anderen Straßen, auch für ausländische Lkw. Ein Mautgerät (OBU) mit Vertrag ist Pflicht. Die Eurovignette gilt hier nicht mehr.",
+    "pl": "opłata za kilometr powyżej 3,5 t na prawie wszystkich autostradach i małej części innych dróg, także dla zagranicznych ciężarówek. Urządzenie pokładowe (OBU) z umową jest obowiązkowe. Eurowinieta już tu nie obowiązuje.",
+    "fr": "redevance poids lourds au kilomètre au-dessus de 3,5 t sur presque toutes les autoroutes et une petite partie des autres routes, aussi pour les camions étrangers. Un boîtier (OBU) avec contrat est obligatoire. L’Eurovignette n’y est plus valable.",
+    "lt": "mokestis už kilometrą virš 3,5 t beveik visuose greitkeliuose ir nedidelėje kitų kelių dalyje, taip pat užsienio sunkvežimiams. Privalomas įrenginys (OBU) su sutartimi. Eurovinjetė čia nebegalioja.",
+    "lv": "kravas auto maksa par kilometru virs 3,5 t gandrīz uz visām automaģistrālēm un nelielas daļas citu ceļu, arī ārvalstu kravas auto. Iekārta (OBU) ar līgumu ir obligāta. Eirovinjete šeit vairs neder.",
+    "et": "veokitasu kilomeetri eest üle 3,5 t peaaegu kõigil kiirteedel ja väikesel osal muudest teedest, ka välismaa veokitele. Lepinguga teemaksuseade (OBU) on kohustuslik. Eurovinjett siin enam ei kehti.",
+    "cs": "poplatek za kilometr nad 3,5 t na téměř všech dálnicích a malé části ostatních silnic, i pro zahraniční kamiony. Palubní jednotka (OBU) se smlouvou je povinná. Euroviněta zde už neplatí.",
+    "hu": "kilométerenkénti díj 3,5 t felett szinte minden autópályán és a többi út kis részén, külföldi kamionoknak is. A szerződéses fedélzeti egység (OBU) kötelező. Az Eurovignette itt már nem érvényes.",
+    "ro": "taxă pe kilometru peste 3,5 t pe aproape toate autostrăzile și pe o mică parte din celelalte drumuri, și pentru camioane străine. Un aparat de taxare (OBU) cu contract este obligatoriu. Eurovinieta nu mai este valabilă aici.",
+    "bg": "такса на километър над 3,5 т по почти всички магистрали и малка част от другите пътища, и за чуждестранни камиони. Устройство (OBU) с договор е задължително. Евровинетката вече не важи тук."
+   },
+   "official_site": "https://www.vrachtwagenheffing.nl/",
+   "sources": [
+    "https://ondernemersplein.overheid.nl/heffing-voor-vrachtwagens-vanaf-3500-kg"
+   ]
+  },
+  "DE": {
+   "name": {
+    "nl": "Duitsland",
+    "en": "Germany",
+    "de": "Deutschland",
+    "pl": "Niemcy",
+    "fr": "Allemagne",
+    "lt": "Vokietija",
+    "lv": "Vācija",
+    "et": "Saksamaa",
+    "cs": "Německo",
+    "hu": "Németország",
+    "ro": "Germania",
+    "bg": "Германия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Lkw-Maut",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "per kilometer boven 3,5 t op bijna alle snelwegen (Autobahn) en Bundesstraßen. Betaal met een tolkastje (OBU) of boek de rit vooraf online of in de app van Toll Collect.",
+    "en": "per kilometre above 3.5 t on almost all motorways (Autobahn) and federal roads (Bundesstraßen). Pay with an on-board unit (OBU) or book the trip in advance online or in the Toll Collect app.",
+    "de": "pro Kilometer über 3,5 t auf fast allen Autobahnen und Bundesstraßen. Zahle mit einem Mautgerät (OBU) oder buche die Fahrt vorab online oder in der App von Toll Collect.",
+    "pl": "za kilometr powyżej 3,5 t na prawie wszystkich autostradach i drogach krajowych (Bundesstraßen). Płać urządzeniem pokładowym (OBU) albo zarezerwuj przejazd wcześniej online lub w aplikacji Toll Collect.",
+    "fr": "au kilomètre au-dessus de 3,5 t sur presque toutes les autoroutes (Autobahn) et routes fédérales (Bundesstraßen). Payez avec un boîtier (OBU) ou réservez le trajet à l’avance en ligne ou dans l’application de Toll Collect.",
+    "lt": "už kilometrą virš 3,5 t beveik visuose greitkeliuose (Autobahn) ir federaliniuose keliuose (Bundesstraßen). Mokėkite įrenginiu (OBU) arba iš anksto užsakykite maršrutą internetu ar „Toll Collect“ programėlėje.",
+    "lv": "par kilometru virs 3,5 t gandrīz uz visām automaģistrālēm (Autobahn) un federālajiem ceļiem (Bundesstraßen). Maksājiet ar iekārtu (OBU) vai rezervējiet braucienu iepriekš tiešsaistē vai Toll Collect lietotnē.",
+    "et": "kilomeetri eest üle 3,5 t peaaegu kõigil kiirteedel (Autobahn) ja föderaalteedel (Bundesstraßen). Maksa seadmega (OBU) või broneeri sõit ette veebis või Toll Collecti rakenduses.",
+    "cs": "za kilometr nad 3,5 t na téměř všech dálnicích (Autobahn) a spolkových silnicích (Bundesstraßen). Plaťte palubní jednotkou (OBU), nebo si jízdu předem objednejte online či v aplikaci Toll Collect.",
+    "hu": "kilométerenként 3,5 t felett szinte minden autópályán (Autobahn) és szövetségi úton (Bundesstraße). Fizessen fedélzeti egységgel (OBU), vagy foglalja le előre az utat online vagy a Toll Collect alkalmazásban.",
+    "ro": "pe kilometru peste 3,5 t pe aproape toate autostrăzile (Autobahn) și drumurile federale (Bundesstraßen). Plătiți cu un aparat (OBU) sau rezervați cursa dinainte online ori în aplicația Toll Collect.",
+    "bg": "на километър над 3,5 т по почти всички магистрали (Autobahn) и федерални пътища (Bundesstraßen). Плащайте с устройство (OBU) или заявете пътуването предварително онлайн или в приложението на Toll Collect."
+   },
+   "official_site": "https://www.toll-collect.de/",
+   "sources": [
+    "https://www.wko.at/transport/maut-lkw-deutschland",
+    "https://www.ihk.de/stuttgart/branchen/verkehrswirtschaft/gueterverkehr/merkblatt-maut-682528"
+   ]
+  },
+  "BE": {
+   "name": {
+    "nl": "België",
+    "en": "Belgium",
+    "de": "Belgien",
+    "pl": "Belgia",
+    "fr": "Belgique",
+    "lt": "Belgija",
+    "lv": "Beļģija",
+    "et": "Belgia",
+    "cs": "Belgie",
+    "hu": "Belgium",
+    "ro": "Belgia",
+    "bg": "Белгия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Viapass",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "kilometerheffing boven 3,5 t op snelwegen en een deel van de andere wegen. Het tolkastje (OBU) moet in heel België aan staan, ook op wegen waar je niets betaalt.",
+    "en": "kilometre charge above 3.5 t on motorways and part of the other roads. The on-board unit (OBU) must be switched on everywhere in Belgium, even on roads where you pay nothing.",
+    "de": "Kilometermaut über 3,5 t auf Autobahnen und einem Teil der anderen Straßen. Das Mautgerät (OBU) muss in ganz Belgien eingeschaltet sein, auch auf Straßen, wo du nichts zahlst.",
+    "pl": "opłata kilometrowa powyżej 3,5 t na autostradach i części innych dróg. Urządzenie pokładowe (OBU) musi być włączone w całej Belgii, także na drogach, gdzie nic nie płacisz.",
+    "fr": "redevance kilométrique au-dessus de 3,5 t sur les autoroutes et une partie des autres routes. Le boîtier (OBU) doit être allumé dans toute la Belgique, même sur les routes où vous ne payez rien.",
+    "lt": "kilometrinis mokestis virš 3,5 t greitkeliuose ir dalyje kitų kelių. Įrenginys (OBU) turi būti įjungtas visoje Belgijoje, net keliuose, kur nieko nemokate.",
+    "lv": "kilometru maksa virs 3,5 t uz automaģistrālēm un daļas citu ceļu. Iekārtai (OBU) jābūt ieslēgtai visā Beļģijā, arī uz ceļiem, kur nekas nav jāmaksā.",
+    "et": "kilomeetritasu üle 3,5 t kiirteedel ja osal muudest teedest. Seade (OBU) peab olema sisse lülitatud kogu Belgias, ka teedel, kus sa midagi ei maksa.",
+    "cs": "kilometrový poplatek nad 3,5 t na dálnicích a části ostatních silnic. Palubní jednotka (OBU) musí být zapnutá v celé Belgii, i na silnicích, kde nic neplatíte.",
+    "hu": "kilométerdíj 3,5 t felett az autópályákon és a többi út egy részén. A fedélzeti egységnek (OBU) egész Belgiumban bekapcsolva kell lennie, ott is, ahol nem kell fizetni.",
+    "ro": "taxă pe kilometru peste 3,5 t pe autostrăzi și pe o parte din celelalte drumuri. Aparatul (OBU) trebuie să fie pornit în toată Belgia, chiar și pe drumurile unde nu plătiți nimic.",
+    "bg": "километрична такса над 3,5 т по магистралите и част от другите пътища. Устройството (OBU) трябва да е включено в цяла Белгия, дори по пътища, където не плащате нищо."
+   },
+   "official_site": "https://www.viapass.be/",
+   "sources": [
+    "https://viapass.be/en/who-is-it-for/",
+    "https://viapass.be/en/faqs-and-resources/faqs/"
+   ]
+  },
+  "FR": {
+   "name": {
+    "nl": "Frankrijk",
+    "en": "France",
+    "de": "Frankreich",
+    "pl": "Francja",
+    "fr": "France",
+    "lt": "Prancūzija",
+    "lv": "Francija",
+    "et": "Prantsusmaa",
+    "cs": "Francie",
+    "hu": "Franciaország",
+    "ro": "Franța",
+    "bg": "Франция"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Péage",
+     "system": "per_section",
+     "scope": "some_motorways",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    },
+    {
+     "name": "R-Pass",
+     "system": "per_km",
+     "scope": "listed_roads",
+     "roads": [
+      "A35",
+      "A36",
+      "D83",
+      "D502",
+      "D504",
+      "D1363"
+     ],
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": "2027-01-01",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "op de meeste snelwegen (péage), voor alle voertuigen. Betaal bij de tolpoort of met een tolkastje. In de Elzas geldt vanaf 1 januari 2027 ook R-Pass boven 3,5 t: op tolvrije delen van de A35 en A36, op de D83 tussen Colmar en Sélestat en op de D502, D504 en D1363. Zonder tolkastje koop je vóór de rit een e-ticket op r-pass.eu.",
+    "en": "on most motorways (péage), for all vehicles. Pay at the toll gate or with a toll box. In Alsace, R-Pass also applies above 3.5 t from 1 January 2027: on toll-free parts of the A35 and A36, on the D83 between Colmar and Sélestat and on the D502, D504 and D1363. Without a toll box, buy an e-ticket on r-pass.eu before the trip.",
+    "de": "auf den meisten Autobahnen (péage), für alle Fahrzeuge. Zahle an der Mautstelle oder mit einem Mautgerät. Im Elsass gilt ab 1. Januar 2027 auch R-Pass über 3,5 t: auf mautfreien Teilen der A35 und A36, auf der D83 zwischen Colmar und Sélestat und auf der D502, D504 und D1363. Ohne Mautgerät kaufst du vor der Fahrt ein E-Ticket auf r-pass.eu.",
+    "pl": "na większości autostrad (péage), dla wszystkich pojazdów. Płać na bramce lub urządzeniem do opłat. W Alzacji od 1 stycznia 2027 obowiązuje też R-Pass powyżej 3,5 t: na bezpłatnych odcinkach A35 i A36, na D83 między Colmar a Sélestat oraz na D502, D504 i D1363. Bez urządzenia kup przed jazdą e-bilet na r-pass.eu.",
+    "fr": "sur la plupart des autoroutes, pour tous les véhicules. Payez au péage ou avec un badge. En Alsace, le R-Pass s’applique aussi au-dessus de 3,5 t à partir du 1er janvier 2027 : sur les parties gratuites de l’A35 et de l’A36, sur la D83 entre Colmar et Sélestat et sur les D502, D504 et D1363. Sans boîtier, achetez un e-ticket sur r-pass.eu avant le trajet.",
+    "lt": "daugumoje greitkelių (péage), visoms transporto priemonėms. Mokėkite prie užtvaro arba įrenginiu. Elzase nuo 2027 m. sausio 1 d. virš 3,5 t galioja ir „R-Pass“: nemokamose A35 ir A36 dalyse, D83 tarp Kolmaro ir Selestos bei D502, D504 ir D1363. Neturint įrenginio, prieš kelionę pirkite e. bilietą r-pass.eu.",
+    "lv": "uz lielākās daļas automaģistrāļu (péage), visiem transportlīdzekļiem. Maksājiet pie vārtiem vai ar iekārtu. Elzasā no 2027. gada 1. janvāra virs 3,5 t ir arī R-Pass: uz A35 un A36 bezmaksas posmiem, uz D83 starp Kolmāru un Selestu un uz D502, D504 un D1363. Bez iekārtas pirms brauciena pērciet e-biļeti vietnē r-pass.eu.",
+    "et": "enamikul kiirteedel (péage), kõigile sõidukitele. Maksa tõkkepuu juures või seadmega. Alsace’is kehtib alates 1. jaanuarist 2027 üle 3,5 t ka R-Pass: A35 ja A36 tasuta lõikudel, D83-l Colmari ja Sélestat’ vahel ning D502-l, D504-l ja D1363-l. Ilma seadmeta osta enne sõitu e-pilet lehelt r-pass.eu.",
+    "cs": "na většině dálnic (péage), pro všechna vozidla. Plaťte u mýtné brány nebo mýtným zařízením. V Alsasku platí od 1. ledna 2027 nad 3,5 t také R-Pass: na bezplatných úsecích A35 a A36, na D83 mezi Colmarem a Sélestatem a na D502, D504 a D1363. Bez zařízení si před jízdou kupte e-ticket na r-pass.eu.",
+    "hu": "a legtöbb autópályán (péage), minden járműnek. Fizessen a kapunál vagy útdíjfizető készülékkel. Elzászban 2027. január 1-jétől 3,5 t felett az R-Pass is érvényes: az A35 és az A36 ingyenes szakaszain, a D83-on Colmar és Sélestat között, valamint a D502, D504 és D1363 úton. Készülék nélkül az út előtt vegyen e-jegyet az r-pass.eu oldalon.",
+    "ro": "pe majoritatea autostrăzilor (péage), pentru toate vehiculele. Plătiți la barieră sau cu un aparat de taxare. În Alsacia, de la 1 ianuarie 2027 se aplică și R-Pass peste 3,5 t: pe porțiunile gratuite din A35 și A36, pe D83 între Colmar și Sélestat și pe D502, D504 și D1363. Fără aparat, cumpărați înainte de cursă un e-ticket pe r-pass.eu.",
+    "bg": "по повечето магистрали (péage), за всички превозни средства. Плащайте на бариерата или с устройство. В Елзас от 1 януари 2027 г. над 3,5 т важи и R-Pass: по безплатните участъци на A35 и A36, по D83 между Колмар и Селеста и по D502, D504 и D1363. Без устройство купете преди пътуването електронен билет на r-pass.eu."
+   },
+   "official_site": "https://www.autoroutes.fr/",
+   "sources": [
+    "https://www.eurotoll.eu/fr/nos-reseaux/telepeage-poids-lourds-france/alsace-reseau-r-pass/",
+    "https://strasinfo.fr/2026/12/27/taxe-poids-lourds-r-pass-alsace-tarifs/"
+   ]
+  },
+  "AT": {
+   "name": {
+    "nl": "Oostenrijk",
+    "en": "Austria",
+    "de": "Österreich",
+    "pl": "Austria",
+    "fr": "Autriche",
+    "lt": "Austrija",
+    "lv": "Austrija",
+    "et": "Austria",
+    "cs": "Rakousko",
+    "hu": "Ausztria",
+    "ro": "Austria",
+    "bg": "Австрия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "GO-Maut",
+     "system": "per_km",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "GO-Maut per kilometer boven 3,5 t op snelwegen (A) en autowegen (S). Een GO-Box of ander toegelaten tolkastje is verplicht vóór je de snelweg op rijdt. Op bergtrajecten van de A9, A10, A11, A13 en S16 geldt een apart tarief.",
+    "en": "GO toll per kilometre above 3.5 t on motorways (A) and expressways (S). A GO-Box or another approved toll box is mandatory before you enter the motorway. Separate rates apply on mountain sections of the A9, A10, A11, A13 and S16.",
+    "de": "GO-Maut pro Kilometer über 3,5 t auf Autobahnen (A) und Schnellstraßen (S). Eine GO-Box oder ein anderes zugelassenes Mautgerät ist Pflicht, bevor du auf die Autobahn fährst. Auf Bergstrecken der A9, A10, A11, A13 und S16 gilt ein eigener Tarif.",
+    "pl": "GO-Maut za kilometr powyżej 3,5 t na autostradach (A) i drogach ekspresowych (S). GO-Box lub inne dopuszczone urządzenie jest obowiązkowe przed wjazdem na autostradę. Na górskich odcinkach A9, A10, A11, A13 i S16 obowiązuje osobna taryfa.",
+    "fr": "GO-Maut au kilomètre au-dessus de 3,5 t sur les autoroutes (A) et voies rapides (S). Une GO-Box ou un autre boîtier agréé est obligatoire avant d’entrer sur l’autoroute. Un tarif à part s’applique sur les tronçons de montagne des A9, A10, A11, A13 et S16.",
+    "lt": "„GO-Maut“ už kilometrą virš 3,5 t greitkeliuose (A) ir greitojo eismo keliuose (S). „GO-Box“ ar kitas patvirtintas įrenginys privalomas prieš įvažiuojant į greitkelį. Kalnų ruožuose A9, A10, A11, A13 ir S16 taikomas atskiras tarifas.",
+    "lv": "GO-Maut par kilometru virs 3,5 t uz automaģistrālēm (A) un ātrgaitas ceļiem (S). GO-Box vai cita apstiprināta iekārta ir obligāta pirms uzbraukšanas uz automaģistrāles. A9, A10, A11, A13 un S16 kalnu posmos ir atsevišķs tarifs.",
+    "et": "GO-Maut kilomeetri eest üle 3,5 t kiirteedel (A) ja kiirmaanteedel (S). GO-Box või muu heakskiidetud seade on kohustuslik enne kiirteele sõitmist. A9, A10, A11, A13 ja S16 mägilõikudel kehtib eraldi tariif.",
+    "cs": "GO-Maut za kilometr nad 3,5 t na dálnicích (A) a rychlostních silnicích (S). GO-Box nebo jiné schválené zařízení je povinné před vjezdem na dálnici. Na horských úsecích A9, A10, A11, A13 a S16 platí zvláštní sazba.",
+    "hu": "GO-Maut kilométerenként 3,5 t felett az autópályákon (A) és gyorsforgalmi utakon (S). GO-Box vagy más engedélyezett készülék kötelező, mielőtt az autópályára hajt. Az A9, A10, A11, A13 és S16 hegyi szakaszain külön díjszabás van.",
+    "ro": "GO-Maut pe kilometru peste 3,5 t pe autostrăzi (A) și drumuri expres (S). GO-Box sau alt aparat aprobat este obligatoriu înainte de a intra pe autostradă. Pe porțiunile montane din A9, A10, A11, A13 și S16 se aplică un tarif separat.",
+    "bg": "GO-Maut на километър над 3,5 т по магистрали (A) и скоростни пътища (S). GO-Box или друго одобрено устройство е задължително, преди да влезете на магистралата. По планинските участъци на A9, A10, A11, A13 и S16 важи отделна тарифа."
+   },
+   "official_site": "https://www.go-maut.at/",
+   "sources": [
+    "https://www.usp.gv.at/themen/betrieb-und-umwelt/transport-und-verkehr/weitere-informationen-transport-und-verkehr/go-maut.html"
+   ]
+  },
+  "LU": {
+   "name": {
+    "nl": "Luxemburg",
+    "en": "Luxembourg",
+    "de": "Luxemburg",
+    "pl": "Luksemburg",
+    "fr": "Luxembourg",
+    "lt": "Liuksemburgas",
+    "lv": "Luksemburga",
+    "et": "Luksemburg",
+    "cs": "Lucembursko",
+    "hu": "Luxemburg",
+    "ro": "Luxemburg",
+    "bg": "Люксембург"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Eurovignette",
+     "system": "per_period",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": 12,
+     "min_weight_included": true,
+     "device": "not_used",
+     "valid_from": null,
+     "valid_until": "2027-03-25",
+     "status": "in_force"
+    },
+    {
+     "name": "Eurovignette",
+     "system": "per_period",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "not_used",
+     "valid_from": "2027-03-26",
+     "valid_until": null,
+     "status": "draft"
+    }
+   ],
+   "text": {
+    "nl": "wegenvignet (Eurovignet) vanaf 12 t op de snelwegen. Volgens het wetsvoorstel vanaf 26 maart 2027 ook boven 3,5 t. Koop het vóór de rit op eurovignettes.eu.",
+    "en": "road vignette (Eurovignette) from 12 t on motorways. According to the draft law also above 3.5 t from 26 March 2027. Buy it before the trip on eurovignettes.eu.",
+    "de": "Straßenvignette (Eurovignette) ab 12 t auf den Autobahnen. Laut Gesetzentwurf ab 26. März 2027 auch über 3,5 t. Kaufe sie vor der Fahrt auf eurovignettes.eu.",
+    "pl": "winieta drogowa (Eurowinieta) od 12 t na autostradach. Według projektu przepisów od 26 marca 2027 także powyżej 3,5 t. Kup ją przed jazdą na eurovignettes.eu.",
+    "fr": "vignette routière (Eurovignette) à partir de 12 t sur les autoroutes. Selon le projet de loi, aussi au-dessus de 3,5 t à partir du 26 mars 2027. Achetez-la avant le trajet sur eurovignettes.eu.",
+    "lt": "kelių vinjetė (Eurovinjetė) nuo 12 t greitkeliuose. Pagal įstatymo projektą nuo 2027 m. kovo 26 d. – ir virš 3,5 t. Pirkite prieš kelionę eurovignettes.eu.",
+    "lv": "ceļa vinjete (Eirovinjete) no 12 t uz automaģistrālēm. Saskaņā ar likumprojektu no 2027. gada 26. marta arī virs 3,5 t. Pērciet pirms brauciena vietnē eurovignettes.eu.",
+    "et": "teevinjett (Eurovinjett) alates 12 t kiirteedel. Seaduseelnõu järgi alates 26. märtsist 2027 ka üle 3,5 t. Osta see enne sõitu lehelt eurovignettes.eu.",
+    "cs": "silniční viněta (Euroviněta) od 12 t na dálnicích. Podle návrhu zákona od 26. března 2027 i nad 3,5 t. Kupte ji před jízdou na eurovignettes.eu.",
+    "hu": "útmatrica (Eurovignette) 12 t-tól az autópályákon. A jogszabálytervezet szerint 2027. március 26-tól 3,5 t felett is. Az út előtt vegye meg az eurovignettes.eu oldalon.",
+    "ro": "vinietă (Eurovinietă) de la 12 t pe autostrăzi. Conform proiectului de lege, din 26 martie 2027 și peste 3,5 t. Cumpărați-o înainte de cursă pe eurovignettes.eu.",
+    "bg": "пътна винетка (Евровинетка) от 12 т по магистралите. Според законопроекта от 26 март 2027 г. и над 3,5 т. Купете я преди пътуването на eurovignettes.eu."
+   },
+   "official_site": "https://www.eurovignettes.eu/",
+   "sources": [
+    "https://guichet.public.lu/fr/entreprises/import-export/transit/transit-ue/e-vignette-poids-lourds.html",
+    "https://trans.info/en/eurovignette-trucks-over-3-5-tonnes-2027-519706"
+   ]
+  },
+  "CH": {
+   "name": {
+    "nl": "Zwitserland",
+    "en": "Switzerland",
+    "de": "Schweiz",
+    "pl": "Szwajcaria",
+    "fr": "Suisse",
+    "lt": "Šveicarija",
+    "lv": "Šveice",
+    "et": "Šveits",
+    "cs": "Švýcarsko",
+    "hu": "Svájc",
+    "ro": "Elveția",
+    "bg": "Швейцария"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "LSVA",
+     "system": "per_km",
+     "scope": "all_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "zwaarverkeersheffing (LSVA) per kilometer boven 3,5 t op alle wegen, ook in Liechtenstein. Betaal met een toegelaten tolkastje. Kom je er maar af en toe, meld de rit dan vóór de grens aan in het Via-portaal van de douane.",
+    "en": "heavy vehicle charge (HVC/LSVA) per kilometre above 3.5 t on all roads, also in Liechtenstein. Pay with an approved toll box. If you only drive there now and then, register the trip before the border in the customs Via portal.",
+    "de": "Schwerverkehrsabgabe (LSVA) pro Kilometer über 3,5 t auf allen Straßen, auch in Liechtenstein. Zahle mit einem zugelassenen Mautgerät. Fährst du nur ab und zu dort, melde die Fahrt vor der Grenze im Via-Portal des Zolls an.",
+    "pl": "opłata od ruchu ciężkiego (LSVA) za kilometr powyżej 3,5 t na wszystkich drogach, także w Liechtensteinie. Płać dopuszczonym urządzeniem. Jeśli jeździsz tam tylko czasem, zgłoś przejazd przed granicą w portalu celnym Via.",
+    "fr": "redevance poids lourds (RPLP) au kilomètre au-dessus de 3,5 t sur toutes les routes, aussi au Liechtenstein. Payez avec un boîtier agréé. Si vous n’y roulez que de temps en temps, déclarez le trajet avant la frontière sur le portail Via de la douane.",
+    "lt": "sunkiojo transporto mokestis (LSVA) už kilometrą virš 3,5 t visuose keliuose, taip pat Lichtenšteine. Mokėkite patvirtintu įrenginiu. Jei važiuojate tik retkarčiais, prieš sieną užregistruokite kelionę muitinės portale „Via“.",
+    "lv": "smagā transporta maksa (LSVA) par kilometru virs 3,5 t uz visiem ceļiem, arī Lihtenšteinā. Maksājiet ar apstiprinātu iekārtu. Ja tur braucat tikai reizēm, piesakiet braucienu pirms robežas muitas portālā Via.",
+    "et": "raskeveokitasu (LSVA) kilomeetri eest üle 3,5 t kõigil teedel, ka Liechtensteinis. Maksa heakskiidetud seadmega. Kui sõidad seal vaid vahetevahel, registreeri sõit enne piiri tolli Via portaalis.",
+    "cs": "poplatek za těžká vozidla (LSVA) za kilometr nad 3,5 t na všech silnicích, i v Lichtenštejnsku. Plaťte schváleným zařízením. Jezdíte-li tam jen občas, nahlaste jízdu před hranicí v celním portálu Via.",
+    "hu": "nehézgépjármű-díj (LSVA) kilométerenként 3,5 t felett minden úton, Liechtensteinben is. Fizessen engedélyezett készülékkel. Ha csak néha jár ott, a határ előtt jelentse be az utat a vám Via portálján.",
+    "ro": "taxă pentru vehicule grele (LSVA) pe kilometru peste 3,5 t pe toate drumurile, și în Liechtenstein. Plătiți cu un aparat aprobat. Dacă mergeți acolo doar ocazional, înregistrați cursa înainte de graniță în portalul vamal Via.",
+    "bg": "такса за тежки превозни средства (LSVA) на километър над 3,5 т по всички пътища, и в Лихтенщайн. Плащайте с одобрено устройство. Ако пътувате там само понякога, заявете пътуването преди границата в портала Via на митницата."
+   },
+   "official_site": "https://www.bazg.admin.ch/de/schwerverkehrsabgabe-lsva",
+   "sources": [
+    "https://www.bazg.admin.ch/dam/en/sd-web/kpSj-tYrf6uC/r_15-02-02_%20bestimmungen_lsva%20iii%20v1.1%20E.pdf"
+   ]
+  },
+  "IT": {
+   "name": {
+    "nl": "Italië",
+    "en": "Italy",
+    "de": "Italien",
+    "pl": "Włochy",
+    "fr": "Italie",
+    "lt": "Italija",
+    "lv": "Itālija",
+    "et": "Itaalia",
+    "cs": "Itálie",
+    "hu": "Olaszország",
+    "ro": "Italia",
+    "bg": "Италия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Pedaggio",
+     "system": "per_section",
+     "scope": "some_motorways",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "op de meeste snelwegen (A), voor alle voertuigen. Betaal bij de tolpoort of met een tolkastje. Op trajecten zonder poorten (free flow) betaal je met een tolkastje of achteraf online. De Mont Blanctunnel en de Fréjustunnel hebben een eigen tol.",
+    "en": "on most motorways (A), for all vehicles. Pay at the toll gate or with a toll box. On sections without gates (free flow) you pay with a toll box or online afterwards. The Mont Blanc and Fréjus tunnels have their own toll.",
+    "de": "auf den meisten Autobahnen (A), für alle Fahrzeuge. Zahle an der Mautstelle oder mit einem Mautgerät. Auf Strecken ohne Schranken (Free Flow) zahlst du mit einem Mautgerät oder nachträglich online. Der Mont-Blanc-Tunnel und der Fréjus-Tunnel haben eine eigene Maut.",
+    "pl": "na większości autostrad (A), dla wszystkich pojazdów. Płać na bramce lub urządzeniem do opłat. Na odcinkach bez bramek (free flow) płacisz urządzeniem albo później online. Tunele Mont Blanc i Fréjus mają osobną opłatę.",
+    "fr": "sur la plupart des autoroutes (A), pour tous les véhicules. Payez au péage ou avec un badge. Sur les tronçons sans barrière (flux libre), vous payez avec un badge ou en ligne après coup. Les tunnels du Mont-Blanc et du Fréjus ont leur propre péage.",
+    "lt": "daugumoje greitkelių (A), visoms transporto priemonėms. Mokėkite prie užtvaro arba įrenginiu. Ruožuose be užtvarų („free flow“) mokate įrenginiu arba vėliau internetu. Monblano ir Frejaus tuneliai turi atskirą mokestį.",
+    "lv": "uz lielākās daļas automaģistrāļu (A), visiem transportlīdzekļiem. Maksājiet pie vārtiem vai ar iekārtu. Posmos bez vārtiem (free flow) maksājiet ar iekārtu vai vēlāk tiešsaistē. Monblāna un Frežī tunelim ir sava maksa.",
+    "et": "enamikul kiirteedel (A), kõigile sõidukitele. Maksa tõkkepuu juures või seadmega. Tõkkepuudeta lõikudel (free flow) maksad seadmega või hiljem veebis. Mont Blanci ja Fréjusi tunnelil on oma tasu.",
+    "cs": "na většině dálnic (A), pro všechna vozidla. Plaťte u mýtné brány nebo mýtným zařízením. Na úsecích bez bran (free flow) platíte zařízením nebo dodatečně online. Tunely Mont Blanc a Fréjus mají vlastní mýto.",
+    "hu": "a legtöbb autópályán (A), minden járműnek. Fizessen a kapunál vagy készülékkel. A kapu nélküli (free flow) szakaszokon készülékkel vagy utólag online fizethet. A Mont Blanc- és a Fréjus-alagútnak saját díja van.",
+    "ro": "pe majoritatea autostrăzilor (A), pentru toate vehiculele. Plătiți la barieră sau cu un aparat. Pe porțiunile fără bariere (free flow) plătiți cu un aparat sau ulterior online. Tunelurile Mont Blanc și Fréjus au taxă proprie.",
+    "bg": "по повечето магистрали (A), за всички превозни средства. Плащайте на бариерата или с устройство. По участъци без бариери (free flow) плащате с устройство или по-късно онлайн. Тунелите Монблан и Фрежюс имат собствена такса."
+   },
+   "official_site": "https://www.autostrade.it/",
+   "sources": [
+    "https://web.uta.com/en/tolls/italy"
+   ]
+  },
+  "ES": {
+   "name": {
+    "nl": "Spanje",
+    "en": "Spain",
+    "de": "Spanien",
+    "pl": "Hiszpania",
+    "fr": "Espagne",
+    "lt": "Ispanija",
+    "lv": "Spānija",
+    "et": "Hispaania",
+    "cs": "Španělsko",
+    "hu": "Spanyolország",
+    "ro": "Spania",
+    "bg": "Испания"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Peaje",
+     "system": "per_section",
+     "scope": "some_motorways",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    },
+    {
+     "name": "Gipuzkoa (Bidegi)",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": [
+      "N-1",
+      "A-15"
+     ],
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    },
+    {
+     "name": "Bizkaia (Interbiak)",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": [
+      "AP-8",
+      "N-240",
+      "N-636",
+      "N-637",
+      "BI-625"
+     ],
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "op een deel van de snelwegen (vooral AP-wegen), voor alle voertuigen. Vrachtwagens betalen ook op de N-1 en A-15 in Gipuzkoa en op delen van de AP-8, N-240, N-636, N-637 en BI-625 in Bizkaia. Álava bereidt dit voor op acht wegen. Betaal met een tolkastje (VIA-T) of bij de tolpoort.",
+    "en": "on part of the motorways (mainly AP roads), for all vehicles. Trucks also pay on the N-1 and A-15 in Gipuzkoa and on parts of the AP-8, N-240, N-636, N-637 and BI-625 in Bizkaia. Álava is preparing this on eight roads. Pay with a toll box (VIA-T) or at the toll gate.",
+    "de": "auf einem Teil der Autobahnen (vor allem AP-Straßen), für alle Fahrzeuge. Lkw zahlen auch auf der N-1 und A-15 in Gipuzkoa und auf Teilen der AP-8, N-240, N-636, N-637 und BI-625 in Bizkaia. Álava bereitet das auf acht Straßen vor. Zahle mit einem Mautgerät (VIA-T) oder an der Mautstelle.",
+    "pl": "na części autostrad (głównie drogi AP), dla wszystkich pojazdów. Ciężarówki płacą też na N-1 i A-15 w Gipuzkoa oraz na odcinkach AP-8, N-240, N-636, N-637 i BI-625 w Bizkaia. Álava przygotowuje to na ośmiu drogach. Płać urządzeniem (VIA-T) lub na bramce.",
+    "fr": "sur une partie des autoroutes (surtout les AP), pour tous les véhicules. Les camions paient aussi sur la N-1 et l’A-15 au Gipuzkoa et sur des parties des AP-8, N-240, N-636, N-637 et BI-625 en Biscaye. L’Álava le prépare sur huit routes. Payez avec un badge (VIA-T) ou au péage.",
+    "lt": "dalyje greitkelių (daugiausia AP keliuose), visoms transporto priemonėms. Sunkvežimiai moka ir N-1 bei A-15 Gipuskojoje ir dalyje AP-8, N-240, N-636, N-637 ir BI-625 Biskajoje. Alava tai rengia aštuoniuose keliuose. Mokėkite įrenginiu (VIA-T) arba prie užtvaro.",
+    "lv": "uz daļas automaģistrāļu (galvenokārt AP ceļiem), visiem transportlīdzekļiem. Kravas auto maksā arī uz N-1 un A-15 Gipuskoā un uz AP-8, N-240, N-636, N-637 un BI-625 posmiem Biskajā. Alava to gatavo uz astoņiem ceļiem. Maksājiet ar iekārtu (VIA-T) vai pie vārtiem.",
+    "et": "osal kiirteedest (peamiselt AP-teed), kõigile sõidukitele. Veokid maksavad ka N-1-l ja A-15-l Gipuzkoas ning AP-8, N-240, N-636, N-637 ja BI-625 lõikudel Bizkaias. Álava valmistab seda ette kaheksal teel. Maksa seadmega (VIA-T) või tõkkepuu juures.",
+    "cs": "na části dálnic (hlavně silnice AP), pro všechna vozidla. Kamiony platí také na N-1 a A-15 v provincii Gipuzkoa a na úsecích AP-8, N-240, N-636, N-637 a BI-625 v provincii Bizkaia. Álava to připravuje na osmi silnicích. Plaťte zařízením (VIA-T) nebo u brány.",
+    "hu": "az autópályák egy részén (főleg AP utak), minden járműnek. A kamionok fizetnek az N-1 és A-15 úton is Gipuzkoában, valamint az AP-8, N-240, N-636, N-637 és BI-625 egyes szakaszain Bizkaiában. Álava nyolc úton készíti elő. Fizessen készülékkel (VIA-T) vagy a kapunál.",
+    "ro": "pe o parte din autostrăzi (mai ales drumurile AP), pentru toate vehiculele. Camioanele plătesc și pe N-1 și A-15 în Gipuzkoa și pe porțiuni din AP-8, N-240, N-636, N-637 și BI-625 în Bizkaia. Álava pregătește acest lucru pe opt drumuri. Plătiți cu un aparat (VIA-T) sau la barieră.",
+    "bg": "по част от магистралите (главно пътища AP), за всички превозни средства. Камионите плащат и по N-1 и A-15 в Гипускоа и по участъци от AP-8, N-240, N-636, N-637 и BI-625 в Бискайя. Алава подготвя това за осем пътя. Плащайте с устройство (VIA-T) или на бариерата."
+   },
+   "official_site": "https://www.transportes.gob.es/",
+   "sources": [
+    "https://www.logifie.com/es/blog/spain-motorway-tolls-trucks-2027",
+    "https://orain.eus/es/actualidad/economia/2025/10/22/la-diputacion-bizkaia-plantea-un-incremento-medio-del-35-en-tarifas-peajes-canon-vehiculos-pesados-en-2026/",
+    "https://www.transportealdia.es/alava-regula-los-peajes-para-camiones-de-mas-de-35-toneladas-en-ocho-vias-de-alta-capacidad/"
+   ]
+  },
+  "PT": {
+   "name": {
+    "nl": "Portugal",
+    "en": "Portugal",
+    "de": "Portugal",
+    "pl": "Portugalia",
+    "fr": "Portugal",
+    "lt": "Portugalija",
+    "lv": "Portugāle",
+    "et": "Portugal",
+    "cs": "Portugalsko",
+    "hu": "Portugália",
+    "ro": "Portugalia",
+    "bg": "Португалия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Portagens",
+     "system": "per_section",
+     "scope": "some_motorways",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "op een deel van de snelwegen (A), voor alle voertuigen. Op sommige snelwegen staan alleen camera’s: neem een tolkastje (Via Verde) of betaal achteraf. Vrachtwagens in tolklasse 3 en 4 rijden gratis op de A41 en op delen van de A19 en A8 bij Leiria.",
+    "en": "on part of the motorways (A), for all vehicles. Some motorways only have cameras: use a toll box (Via Verde) or pay afterwards. Trucks in toll classes 3 and 4 drive free on the A41 and on parts of the A19 and A8 near Leiria.",
+    "de": "auf einem Teil der Autobahnen (A), für alle Fahrzeuge. Auf manchen Autobahnen gibt es nur Kameras: Nutze ein Mautgerät (Via Verde) oder zahle nachträglich. Lkw der Mautklassen 3 und 4 fahren kostenlos auf der A41 und auf Teilen der A19 und A8 bei Leiria.",
+    "pl": "na części autostrad (A), dla wszystkich pojazdów. Na niektórych autostradach są tylko kamery: użyj urządzenia (Via Verde) albo zapłać później. Ciężarówki w klasach opłat 3 i 4 jeżdżą bezpłatnie po A41 oraz na odcinkach A19 i A8 koło Leirii.",
+    "fr": "sur une partie des autoroutes (A), pour tous les véhicules. Certaines autoroutes n’ont que des caméras : utilisez un badge (Via Verde) ou payez après coup. Les camions des classes 3 et 4 roulent gratuitement sur l’A41 et sur des parties des A19 et A8 près de Leiria.",
+    "lt": "dalyje greitkelių (A), visoms transporto priemonėms. Kai kuriuose greitkeliuose yra tik kameros: naudokite įrenginį („Via Verde“) arba mokėkite vėliau. 3 ir 4 mokesčio klasės sunkvežimiai nemokamai važiuoja A41 ir A19 bei A8 dalimis prie Leirijos.",
+    "lv": "uz daļas automaģistrāļu (A), visiem transportlīdzekļiem. Uz dažām automaģistrālēm ir tikai kameras: izmantojiet iekārtu (Via Verde) vai maksājiet vēlāk. 3. un 4. maksas klases kravas auto bez maksas brauc pa A41 un A19 un A8 posmiem pie Leirijas.",
+    "et": "osal kiirteedest (A), kõigile sõidukitele. Mõnel kiirteel on ainult kaamerad: kasuta seadet (Via Verde) või maksa hiljem. 3. ja 4. maksuklassi veokid sõidavad tasuta A41-l ning A19 ja A8 lõikudel Leiria lähedal.",
+    "cs": "na části dálnic (A), pro všechna vozidla. Na některých dálnicích jsou jen kamery: použijte zařízení (Via Verde), nebo zaplaťte dodatečně. Kamiony mýtných tříd 3 a 4 jezdí zdarma po A41 a po úsecích A19 a A8 u Leirie.",
+    "hu": "az autópályák egy részén (A), minden járműnek. Néhány autópályán csak kamerák vannak: használjon készüléket (Via Verde), vagy fizessen utólag. A 3. és 4. díjosztályú kamionok ingyen mennek az A41-en, valamint az A19 és A8 egyes szakaszain Leiriánál.",
+    "ro": "pe o parte din autostrăzi (A), pentru toate vehiculele. Pe unele autostrăzi există doar camere: folosiți un aparat (Via Verde) sau plătiți ulterior. Camioanele din clasele de taxare 3 și 4 circulă gratuit pe A41 și pe porțiuni din A19 și A8 lângă Leiria.",
+    "bg": "по част от магистралите (A), за всички превозни средства. По някои магистрали има само камери: използвайте устройство (Via Verde) или платете по-късно. Камионите от тол клас 3 и 4 пътуват безплатно по A41 и по участъци от A19 и A8 край Лейрия."
+   },
+   "official_site": "https://www.portugaltolls.com/",
+   "sources": [
+    "https://transitoagora.pt/guia/portagens-portugal-guia",
+    "https://antram.pt/conteudo/4425-isencao-de-portagens-na-a41-crep-a19-e-a8-para-pesados"
+   ]
+  },
+  "DK": {
+   "name": {
+    "nl": "Denemarken",
+    "en": "Denmark",
+    "de": "Dänemark",
+    "pl": "Dania",
+    "fr": "Danemark",
+    "lt": "Danija",
+    "lv": "Dānija",
+    "et": "Taani",
+    "cs": "Dánsko",
+    "hu": "Dánia",
+    "ro": "Danemarca",
+    "bg": "Дания"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "KmToll",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 12,
+     "min_weight_included": true,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": "2027-01-04",
+     "status": "in_force"
+    },
+    {
+     "name": "KmToll",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": "2027-01-05",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "op de meeste rijkswegen voor vrachtwagens vanaf 12 t, en vanaf 5 januari 2027 ook boven 3,5 t. Zonder kastje koop je vóór de rit een kaartje op vejafgifter.dk.",
+    "en": "on most state roads for trucks of 12 t and over, and from 5 January 2027 also above 3.5 t. Without an on-board unit, buy a ticket before the trip at vejafgifter.dk.",
+    "de": "auf den meisten Staatsstraßen für Lkw ab 12 t, ab 5. Januar 2027 auch über 3,5 t. Ohne Mautgerät vor der Fahrt ein Ticket auf vejafgifter.dk kaufen.",
+    "pl": "na większości dróg państwowych dla ciężarówek od 12 t, a od 5 stycznia 2027 także powyżej 3,5 t. Bez urządzenia pokładowego kup bilet przed jazdą na vejafgifter.dk.",
+    "fr": "sur la plupart des routes nationales pour les PL à partir de 12 t, et dès le 5 janvier 2027 aussi au-dessus de 3,5 t. Sans boîtier, achetez un ticket avant le trajet sur vejafgifter.dk.",
+    "lt": "daugumoje valstybinių kelių sunkvežimiams nuo 12 t, o nuo 2027 m. sausio 5 d. ir virš 3,5 t. Neturint įrenginio, bilietą reikia pirkti prieš kelionę svetainėje vejafgifter.dk.",
+    "lv": "uz lielākās daļas valsts ceļu kravas auto no 12 t, bet no 2027. gada 5. janvāra arī virs 3,5 t. Bez iekārtas biļete jāpērk pirms brauciena vietnē vejafgifter.dk.",
+    "et": "enamikul riigiteedel veokitele alates 12 t, alates 5. jaanuarist 2027 ka üle 3,5 t. Ilma seadmeta osta pilet enne sõitu aadressil vejafgifter.dk.",
+    "cs": "na většině státních silnic pro kamiony od 12 t, od 5. ledna 2027 i nad 3,5 t. Bez palubní jednotky si před jízdou kupte jízdenku na vejafgifter.dk.",
+    "hu": "a legtöbb állami úton 12 t-tól, 2027. január 5-től 3,5 t felett is. Fedélzeti egység nélkül indulás előtt vegyen jegyet a vejafgifter.dk oldalon.",
+    "ro": "pe majoritatea drumurilor de stat pentru camioane de la 12 t, iar din 5 ianuarie 2027 și peste 3,5 t. Fără dispozitiv la bord, cumpără un bilet înainte de cursă pe vejafgifter.dk.",
+    "bg": "по повечето държавни пътища за камиони от 12 т, а от 5 януари 2027 г. и над 3,5 т. Без бордово устройство купете билет преди пътуването на vejafgifter.dk."
+   },
+   "official_site": "https://vejafgifter.dk/",
+   "sources": [
+    "https://vejafgifter.dk/en"
+   ]
+  },
+  "PL": {
+   "name": {
+    "nl": "Polen",
+    "en": "Poland",
+    "de": "Polen",
+    "pl": "Polska",
+    "fr": "Pologne",
+    "lt": "Lenkija",
+    "lv": "Polija",
+    "et": "Poola",
+    "cs": "Polsko",
+    "hu": "Lengyelország",
+    "ro": "Polonia",
+    "bg": "Полша"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "e-TOLL",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    },
+    {
+     "name": "A1, A2",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": [
+      "A1",
+      "A2"
+     ],
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    },
+    {
+     "name": "A4 Katowice–Kraków",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": [
+      "A4"
+     ],
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": "2027-03-15",
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "e-TOLL boven 3,5 t op de meeste autosnelwegen en expreswegen en op delen van de rijkswegen. Eigen tolpoorten: A1 Gdańsk–Toruń, A2 Konin–Świecko en A4 Katowice–Kraków (A4: tot en met 15 maart 2027, daarna e-TOLL).",
+    "en": "e-TOLL above 3.5 t on most motorways and expressways and on parts of the national roads. Separate toll gates: A1 Gdańsk–Toruń, A2 Konin–Świecko and A4 Katowice–Kraków (A4: up to and including 15 March 2027, then e-TOLL).",
+    "de": "e-TOLL über 3,5 t auf den meisten Autobahnen und Schnellstraßen und auf Teilen der Landesstraßen. Eigene Mautstellen: A1 Gdańsk–Toruń, A2 Konin–Świecko und A4 Katowice–Kraków (A4: bis einschließlich 15. März 2027, danach e-TOLL).",
+    "pl": "e-TOLL powyżej 3,5 t na większości autostrad i dróg ekspresowych oraz na częściach dróg krajowych. Osobne bramki: A1 Gdańsk–Toruń, A2 Konin–Świecko i A4 Katowice–Kraków (A4: do 15 marca 2027 włącznie, potem e-TOLL).",
+    "fr": "e-TOLL au-dessus de 3,5 t sur la plupart des autoroutes et voies express et sur une partie des routes nationales. Barrières propres : A1 Gdańsk–Toruń, A2 Konin–Świecko et A4 Katowice–Kraków (A4 : jusqu’au 15 mars 2027 inclus, ensuite e-TOLL).",
+    "lt": "e-TOLL virš 3,5 t daugumoje automagistralių ir greitkelių bei dalyje krašto kelių. Atskiri mokėjimo punktai: A1 Gdańsk–Toruń, A2 Konin–Świecko ir A4 Katowice–Kraków (A4: iki 2027 m. kovo 15 d. imtinai, vėliau e-TOLL).",
+    "lv": "e-TOLL virs 3,5 t uz lielākās daļas automaģistrāļu un ātrgaitas ceļu un daļā valsts ceļu. Atsevišķi maksas punkti: A1 Gdańsk–Toruń, A2 Konin–Świecko un A4 Katowice–Kraków (A4: līdz 2027. gada 15. martam ieskaitot, pēc tam e-TOLL).",
+    "et": "e-TOLL üle 3,5 t enamikul kiirteedel ja kiirmaanteedel ning osal riigiteedest. Eraldi maksepunktid: A1 Gdańsk–Toruń, A2 Konin–Świecko ja A4 Katowice–Kraków (A4: kuni 15. märtsini 2027 (kaasa arvatud), seejärel e-TOLL).",
+    "cs": "e-TOLL nad 3,5 t na většině dálnic a rychlostních silnic a na částech státních silnic. Vlastní mýtné brány: A1 Gdańsk–Toruń, A2 Konin–Świecko a A4 Katowice–Kraków (A4: do 15. března 2027 včetně, poté e-TOLL).",
+    "hu": "e-TOLL 3,5 t felett a legtöbb autópályán és gyorsforgalmi úton, valamint a főutak egy részén. Külön díjkapuk: A1 Gdańsk–Toruń, A2 Konin–Świecko és A4 Katowice–Kraków (A4: 2027. március 15-ig bezárólag, utána e-TOLL).",
+    "ro": "e-TOLL peste 3,5 t pe majoritatea autostrăzilor și drumurilor expres și pe părți din drumurile naționale. Bariere proprii: A1 Gdańsk–Toruń, A2 Konin–Świecko și A4 Katowice–Kraków (A4: până la 15 martie 2027 inclusiv, apoi e-TOLL).",
+    "bg": "e-TOLL над 3,5 т по повечето магистрали и скоростни пътища и по части от националните пътища. Отделни бариери: A1 Gdańsk–Toruń, A2 Konin–Świecko и A4 Katowice–Kraków (A4: до 15 март 2027 г. включително, след това e-TOLL)."
+   },
+   "official_site": "https://etoll.gov.pl/",
+   "sources": [
+    "https://etoll.gov.pl/"
+   ]
+  },
+  "CZ": {
+   "name": {
+    "nl": "Tsjechië",
+    "en": "Czechia",
+    "de": "Tschechien",
+    "pl": "Czechy",
+    "fr": "Tchéquie",
+    "lt": "Čekija",
+    "lv": "Čehija",
+    "et": "Tšehhi",
+    "cs": "Česko",
+    "hu": "Csehország",
+    "ro": "Cehia",
+    "bg": "Чехия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "MYTO CZ",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "elektronische tol boven 3,5 t op snelwegen en een deel van de hoofdwegen; een tolkastje (OBU) is verplicht. Vanaf 1 juli 2027 gaan de tarieven omhoog.",
+    "en": "electronic toll above 3.5 t on motorways and some first-class roads; an on-board unit (OBU) is mandatory. Rates go up from 1 July 2027.",
+    "de": "elektronische Maut über 3,5 t auf Autobahnen und einem Teil der Straßen 1. Klasse; ein Mautgerät (OBU) ist Pflicht. Ab 1. Juli 2027 steigen die Tarife.",
+    "pl": "elektroniczne myto powyżej 3,5 t na autostradach i części dróg I klasy; urządzenie pokładowe (OBU) jest obowiązkowe. Od 1 lipca 2027 stawki wzrosną.",
+    "fr": "péage électronique au-dessus de 3,5 t sur les autoroutes et une partie des routes de 1re classe ; un boîtier (OBU) est obligatoire. Les tarifs augmentent le 1er juillet 2027.",
+    "lt": "elektroninis mokestis virš 3,5 t greitkeliuose ir dalyje I klasės kelių; būtinas borto įrenginys (OBU). Nuo 2027 m. liepos 1 d. tarifai didėja.",
+    "lv": "elektroniskā nodeva virs 3,5 t uz automaģistrālēm un daļā I klases ceļu; obligāta borta iekārta (OBU). No 2027. gada 1. jūlija tarifi pieaug.",
+    "et": "elektrooniline teemaks üle 3,5 t kiirteedel ja osal I klassi teedest; pardaseade (OBU) on kohustuslik. Alates 1. juulist 2027 hinnad tõusevad.",
+    "cs": "elektronické mýto nad 3,5 t na dálnicích a na části silnic I. třídy; palubní jednotka (OBU) je povinná. Od 1. července 2027 se sazby zvýší.",
+    "hu": "elektronikus útdíj 3,5 t felett az autópályákon és az I. osztályú utak egy részén; a fedélzeti egység (OBU) kötelező. 2027. július 1-jétől emelkednek a díjak.",
+    "ro": "taxă electronică peste 3,5 t pe autostrăzi și pe o parte din drumurile de clasa I; dispozitivul de bord (OBU) este obligatoriu. De la 1 iulie 2027 tarifele cresc.",
+    "bg": "електронна такса над 3,5 т по магистралите и част от пътищата I клас; бордовото устройство (OBU) е задължително. От 1 юли 2027 г. тарифите се повишават."
+   },
+   "official_site": "https://myto.gov.cz/en",
+   "sources": [
+    "https://myto.gov.cz/en"
+   ]
+  },
+  "SE": {
+   "name": {
+    "nl": "Zweden",
+    "en": "Sweden",
+    "de": "Schweden",
+    "pl": "Szwecja",
+    "fr": "Suède",
+    "lt": "Švedija",
+    "lv": "Zviedrija",
+    "et": "Rootsi",
+    "cs": "Švédsko",
+    "hu": "Svédország",
+    "ro": "Suedia",
+    "bg": "Швеция"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Eurovignette",
+     "system": "per_period",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 12,
+     "min_weight_included": true,
+     "device": "not_used",
+     "valid_from": null,
+     "valid_until": "2027-03-25",
+     "status": "in_force"
+    },
+    {
+     "name": "Eurovignette",
+     "system": "per_period",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "not_used",
+     "valid_from": "2027-03-26",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "wegenvignet (Eurovignet) voor buitenlandse vrachtwagens vanaf 12 t, en vanaf 26 maart 2027 ook boven 3,5 t. Het geldt op alle snelwegen en op delen van de E4, E10, E12, E14, E22 en E65. Koop het vóór de rit.",
+    "en": "road vignette (Eurovignette) for foreign trucks of 12 t and over, and from 26 March 2027 also above 3.5 t. It applies on all motorways and on parts of the E4, E10, E12, E14, E22 and E65. Buy it before the trip.",
+    "de": "Vignette (Eurovignette) für ausländische Lkw ab 12 t, ab 26. März 2027 auch über 3,5 t. Sie gilt auf allen Autobahnen und auf Teilen der E4, E10, E12, E14, E22 und E65. Vor der Fahrt kaufen.",
+    "pl": "winieta (Eurowinieta) dla zagranicznych ciężarówek od 12 t, a od 26 marca 2027 także powyżej 3,5 t. Obowiązuje na wszystkich autostradach oraz na odcinkach E4, E10, E12, E14, E22 i E65. Kup ją przed jazdą.",
+    "fr": "vignette (Eurovignette) pour les PL étrangers à partir de 12 t, et dès le 26 mars 2027 aussi au-dessus de 3,5 t. Elle est valable sur toutes les autoroutes et sur des parties des E4, E10, E12, E14, E22 et E65. Achetez-la avant le trajet.",
+    "lt": "vinjetė (Eurovinjetė) užsienio sunkvežimiams nuo 12 t, o nuo 2027 m. kovo 26 d. ir virš 3,5 t. Ji galioja visuose greitkeliuose ir E4, E10, E12, E14, E22 bei E65 atkarpose. Pirkite prieš kelionę.",
+    "lv": "vinjete (Eurovinjete) ārvalstu kravas auto no 12 t, bet no 2027. gada 26. marta arī virs 3,5 t. Tā attiecas uz visām automaģistrālēm un uz E4, E10, E12, E14, E22 un E65 posmiem. Pērciet pirms brauciena.",
+    "et": "teekleebis (Eurovinjett) välismaa veokitele alates 12 t, alates 26. märtsist 2027 ka üle 3,5 t. See kehtib kõigil kiirteedel ning E4, E10, E12, E14, E22 ja E65 lõikudel. Osta enne sõitu.",
+    "cs": "dálniční známka (Eurovignette) pro zahraniční kamiony od 12 t, od 26. března 2027 i nad 3,5 t. Platí na všech dálnicích a na částech E4, E10, E12, E14, E22 a E65. Kupte ji před jízdou.",
+    "hu": "matrica (Eurovignette) a külföldi teherautóknak 12 t-tól, 2027. március 26-tól 3,5 t felett is. Minden autópályán, valamint az E4, E10, E12, E14, E22 és E65 egyes szakaszain érvényes. Indulás előtt vegye meg.",
+    "ro": "vinietă (Eurovignette) pentru camioanele străine de la 12 t, iar din 26 martie 2027 și peste 3,5 t. Este valabilă pe toate autostrăzile și pe porțiuni din E4, E10, E12, E14, E22 și E65. Cumpăr-o înainte de cursă.",
+    "bg": "винетка (Eurovignette) за чуждестранни камиони от 12 т, а от 26 март 2027 г. и над 3,5 т. Важи по всички магистрали и по части от E4, E10, E12, E14, E22 и E65. Купете я преди пътуването."
+   },
+   "official_site": "https://www.eurovignettes.eu/",
+   "sources": [
+    "https://www.skatteverket.se/foretag/skatterochavdrag/bilochtrafikiforetaget/vagavgiftforutlandskatungafordon.4.18e1b10334ebe8bc80004721.html",
+    "https://trans.info/en/eurovignette-trucks-over-3-5-tonnes-2027-519706"
+   ]
+  },
+  "NO": {
+   "name": {
+    "nl": "Noorwegen",
+    "en": "Norway",
+    "de": "Norwegen",
+    "pl": "Norwegia",
+    "fr": "Norvège",
+    "lt": "Norvegija",
+    "lv": "Norvēģija",
+    "et": "Norra",
+    "cs": "Norsko",
+    "hu": "Norvégia",
+    "ro": "Norvegia",
+    "bg": "Норвегия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "AutoPASS",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "een tolbadge met contract is verplicht voor bedrijfsvoertuigen boven 3,5 t, ook uit het buitenland. Zonder badge kost het 8.000 kronen. Regel hem vóór de rit.",
+    "en": "a toll tag with a contract is mandatory for commercial vehicles above 3.5 t, including foreign ones. Driving without one costs NOK 8,000. Arrange it before the trip.",
+    "de": "Eine Mautbox mit Vertrag ist für gewerbliche Fahrzeuge über 3,5 t Pflicht, auch für ausländische. Ohne Box kostet es 8.000 Kronen. Vor der Fahrt besorgen.",
+    "pl": "urządzenie do opłat drogowych z umową jest obowiązkowe dla pojazdów firmowych powyżej 3,5 t, także zagranicznych. Jazda bez niego kosztuje 8000 koron. Załatw je przed jazdą.",
+    "fr": "un badge de péage avec contrat est obligatoire pour les véhicules professionnels de plus de 3,5 t, étrangers compris. Sans badge, l’amende est de 8 000 couronnes. Procurez-vous-le avant le trajet.",
+    "lt": "kelių rinkliavos įrenginys su sutartimi privalomas verslo transporto priemonėms virš 3,5 t, taip pat ir užsienio. Bauda be jo – 8000 kronų. Pasirūpinkite prieš kelionę.",
+    "lv": "ceļa nodevas ierīce ar līgumu ir obligāta uzņēmumu transportlīdzekļiem virs 3,5 t, arī ārvalstu. Bez tās sods ir 8000 kronu. Nokārtojiet to pirms brauciena.",
+    "et": "lepinguga teemaksuseade on kohustuslik üle 3,5 t ärisõidukitele, ka välismaistele. Ilma selleta on trahv 8000 krooni. Hangi see enne sõitu.",
+    "cs": "mýtná jednotka se smlouvou je povinná pro firemní vozidla nad 3,5 t, i zahraniční. Jízda bez ní stojí 8 000 korun (NOK). Vyřiďte si ji před jízdou.",
+    "hu": "a szerződéssel ellátott útdíjfizető egység 3,5 t felett kötelező a céges járműveknek, a külföldieknek is. Nélküle 8000 korona a bírság. Indulás előtt szerezze be.",
+    "ro": "un dispozitiv de taxare cu contract este obligatoriu pentru vehiculele comerciale de peste 3,5 t, inclusiv cele străine. Fără el, amenda este de 8.000 de coroane. Obțineți-l înainte de cursă.",
+    "bg": "устройство за пътни такси с договор е задължително за фирмени превозни средства над 3,5 т, включително чуждестранни. Глобата без него е 8000 крони. Уредете го преди пътуването."
+   },
+   "official_site": "https://www.autopass.no/en/user/compulsory-tag/",
+   "sources": [
+    "https://www.autopass.no/en/user/compulsory-tag/"
+   ]
+  },
+  "GB": {
+   "name": {
+    "nl": "Verenigd Koninkrijk",
+    "en": "United Kingdom",
+    "de": "Vereinigtes Königreich",
+    "pl": "Wielka Brytania",
+    "fr": "Royaume-Uni",
+    "lt": "Jungtinė Karalystė",
+    "lv": "Apvienotā Karaliste",
+    "et": "Ühendkuningriik",
+    "cs": "Spojené království",
+    "hu": "Egyesült Királyság",
+    "ro": "Regatul Unit",
+    "bg": "Обединено кралство"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "HGV levy",
+     "system": "per_period",
+     "scope": "all_roads",
+     "roads": null,
+     "min_weight_t": 12,
+     "min_weight_included": true,
+     "device": "not_used",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "vrachtwagens van 12 t of meer betalen de HGV levy, per dag. Buitenlandse vrachtwagens betalen vóór ze het land in rijden. Zonder betaling is de boete £ 300.",
+    "en": "trucks of 12 t or more pay the HGV levy, per day. Foreign trucks pay before entering the country. The fine for not paying is £300.",
+    "de": "Lkw ab 12 t zahlen die HGV Levy, pro Tag. Ausländische Lkw zahlen vor der Einreise. Ohne Zahlung beträgt das Bußgeld £ 300.",
+    "pl": "ciężarówki od 12 t płacą HGV levy, za każdy dzień. Zagraniczne ciężarówki płacą przed wjazdem do kraju. Kara za brak opłaty to 300 funtów.",
+    "fr": "les PL de 12 t et plus paient la HGV levy, par jour. Les PL étrangers paient avant d’entrer dans le pays. Sans paiement, l’amende est de 300 £.",
+    "lt": "sunkvežimiai nuo 12 t moka HGV levy už kiekvieną dieną. Užsienio sunkvežimiai moka prieš įvažiuodami į šalį. Nesumokėjus bauda – 300 svarų.",
+    "lv": "kravas auto no 12 t maksā HGV levy par katru dienu. Ārvalstu kravas auto maksā pirms iebraukšanas valstī. Sods par nemaksāšanu ir 300 mārciņas.",
+    "et": "veokid alates 12 t maksavad HGV levy’t iga päeva eest. Välismaa veokid maksavad enne riiki sisenemist. Maksmata jätmise trahv on 300 naela.",
+    "cs": "kamiony od 12 t platí HGV levy za každý den. Zahraniční kamiony platí před vjezdem do země. Pokuta za nezaplacení je 300 liber.",
+    "hu": "a 12 t-s és nehezebb kamionok naponta HGV levy díjat fizetnek. A külföldi kamionok a belépés előtt fizetnek. Fizetés nélkül a bírság 300 font.",
+    "ro": "camioanele de 12 t sau mai mult plătesc HGV levy, pe zi. Camioanele străine plătesc înainte de a intra în țară. Amenda pentru neplată este de 300 de lire.",
+    "bg": "камионите от 12 т нагоре плащат HGV levy на ден. Чуждестранните камиони плащат преди влизане в страната. Глобата при неплащане е 300 паунда."
+   },
+   "official_site": "https://www.gov.uk/hgv-levy",
+   "sources": [
+    "https://www.gov.uk/hgv-levy"
+   ]
+  },
+  "LT": {
+   "name": {
+    "nl": "Litouwen",
+    "en": "Lithuania",
+    "de": "Litauen",
+    "pl": "Litwa",
+    "fr": "Lituanie",
+    "lt": "Lietuva",
+    "lv": "Lietuva",
+    "et": "Leedu",
+    "cs": "Litva",
+    "hu": "Litvánia",
+    "ro": "Lituania",
+    "bg": "Литва"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Vignette",
+     "system": "per_period",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "not_used",
+     "valid_from": null,
+     "valid_until": "2026-12-31",
+     "status": "in_force"
+    },
+    {
+     "name": "Via Toll",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": "2027-01-01",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "vanaf 1 januari 2027 betaal je op de tolwegen per kilometer (Via Toll). Een vignet geldt dan niet meer, ook niet als het nog doorloopt.",
+    "en": "from 1 January 2027 you pay per kilometre on the toll roads (Via Toll). Vignettes are then no longer valid, even if they still have time left.",
+    "de": "Ab 1. Januar 2027 zahlt man auf den Mautstraßen pro Kilometer (Via Toll). Vignetten gelten dann nicht mehr, auch wenn sie noch laufen.",
+    "pl": "od 1 stycznia 2027 r. na drogach płatnych płaci się za kilometr (Via Toll). Winiety przestają wtedy obowiązywać, nawet jeśli jeszcze nie wygasły.",
+    "fr": "à partir du 1er janvier 2027, vous payez au kilomètre sur les routes à péage (Via Toll). Les vignettes ne sont alors plus valables, même si elles ne sont pas expirées.",
+    "lt": "nuo 2027 m. sausio 1 d. mokamuose keliuose mokama už kilometrą („Via Toll“). Vinjetės tada nebegalioja, net jei jų laikas dar nepasibaigęs.",
+    "lv": "no 2027. gada 1. janvāra uz maksas ceļiem maksā par kilometru (Via Toll). Vinjetes tad vairs neder, pat ja tām vēl nav beidzies termiņš.",
+    "et": "alates 1. jaanuarist 2027 makstakse tasulistel teedel kilomeetri järgi (Via Toll). Vinjetid siis enam ei kehti, ka siis, kui nende aeg pole veel läbi.",
+    "cs": "od 1. ledna 2027 se na zpoplatněných silnicích platí za kilometr (Via Toll). Dálniční známky pak už neplatí, ani když ještě nevypršely.",
+    "hu": "2027. január 1-jétől a díjköteles utakon kilométerenként kell fizetni (Via Toll). A matricák ekkor érvényüket vesztik, akkor is, ha még nem jártak le.",
+    "ro": "de la 1 ianuarie 2027 se plătește pe kilometru pe drumurile cu taxă (Via Toll). Vinietele nu mai sunt atunci valabile, chiar dacă nu au expirat.",
+    "bg": "от 1 януари 2027 г. по платените пътища се плаща на километър (Via Toll). Тогава винетките вече не важат, дори да не са изтекли."
+   },
+   "official_site": "https://vialietuva.lt/en/via-toll-en",
+   "sources": [
+    "https://vialietuva.lt/en/via-toll-en"
+   ]
+  },
+  "LV": {
+   "name": {
+    "nl": "Letland",
+    "en": "Latvia",
+    "de": "Lettland",
+    "pl": "Łotwa",
+    "fr": "Lettonie",
+    "lt": "Latvija",
+    "lv": "Latvija",
+    "et": "Läti",
+    "cs": "Lotyšsko",
+    "hu": "Lettország",
+    "ro": "Letonia",
+    "bg": "Латвия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Vignette",
+     "system": "per_period",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3,
+     "min_weight_included": false,
+     "device": "not_used",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "boven 3 t heb je op de hoofdwegen een vignet nodig. Je betaalt per dag, week, maand of jaar, niet per kilometer.",
+    "en": "above 3 t you need a vignette on the main roads. You pay per day, week, month or year, not per kilometre.",
+    "de": "Über 3 t braucht man auf den Hauptstraßen eine Vignette. Bezahlt wird pro Tag, Woche, Monat oder Jahr, nicht pro Kilometer.",
+    "pl": "powyżej 3 t na głównych drogach potrzebna jest winieta. Płaci się za dzień, tydzień, miesiąc lub rok, a nie za kilometr.",
+    "fr": "au-dessus de 3 t, il faut une vignette sur les routes principales. Vous payez au jour, à la semaine, au mois ou à l’année, pas au kilomètre.",
+    "lt": "virš 3 t pagrindiniuose keliuose reikia vinjetės. Mokama už dieną, savaitę, mėnesį arba metus, o ne už kilometrą.",
+    "lv": "virs 3 t uz galvenajiem ceļiem vajadzīga vinjete. Maksā par dienu, nedēļu, mēnesi vai gadu, nevis par kilometru.",
+    "et": "üle 3 t on põhiteedel vaja vinjetti. Makstakse päeva, nädala, kuu või aasta, mitte kilomeetri eest.",
+    "cs": "nad 3 t je na hlavních silnicích potřeba viněta. Platí se za den, týden, měsíc nebo rok, ne za kilometr.",
+    "hu": "3 t felett a főutakon matrica kell. Napra, hétre, hónapra vagy évre kell fizetni, nem kilométerenként.",
+    "ro": "peste 3 t ai nevoie de vinietă pe drumurile principale. Se plătește pe zi, săptămână, lună sau an, nu pe kilometru.",
+    "bg": "над 3 т по главните пътища е нужна винетка. Плаща се за ден, седмица, месец или година, а не на километър."
+   },
+   "official_site": "https://www.lvvignette.eu/",
+   "sources": [
+    "https://www.lvvignette.eu/"
+   ]
+  },
+  "EE": {
+   "name": {
+    "nl": "Estland",
+    "en": "Estonia",
+    "de": "Estland",
+    "pl": "Estonia",
+    "fr": "Estonie",
+    "lt": "Estija",
+    "lv": "Igaunija",
+    "et": "Eesti",
+    "cs": "Estonsko",
+    "hu": "Észtország",
+    "ro": "Estonia",
+    "bg": "Естония"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Teekasutustasu",
+     "system": "per_period",
+     "scope": "all_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "not_used",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "boven 3,5 t betaal je op alle openbare wegen. Je betaalt per dag, week, maand, kwartaal of jaar, niet per kilometer.",
+    "en": "above 3.5 t you pay on all public roads. You pay per day, week, month, quarter or year, not per kilometre.",
+    "de": "Über 3,5 t zahlt man auf allen öffentlichen Straßen. Bezahlt wird pro Tag, Woche, Monat, Quartal oder Jahr, nicht pro Kilometer.",
+    "pl": "powyżej 3,5 t płacisz na wszystkich drogach publicznych. Płaci się za dzień, tydzień, miesiąc, kwartał lub rok, a nie za kilometr.",
+    "fr": "au-dessus de 3,5 t, on paie sur toutes les routes publiques. Le paiement se fait par jour, semaine, mois, trimestre ou an, pas au kilomètre.",
+    "lt": "virš 3,5 t mokama visuose viešuosiuose keliuose. Mokama už dieną, savaitę, mėnesį, ketvirtį ar metus, ne už kilometrą.",
+    "lv": "virs 3,5 t jāmaksā uz visiem publiskajiem ceļiem. Maksā par dienu, nedēļu, mēnesi, ceturksni vai gadu, nevis par kilometru.",
+    "et": "üle 3,5 t tuleb maksta kõigil avalikel teedel. Makstakse päeva, nädala, kuu, kvartali või aasta, mitte kilomeetri eest.",
+    "cs": "nad 3,5 t se platí na všech veřejných silnicích. Platí se za den, týden, měsíc, čtvrtletí nebo rok, ne za kilometr.",
+    "hu": "3,5 t felett minden közúton fizetni kell. A díj napra, hétre, hónapra, negyedévre vagy évre szól, nem kilométerre.",
+    "ro": "peste 3,5 t se plătește pe toate drumurile publice. Se plătește pe zi, săptămână, lună, trimestru sau an, nu pe kilometru.",
+    "bg": "над 3,5 т се плаща по всички обществени пътища. Плаща се за ден, седмица, месец, тримесечие или година, а не на километър."
+   },
+   "official_site": "https://teetasu.ee/",
+   "sources": [
+    "https://teetasu.ee/"
+   ]
+  },
+  "FI": {
+   "name": {
+    "nl": "Finland",
+    "en": "Finland",
+    "de": "Finnland",
+    "pl": "Finlandia",
+    "fr": "Finlande",
+    "lt": "Suomija",
+    "lv": "Somija",
+    "et": "Soome",
+    "cs": "Finsko",
+    "hu": "Finnország",
+    "ro": "Finlanda",
+    "bg": "Финландия"
+   },
+   "toll_status": "none_found",
+   "rules": [],
+   "text": {
+    "nl": "geen tol of vignet voor vrachtwagens gevonden.",
+    "en": "we found no toll or vignette for trucks.",
+    "de": "Wir haben keine Maut oder Vignette für Lkw gefunden.",
+    "pl": "nie znaleźliśmy opłat drogowych ani winiet dla ciężarówek.",
+    "fr": "nous n’avons trouvé ni péage ni vignette pour les poids lourds.",
+    "lt": "rinkliavos ar vinjetės sunkvežimiams neradome.",
+    "lv": "ceļa maksu vai vinjeti kravas auto neatradām.",
+    "et": "veokitele me teekasutustasu ega vinjetti ei leidnud.",
+    "cs": "mýto ani dálniční známku pro kamiony jsme nenašli.",
+    "hu": "nem találtunk útdíjat vagy matricát teherautókra.",
+    "ro": "nu am găsit taxă de drum sau vinietă pentru camioane.",
+    "bg": "не намерихме пътна такса или винетка за камиони."
+   },
+   "official_site": null,
+   "sources": []
+  },
+  "SK": {
+   "name": {
+    "nl": "Slowakije",
+    "en": "Slovakia",
+    "de": "Slowakei",
+    "pl": "Słowacja",
+    "fr": "Slovaquie",
+    "lt": "Slovakija",
+    "lv": "Slovākija",
+    "et": "Slovakkia",
+    "cs": "Slovensko",
+    "hu": "Szlovákia",
+    "ro": "Slovacia",
+    "bg": "Словакия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "e-myto",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "elektronische tol boven 3,5 t. Vanaf 1 januari 2027 is er een nieuw systeem: het oude kastje werkt dan niet meer. Registreer het voertuig opnieuw op emyto.sk, haal een nieuw kastje en betaal vooraf. Rijd je met een Europees tolkastje (EETS), vraag het dan je aanbieder.",
+    "en": "electronic toll above 3.5 t. A new system starts on 1 January 2027: the old on-board unit then stops working. Register the vehicle again at emyto.sk, collect a new unit and pay in advance. If you use a European toll unit (EETS), ask your provider.",
+    "de": "elektronische Maut über 3,5 t. Ab 1. Januar 2027 gilt ein neues System: Das alte Gerät funktioniert dann nicht mehr. Fahrzeug auf emyto.sk neu registrieren, neues Gerät abholen und im Voraus bezahlen. Mit einem europäischen Mautgerät (EETS) bitte den Anbieter fragen.",
+    "pl": "elektroniczne myto powyżej 3,5 t. Od 1 stycznia 2027 działa nowy system: stare urządzenie przestaje działać. Zarejestruj pojazd ponownie na emyto.sk, odbierz nowe urządzenie i płać z góry. Jeśli masz europejskie urządzenie (EETS), zapytaj swojego dostawcę.",
+    "fr": "péage électronique au-dessus de 3,5 t. Un nouveau système démarre le 1er janvier 2027 : l’ancien boîtier ne fonctionne plus. Enregistrez à nouveau le véhicule sur emyto.sk, retirez un nouveau boîtier et payez d’avance. Avec un boîtier européen (EETS), demandez à votre prestataire.",
+    "lt": "elektroninis mokestis virš 3,5 t. Nuo 2027 m. sausio 1 d. veikia nauja sistema: senas įrenginys nebeveikia. Iš naujo užregistruokite transporto priemonę emyto.sk, atsiimkite naują įrenginį ir mokėkite iš anksto. Jei turite europinį įrenginį (EETS), klauskite savo teikėjo.",
+    "lv": "elektroniskā nodeva virs 3,5 t. No 2027. gada 1. janvāra darbojas jauna sistēma: vecā iekārta vairs nedarbojas. Reģistrējiet transportlīdzekli no jauna vietnē emyto.sk, saņemiet jaunu iekārtu un maksājiet iepriekš. Ja izmantojat Eiropas iekārtu (EETS), jautājiet savam pakalpojuma sniedzējam.",
+    "et": "elektrooniline teemaks üle 3,5 t. Alates 1. jaanuarist 2027 kehtib uus süsteem: vana seade enam ei tööta. Registreeri sõiduk uuesti lehel emyto.sk, võta uus seade ja maksa ette. Kui kasutad Euroopa seadet (EETS), küsi oma teenusepakkujalt.",
+    "cs": "elektronické mýto nad 3,5 t. Od 1. ledna 2027 platí nový systém: stará jednotka přestane fungovat. Vozidlo znovu zaregistrujte na emyto.sk, vyzvedněte si novou jednotku a plaťte předem. S evropskou jednotkou (EETS) se zeptejte svého poskytovatele.",
+    "hu": "elektronikus útdíj 3,5 t felett. 2027. január 1-jétől új rendszer működik: a régi fedélzeti egység már nem használható. Regisztrálja újra a járművet az emyto.sk oldalon, vegyen át új egységet, és fizessen előre. Európai egység (EETS) esetén kérdezze a szolgáltatóját.",
+    "ro": "taxă electronică peste 3,5 t. De la 1 ianuarie 2027 există un sistem nou: dispozitivul vechi nu mai funcționează. Înregistrează din nou vehiculul pe emyto.sk, ridică un dispozitiv nou și plătește în avans. Dacă ai un dispozitiv european (EETS), întreabă furnizorul.",
+    "bg": "електронна такса над 3,5 т. От 1 януари 2027 г. има нова система: старото устройство вече не работи. Регистрирайте превозното средство отново на emyto.sk, вземете ново устройство и плащайте предварително. Ако ползвате европейско устройство (EETS), попитайте доставчика си."
+   },
+   "official_site": "https://www.emyto.sk/",
+   "sources": [
+    "https://www.emyto.sk/en/changes-1-january-2027"
+   ]
+  }
+ }
+}
