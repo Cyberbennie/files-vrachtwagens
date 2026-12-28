@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-28a', d: '2026-12-28',
+  nl: 'Nieuw knopje Tolkast rechtsboven: geef aan of je een tolkast in de vrachtwagen hebt en voor welke landen.',
+  en: 'New Toll box button at the top right: say whether you have a toll box in your truck and for which countries.',
+  de: 'Neue Schaltfläche Mautbox oben rechts: Gib an, ob du eine Mautbox im Lkw hast und für welche Länder.',
+  pl: 'Nowy przycisk w prawym górnym rogu: zaznacz, czy masz w ciężarówce urządzenie do opłat drogowych i w jakich krajach działa.',
+  fr: 'Nouveau bouton Badge péage en haut à droite : indiquez si vous avez un boîtier de télépéage et pour quels pays.',
+  lt: 'Naujas mygtukas viršuje dešinėje: nurodykite, ar sunkvežimyje turite rinkliavos įrenginį ir kurioms šalims.',
+  lv: 'Jauna poga augšā pa labi: norādiet, vai kravas auto ir ceļa maksas iekārta un kurām valstīm.',
+  et: 'Uus nupp üleval paremal: märgi, kas veokis on teemaksuseade ja milliste riikide jaoks.',
+  cs: 'Nové tlačítko vpravo nahoře: zadejte, zda máte v kamionu mýtnou jednotku a pro které země.',
+  hu: 'Új gomb jobbra fent: add meg, van-e útdíjfizető egység a kamionban, és mely országokra.',
+  ro: 'Buton nou în dreapta sus: spune dacă ai în camion un dispozitiv de taxare și pentru ce țări.',
+  bg: 'Нов бутон горе вдясно: посочете дали имате тол устройство в камиона и за кои държави.' },
 { id: '2026-12-27c', d: '2026-12-27',
   nl: 'Estland uitgebreid: zodra onze toegang bij de Estse wegbeheerder klaar is, zie je ook gladheid, slecht zicht en extreem weer. Nieuwe vrachtwagenparkings van de Estse wegbeheerder komen er dan vanzelf bij.',
   en: 'Estonia extended: once our access to the Estonian road authority’s data is ready, you will also see slippery roads, poor visibility and extreme weather. New truck parking areas from the road authority will then be added automatically.',

@@ -83,6 +83,9 @@ curl -fsSL https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main
 ```
 Het script installeert Node, Caddy (automatisch https via sslip.io) en twee systemd-timers (data elke 2 min, code elk uur). Logboek: `journalctl -u files-update -n 30`.
 
+## Tolkast
+Met het knopje **Tolkast** rechtsboven kiest de chauffeur of er een tolkast in de vrachtwagen zit, en voor welke landen. De keuze staat alleen in de browser (`localStorage`, `fw-tolkast`) en gaat niet naar de server. De site doet er verder nog niets mee; `window.TOLKAST.get()` geeft de keuze. De landen staan in `LANDEN` in `site/tolkast.js`: alleen landen waar je de tol voor vrachtwagens met een kast kunt betalen, dus niet de landen met een vignet of dagheffing (LU, SE, GB, LV, EE) en niet Finland.
+
 ## "Nieuw"-knopje (wat is er veranderd)
 Rechtsboven op de site staat een knopje **Nieuw** met een belletje. Klik je erop, dan zie je een lijst met de laatste wijzigingen. De lijst staat in `site/updates.js`.
 - Iets nieuws op de site? Zet een nieuw blok **bovenaan** `UPDATES` in `site/updates.js`, met een nieuwe `id` (datum + letter, bv. `2026-12-16a`) en de tekst per taal (talen zonder tekst tonen de Engelse).

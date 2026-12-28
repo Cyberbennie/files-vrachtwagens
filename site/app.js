@@ -657,6 +657,7 @@ function applyLang(){
   document.getElementById('src-h').textContent = T.srcH;
   showSources();
   updLang();
+  TOLKAST.lang(lang, T.locale, (UPD_T[lang] || UPD_T.en).close);
   if (D.gen) { makeGroups(); render(); } else document.getElementById('when').textContent = T.loading;
 }
 sel.addEventListener('change', () => {

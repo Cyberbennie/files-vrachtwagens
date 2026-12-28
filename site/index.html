@@ -35,6 +35,19 @@ h1 b{color:var(--red);font-weight:800}
 #upd-d li.fresh time{color:var(--red)}
 #upd-d form{padding:12px 16px 16px;text-align:right}
 #upd-d button,.bar button{font:600 15px Archivo,system-ui,sans-serif;color:var(--bg);background:var(--ink);border:0;border-radius:2px;padding:8px 16px;min-height:44px;cursor:pointer}
+#tk-d{max-width:min(480px,calc(100vw - 24px));width:100%;border:0;border-top:10px solid var(--ink);padding:0;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#tk-d::backdrop{background:rgba(0,0,0,.45)}
+#tk-d h2{font-stretch:112%;font-weight:800;font-size:26px;margin:0;padding:14px 16px 0}
+#tk-d form{padding:8px 16px 16px}
+#tk-d fieldset{border:0;margin:0 0 8px;padding:0}
+#tk-d legend{font-weight:600;padding:0}
+#tk-d label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#tk-d input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--red)}
+#tk-d .yn{display:flex;gap:28px}
+#tk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;border-top:1px solid var(--line)}
+#tk-save{color:var(--grey);font-size:14px;margin:0 0 10px}
+#tk-d .end{text-align:right}
+#tk-d button{font:600 15px Archivo,system-ui,sans-serif;color:var(--bg);background:var(--ink);border:0;border-radius:2px;padding:8px 16px;min-height:44px;cursor:pointer}
 .bar{display:none;max-width:1600px;margin:0 auto;background:var(--red);color:#fff;padding:8px 16px;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
 .bar.on{display:flex}
 .bar button{background:#fff;color:#111}
@@ -94,6 +107,7 @@ footer a{color:var(--ink)}
 <header>
 <div class="top">
 <button type="button" class="upd" id="upd" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="upd-l">Nieuw</span><i></i></button>
+<button type="button" class="upd" id="tk" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 15.5h4M17 15.5h.01M8.5 7.5a5 5 0 0 1 7 0M6 4.5a9 9 0 0 1 12 0"/></svg><span id="tk-l">Tolkast</span></button>
 <label class="lang"><span id="lang-l">Taal</span><select id="lang"></select></label>
 </div>
 <h1 id="title">Actuele files en meldingen</h1>
@@ -148,9 +162,14 @@ footer a{color:var(--ink)}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <dialog id="upd-d" aria-labelledby="upd-h"><h2 id="upd-h"></h2><ol id="upd-list"></ol><form method="dialog"><button id="upd-close"></button></form></dialog>
-<script src="i18n.js?v=37"></script>
-<script src="meldingen.js?v=37"></script>
-<script src="updates.js?v=37"></script>
-<script src="app.js?v=37"></script>
+<dialog id="tk-d" aria-labelledby="tk-h"><h2 id="tk-h"></h2><form method="dialog">
+<fieldset><legend id="tk-q"></legend><div class="yn"><label><input type="radio" name="tk-box" id="tk-yes"> <span id="tk-yes-l"></span></label><label><input type="radio" name="tk-box" id="tk-no"> <span id="tk-no-l"></span></label></div></fieldset>
+<fieldset id="tk-where" hidden><legend id="tk-w"></legend><label><input type="checkbox" id="tk-all"> <span id="tk-all-l"></span></label><div id="tk-list"></div></fieldset>
+<p id="tk-save"></p><div class="end"><button id="tk-close"></button></div></form></dialog>
+<script src="i18n.js?v=38"></script>
+<script src="meldingen.js?v=38"></script>
+<script src="updates.js?v=38"></script>
+<script src="tolkast.js?v=38"></script>
+<script src="app.js?v=38"></script>
 </body>
 </html>
