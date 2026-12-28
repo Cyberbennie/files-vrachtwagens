@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-28a', d: '2026-12-28',
+  nl: 'Slowakije erbij: het rijverbod voor vrachtwagens met de nieuwe tijden, het nieuwe tolsysteem vanaf 1 januari 2027, andere regels en 71 vrachtwagenparkings. Live files zijn er nog niet.',
+  en: 'Slovakia added: the truck driving ban with the new hours, the new toll system from 1 January 2027, other rules and 71 truck parking areas. No live traffic jams yet.',
+  de: 'Slowakei neu dabei: das Lkw-Fahrverbot mit den neuen Zeiten, das neue Mautsystem ab 1. Januar 2027, weitere Regeln und 71 Lkw-Parkplätze. Live-Staus gibt es noch nicht.',
+  pl: 'Dodano Słowację: zakaz ruchu ciężarówek z nowymi godzinami, nowy system myta od 1 stycznia 2027, inne przepisy i 71 parkingów dla ciężarówek. Korków na żywo jeszcze nie ma.',
+  fr: 'Slovaquie ajoutée : l’interdiction de circuler pour PL avec les nouveaux horaires, le nouveau péage à partir du 1er janvier 2027, d’autres règles et 71 parkings PL. Pas encore de bouchons en direct.',
+  lt: 'Pridėta Slovakija: draudimas sunkvežimiams su naujomis valandomis, nauja mokesčio sistema nuo 2027 m. sausio 1 d., kitos taisyklės ir 71 sunkvežimių aikštelė. Tiesioginių spūsčių dar nėra.',
+  lv: 'Pievienota Slovākija: kravas auto braukšanas aizliegums ar jaunajiem laikiem, jaunā nodevas sistēma no 2027. gada 1. janvāra, citi noteikumi un 71 kravas auto stāvvieta. Tiešraides sastrēgumu vēl nav.',
+  et: 'Lisatud Slovakkia: veokite sõidukeeld uute kellaaegadega, uus teemaksusüsteem alates 1. jaanuarist 2027, muud reeglid ja 71 veokiparklat. Reaalajas ummikuid veel pole.',
+  cs: 'Přibylo Slovensko: zákaz jízdy kamionů s novými časy, nový mýtný systém od 1. ledna 2027, další pravidla a 71 parkovišť pro kamiony. Živé kolony zatím nejsou.',
+  hu: 'Új ország: Szlovákia. A kamionstop az új időpontokkal, az új útdíjrendszer 2027. január 1-jétől, további szabályok és 71 kamionparkoló. Élő dugók még nincsenek.',
+  ro: 'Slovacia adăugată: interdicția pentru camioane cu noile ore, noul sistem de taxare de la 1 ianuarie 2027, alte reguli și 71 de parcări pentru camioane. Încă nu există ambuteiaje în timp real.',
+  bg: 'Добавена е Словакия: забраната за камиони с новите часове, новата тол система от 1 януари 2027 г., други правила и 71 паркинга за камиони. Все още няма задръствания в реално време.' },
 { id: '2026-12-27c', d: '2026-12-27',
   nl: 'Estland uitgebreid: zodra onze toegang bij de Estse wegbeheerder klaar is, zie je ook gladheid, slecht zicht en extreem weer. Nieuwe vrachtwagenparkings van de Estse wegbeheerder komen er dan vanzelf bij.',
   en: 'Estonia extended: once our access to the Estonian road authority’s data is ready, you will also see slippery roads, poor visibility and extreme weather. New truck parking areas from the road authority will then be added automatically.',
