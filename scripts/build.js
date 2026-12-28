@@ -3,7 +3,7 @@
 // De landen draaien los van elkaar: gaat er één mis, dan worden de andere gewoon bijgewerkt.
 const fs = require("fs");
 const path = require("path");
-const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js"), fr: require("./fr/build.js"), at: require("./at/build.js"), lu: require("./lu/build.js"), ch: require("./ch/build.js"), it: require("./it/build.js"), es: require("./es/build.js"), pt: require("./pt/build.js"), dk: require("./dk/build.js"), pl: require("./pl/build.js"), cz: require("./cz/build.js"), se: require("./se/build.js"), no: require("./no/build.js"), gb: require("./gb/build.js"), lt: require("./lt/build.js"), lv: require("./lv/build.js"), ee: require("./ee/build.js"), fi: require("./fi/build.js"), sk: require("./sk/build.js") };
+const LANDEN = { nl: require("./nl/build.js"), de: require("./de/build.js"), be: require("./be/build.js"), wal: require("./wal/build.js"), fr: require("./fr/build.js"), at: require("./at/build.js"), lu: require("./lu/build.js"), ch: require("./ch/build.js"), it: require("./it/build.js"), es: require("./es/build.js"), pt: require("./pt/build.js"), dk: require("./dk/build.js"), pl: require("./pl/build.js"), cz: require("./cz/build.js"), se: require("./se/build.js"), no: require("./no/build.js"), gb: require("./gb/build.js"), lt: require("./lt/build.js"), lv: require("./lv/build.js"), ee: require("./ee/build.js"), fi: require("./fi/build.js"), sk: require("./sk/build.js"), tol: require("./tol/build.js") }; // tol: geen land, maar site/data-tol.json voor de routeplanner
 const LOGS = path.join(__dirname, "..", "logs");
 const MAX_REGELS = 500;
 

@@ -81,6 +81,12 @@ Aanpassen: feiten in `scripts/tol/landen.js`, tekst in `site/i18n.js` (`tol`, of
 
 Websites op een ander domein mogen het bestand pas lezen als de webserver dat toestaat. Nieuwe servers krijgen dat via `setup.sh`; op een bestaande server eenmalig: `sudo bash /opt/files-vrachtwagens/deploy/tol.sh`. Zonder die stap werkt ook `https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/site/tol.json`.
 
+## Tolbestand voor de routeplanner (data-tol.json)
+`site/data-tol.json` geeft de tolwegen en tarieven van Nederland, België, Luxemburg en Duitsland voor de routeplanner op konvoi.trucktrafficinfo.com. `scripts/tol/build.js` maakt het op de server, naast de andere databestanden, en schrijft alleen als er iets veranderd is. De site zelf gebruikt het niet. De gegevens staan in `scripts/tol/planner.js` en `scripts/tol/be-tarieven.js`; daar staan ook de bronnen.
+- Voor één vrachtwagen op één dag in één regio past één regel. CO2-klasse 2 tot en met 4 staat voor BE en DE alleen bij Euro 6, omdat die daarbuiten niet voorkomt.
+- **Grenzen van de opbouw**: er is geen van-tot per weg. Van veel N-wegen is maar een deel tolweg, dus de planner kan daar te veel tol rekenen. Straten zonder wegnummer (Rotterdam, Maastricht, 's-Hertogenbosch, Utrecht) ontbreken. In Duitsland zijn korte stukken van de A5 en A6 bij de grens vrij.
+- **Bijwerken**: Luxemburg vóór 26 maart 2027 (nieuwe prijzen, dan ook boven 3,5 t), de wegen van Wallonië op 1 juli 2027, en elk jaar op 1 januari de tarieven van NL en BE.
+
 ## Instellen (eenmalig)
 1. Repository op **public** zetten (gratis GitHub Pages werkt alleen bij publieke repositories).
 2. Settings > Pages > Source: **GitHub Actions**.
