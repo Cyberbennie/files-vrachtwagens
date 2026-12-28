@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-28b', d: '2026-12-28',
+  nl: 'Bij elk land staat nu hoe de tol voor vrachtwagens werkt: vanaf welk gewicht, op welke wegen en of een tolkastje nodig is. Kies een land om het te zien. Prijzen staan er niet bij de nieuwe landen.',
+  en: 'Every country now shows how truck toll works: from which weight, on which roads and whether you need a toll box. Choose a country to see it. The newly added texts have no prices.',
+  de: 'Bei jedem Land steht jetzt, wie die Lkw-Maut funktioniert: ab welchem Gewicht, auf welchen Straßen und ob ein Mautgerät nötig ist. Wähle ein Land aus. Die neuen Texte enthalten keine Preise.',
+  pl: 'Przy każdym kraju jest teraz opis opłat drogowych dla ciężarówek: od jakiej masy, na jakich drogach i czy potrzebne jest urządzenie. Wybierz kraj, aby zobaczyć. Nowe teksty nie zawierają cen.',
+  fr: 'Chaque pays indique maintenant comment fonctionne le péage pour les camions : à partir de quel poids, sur quelles routes et si un boîtier est nécessaire. Choisissez un pays. Les nouveaux textes ne donnent pas de prix.',
+  lt: 'Prie kiekvienos šalies dabar parašyta, kaip veikia kelių mokestis sunkvežimiams: nuo kokio svorio, kokiuose keliuose ir ar reikia įrenginio. Pasirinkite šalį. Naujuose tekstuose kainų nėra.',
+  lv: 'Pie katras valsts tagad ir aprakstīts, kā darbojas ceļa nodeva kravas auto: no kāda svara, uz kuriem ceļiem un vai vajag iekārtu. Izvēlieties valsti. Jaunajos tekstos cenu nav.',
+  et: 'Iga riigi juures on nüüd kirjas, kuidas veokite teemaks toimib: millisest kaalust, millistel teedel ja kas on vaja seadet. Vali riik. Uutes tekstides hindu ei ole.',
+  cs: 'U každé země je teď popsáno, jak funguje mýto pro kamiony: od jaké hmotnosti, na jakých silnicích a zda je potřeba zařízení. Vyberte zemi. Nové texty neobsahují ceny.',
+  hu: 'Minden országnál látható, hogyan működik a kamionok útdíja: milyen tömegtől, mely utakon, és kell-e készülék. Válasszon országot. Az új szövegekben nincsenek árak.',
+  ro: 'La fiecare țară apare acum cum funcționează taxa de drum pentru camioane: de la ce greutate, pe ce drumuri și dacă este nevoie de un aparat. Alegeți o țară. Textele noi nu conțin prețuri.',
+  bg: 'При всяка държава вече пише как работи пътната такса за камиони: от какво тегло, по кои пътища и дали е нужно устройство. Изберете държава. В новите текстове няма цени.' },
 { id: '2026-12-28a', d: '2026-12-28',
   nl: 'Slowakije erbij: het rijverbod voor vrachtwagens met de nieuwe tijden, het nieuwe tolsysteem vanaf 1 januari 2027, andere regels en 71 vrachtwagenparkings. Live files zijn er nog niet.',
   en: 'Slovakia added: the truck driving ban with the new hours, the new toll system from 1 January 2027, other rules and 71 truck parking areas. No live traffic jams yet.',

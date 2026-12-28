@@ -1,0 +1,70 @@
+// Feiten over vrachtwagentol per land, zonder prijzen. De uitleg in 12 talen staat in site/i18n.js.
+// maak-tol.js maakt hier site/tol.json van. Datum van nakijken: CHECKED.
+// rule(systeem, wegen, gewicht, kastje, extra)
+//   systeem: per_km | per_period (vignet: dag, week, maand, jaar) | per_section (tolpoort of traject)
+//   wegen:   all_roads | main_roads (snelwegen en een deel van de andere wegen) | motorways | some_motorways | listed_roads (zie roads)
+//   gewicht: null = alle voertuigen, of geen grens bekend; anders [ton, true als de grens zelf meetelt]
+//   kastje:  required | optional | not_used
+//   extra:   from, until (jjjj-mm-dd, beide inclusief), status "draft" (nog niet definitief), roads, name
+const CHECKED = "2026-12-28";
+const rule = (system, scope, w, device, x = {}) => ({
+  name: x.name || null, system, scope, roads: x.roads || null,
+  min_weight_t: w ? w[0] : null, min_weight_included: w ? w[1] : null,
+  device, valid_from: x.from || null, valid_until: x.until || null, status: x.status || "in_force",
+});
+const over = t => [t, false], vanaf = t => [t, true];
+
+const LANDEN = {
+  NL: { site: "https://www.vrachtwagenheffing.nl/", src: ["https://ondernemersplein.overheid.nl/heffing-voor-vrachtwagens-vanaf-3500-kg"],
+    rules: [rule("per_km", "main_roads", over(3.5), "required", { name: "Vrachtwagenheffing", from: "2026-07-01" })] },
+  DE: { site: "https://www.toll-collect.de/", src: ["https://www.wko.at/transport/maut-lkw-deutschland", "https://www.ihk.de/stuttgart/branchen/verkehrswirtschaft/gueterverkehr/merkblatt-maut-682528"],
+    rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "Lkw-Maut" })] },
+  BE: { site: "https://www.viapass.be/", src: ["https://viapass.be/en/who-is-it-for/", "https://viapass.be/en/faqs-and-resources/faqs/"],
+    rules: [rule("per_km", "main_roads", over(3.5), "required", { name: "Viapass" })] },
+  FR: { site: "https://www.autoroutes.fr/", src: ["https://www.eurotoll.eu/fr/nos-reseaux/telepeage-poids-lourds-france/alsace-reseau-r-pass/", "https://strasinfo.fr/2026/12/27/taxe-poids-lourds-r-pass-alsace-tarifs/"],
+    rules: [rule("per_section", "some_motorways", null, "optional", { name: "Péage" }),
+      rule("per_km", "listed_roads", over(3.5), "optional", { name: "R-Pass", from: "2027-01-01", roads: ["A35", "A36", "D83", "D502", "D504", "D1363"] })] },
+  AT: { site: "https://www.go-maut.at/", src: ["https://www.usp.gv.at/themen/betrieb-und-umwelt/transport-und-verkehr/weitere-informationen-transport-und-verkehr/go-maut.html"],
+    rules: [rule("per_km", "motorways", over(3.5), "required", { name: "GO-Maut" })] },
+  LU: { site: "https://www.eurovignettes.eu/", src: ["https://guichet.public.lu/fr/entreprises/import-export/transit/transit-ue/e-vignette-poids-lourds.html", "https://trans.info/en/eurovignette-trucks-over-3-5-tonnes-2027-519706"],
+    rules: [rule("per_period", "motorways", vanaf(12), "not_used", { name: "Eurovignette", until: "2027-03-25" }),
+      rule("per_period", "motorways", over(3.5), "not_used", { name: "Eurovignette", from: "2027-03-26", status: "draft" })] },
+  CH: { site: "https://www.bazg.admin.ch/de/schwerverkehrsabgabe-lsva", src: ["https://www.bazg.admin.ch/dam/en/sd-web/kpSj-tYrf6uC/r_15-02-02_%20bestimmungen_lsva%20iii%20v1.1%20E.pdf"],
+    rules: [rule("per_km", "all_roads", over(3.5), "optional", { name: "LSVA" })] },
+  IT: { site: "https://www.autostrade.it/", src: ["https://web.uta.com/en/tolls/italy"],
+    rules: [rule("per_section", "some_motorways", null, "optional", { name: "Pedaggio" })] },
+  ES: { site: "https://www.transportes.gob.es/", src: ["https://www.logifie.com/es/blog/spain-motorway-tolls-trucks-2027", "https://orain.eus/es/actualidad/economia/2025/10/22/la-diputacion-bizkaia-plantea-un-incremento-medio-del-35-en-tarifas-peajes-canon-vehiculos-pesados-en-2026/", "https://www.transportealdia.es/alava-regula-los-peajes-para-camiones-de-mas-de-35-toneladas-en-ocho-vias-de-alta-capacidad/"],
+    rules: [rule("per_section", "some_motorways", null, "optional", { name: "Peaje" }),
+      rule("per_section", "listed_roads", over(3.5), "optional", { name: "Gipuzkoa (Bidegi)", roads: ["N-1", "A-15"] }),
+      rule("per_section", "listed_roads", null, "optional", { name: "Bizkaia (Interbiak)", roads: ["AP-8", "N-240", "N-636", "N-637", "BI-625"] })] },
+  PT: { site: "https://www.portugaltolls.com/", src: ["https://transitoagora.pt/guia/portagens-portugal-guia", "https://antram.pt/conteudo/4425-isencao-de-portagens-na-a41-crep-a19-e-a8-para-pesados"],
+    rules: [rule("per_section", "some_motorways", null, "optional", { name: "Portagens" })] },
+  DK: { site: "https://vejafgifter.dk/", src: ["https://vejafgifter.dk/en"],
+    rules: [rule("per_km", "main_roads", vanaf(12), "optional", { name: "KmToll", until: "2027-01-04" }),
+      rule("per_km", "main_roads", over(3.5), "optional", { name: "KmToll", from: "2027-01-05" })] },
+  PL: { site: "https://etoll.gov.pl/", src: ["https://etoll.gov.pl/"],
+    rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "e-TOLL" }),
+      rule("per_section", "listed_roads", null, "optional", { name: "A1, A2", roads: ["A1", "A2"] }),
+      rule("per_section", "listed_roads", null, "optional", { name: "A4 Katowice–Kraków", roads: ["A4"], until: "2027-03-15" })] },
+  CZ: { site: "https://myto.gov.cz/en", src: ["https://myto.gov.cz/en"],
+    rules: [rule("per_km", "main_roads", over(3.5), "required", { name: "MYTO CZ" })] },
+  SE: { site: "https://www.eurovignettes.eu/", src: ["https://www.skatteverket.se/foretag/skatterochavdrag/bilochtrafikiforetaget/vagavgiftforutlandskatungafordon.4.18e1b10334ebe8bc80004721.html", "https://trans.info/en/eurovignette-trucks-over-3-5-tonnes-2027-519706"],
+    rules: [rule("per_period", "main_roads", vanaf(12), "not_used", { name: "Eurovignette", until: "2027-03-25" }),
+      rule("per_period", "main_roads", over(3.5), "not_used", { name: "Eurovignette", from: "2027-03-26" })] },
+  NO: { site: "https://www.autopass.no/en/user/compulsory-tag/", src: ["https://www.autopass.no/en/user/compulsory-tag/"],
+    rules: [rule("per_section", "listed_roads", null, "required", { name: "AutoPASS" })] },
+  GB: { site: "https://www.gov.uk/hgv-levy", src: ["https://www.gov.uk/hgv-levy"],
+    rules: [rule("per_period", "all_roads", vanaf(12), "not_used", { name: "HGV levy" })] },
+  LT: { site: "https://vialietuva.lt/en/via-toll-en", src: ["https://vialietuva.lt/en/via-toll-en"],
+    rules: [rule("per_period", "main_roads", null, "not_used", { name: "Vignette", until: "2026-12-31" }),
+      rule("per_km", "main_roads", null, "optional", { name: "Via Toll", from: "2027-01-01" })] },
+  LV: { site: "https://www.lvvignette.eu/", src: ["https://www.lvvignette.eu/"],
+    rules: [rule("per_period", "main_roads", over(3), "not_used", { name: "Vignette" })] },
+  EE: { site: "https://teetasu.ee/", src: ["https://teetasu.ee/"],
+    rules: [rule("per_period", "all_roads", over(3.5), "not_used", { name: "Teekasutustasu" })] },
+  // toll_status "none_found": geen tol gevonden, maar niet door een officiële bron bevestigd
+  FI: { site: null, src: [], rules: [] },
+  SK: { site: "https://www.emyto.sk/", src: ["https://www.emyto.sk/en/changes-1-january-2027"],
+    rules: [rule("per_km", "main_roads", over(3.5), "required", { name: "e-myto" })] },
+};
+module.exports = { LANDEN, CHECKED };
