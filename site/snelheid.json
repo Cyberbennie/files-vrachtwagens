@@ -1,0 +1,1889 @@
+{
+ "format": 1,
+ "source": "https://trucktrafficinfo.com",
+ "checked": "2026-12-29",
+ "languages": [
+  "nl",
+  "en",
+  "de",
+  "pl",
+  "fr",
+  "lt",
+  "lv",
+  "et",
+  "cs",
+  "hu",
+  "ro",
+  "bg"
+ ],
+ "labels": {
+  "nl": {
+   "title": "Maximumsnelheid vrachtwagens",
+   "col": [
+    "Snelweg",
+    "Autoweg of gescheiden rijbanen",
+    "Buiten bebouwde kom",
+    "Bebouwde kom"
+   ],
+   "veh": {
+    "solo": "zonder aanhanger",
+    "combi": "met oplegger of aanhanger",
+    "solo_semi": "zonder aanhanger of met oplegger",
+    "trailer": "met aanhanger"
+   },
+   "foot": "Dit geldt als er geen bord staat. Staat er een lager bord, dan geldt dat bord.",
+   "reg": {
+    "flanders": "Vlaanderen",
+    "brussels": "Brussel",
+    "wallonia": "Wallonië",
+    "england": "Engeland",
+    "scotland": "Schotland",
+    "wales": "Wales",
+    "northern_ireland": "Noord-Ierland"
+   }
+  },
+  "en": {
+   "title": "Speed limits for trucks",
+   "col": [
+    "Motorway",
+    "Expressway or dual carriageway",
+    "Outside built-up areas",
+    "Built-up area"
+   ],
+   "veh": {
+    "solo": "without trailer",
+    "combi": "with semi-trailer or trailer",
+    "solo_semi": "without trailer or with semi-trailer",
+    "trailer": "with trailer"
+   },
+   "foot": "This applies where there is no sign. If a sign shows a lower limit, the sign applies.",
+   "reg": {
+    "flanders": "Flanders",
+    "brussels": "Brussels",
+    "wallonia": "Wallonia",
+    "england": "England",
+    "scotland": "Scotland",
+    "wales": "Wales",
+    "northern_ireland": "Northern Ireland"
+   }
+  },
+  "de": {
+   "title": "Höchstgeschwindigkeit für Lkw",
+   "col": [
+    "Autobahn",
+    "Kraftfahrstraße oder getrennte Fahrbahnen",
+    "Außerorts",
+    "Innerorts"
+   ],
+   "veh": {
+    "solo": "ohne Anhänger",
+    "combi": "mit Auflieger oder Anhänger",
+    "solo_semi": "ohne Anhänger oder mit Auflieger",
+    "trailer": "mit Anhänger"
+   },
+   "foot": "Das gilt, wenn kein Schild steht. Zeigt ein Schild eine niedrigere Geschwindigkeit, gilt das Schild.",
+   "reg": {
+    "flanders": "Flandern",
+    "brussels": "Brüssel",
+    "wallonia": "Wallonien",
+    "england": "England",
+    "scotland": "Schottland",
+    "wales": "Wales",
+    "northern_ireland": "Nordirland"
+   }
+  },
+  "pl": {
+   "title": "Dopuszczalna prędkość ciężarówek",
+   "col": [
+    "Autostrada",
+    "Ekspresowa lub dwie jezdnie",
+    "Poza obszarem zabudowanym",
+    "Obszar zabudowany"
+   ],
+   "veh": {
+    "solo": "bez przyczepy",
+    "combi": "z naczepą lub przyczepą",
+    "solo_semi": "bez przyczepy lub z naczepą",
+    "trailer": "z przyczepą"
+   },
+   "foot": "Obowiązuje tam, gdzie nie ma znaku. Jeśli znak podaje niższą prędkość, obowiązuje znak.",
+   "reg": {
+    "flanders": "Flandria",
+    "brussels": "Bruksela",
+    "wallonia": "Walonia",
+    "england": "Anglia",
+    "scotland": "Szkocja",
+    "wales": "Walia",
+    "northern_ireland": "Irlandia Północna"
+   }
+  },
+  "fr": {
+   "title": "Vitesse maximale des camions",
+   "col": [
+    "Autoroute",
+    "Voie rapide ou chaussées séparées",
+    "Hors agglomération",
+    "Agglomération"
+   ],
+   "veh": {
+    "solo": "sans remorque",
+    "combi": "avec semi-remorque ou remorque",
+    "solo_semi": "sans remorque ou avec semi-remorque",
+    "trailer": "avec remorque"
+   },
+   "foot": "Valable en l’absence de panneau. Si un panneau indique une vitesse plus basse, c’est le panneau qui compte.",
+   "reg": {
+    "flanders": "Flandre",
+    "brussels": "Bruxelles",
+    "wallonia": "Wallonie",
+    "england": "Angleterre",
+    "scotland": "Écosse",
+    "wales": "Pays de Galles",
+    "northern_ireland": "Irlande du Nord"
+   }
+  },
+  "lt": {
+   "title": "Didžiausias leistinas sunkvežimių greitis",
+   "col": [
+    "Automagistralė",
+    "Greitkelis arba atskirtos važiuojamosios dalys",
+    "Ne gyvenvietėje",
+    "Gyvenvietėje"
+   ],
+   "veh": {
+    "solo": "be priekabos",
+    "combi": "su puspriekabe arba priekaba",
+    "solo_semi": "be priekabos arba su puspriekabe",
+    "trailer": "su priekaba"
+   },
+   "foot": "Galioja, kai nėra ženklo. Jei ženklas rodo mažesnį greitį, galioja ženklas.",
+   "reg": {
+    "flanders": "Flandrija",
+    "brussels": "Briuselis",
+    "wallonia": "Valonija",
+    "england": "Anglija",
+    "scotland": "Škotija",
+    "wales": "Velsas",
+    "northern_ireland": "Šiaurės Airija"
+   }
+  },
+  "lv": {
+   "title": "Maksimālais ātrums kravas auto",
+   "col": [
+    "Automaģistrāle",
+    "Ātrgaitas ceļš vai atdalītas brauktuves",
+    "Ārpus apdzīvotām vietām",
+    "Apdzīvotā vietā"
+   ],
+   "veh": {
+    "solo": "bez piekabes",
+    "combi": "ar puspiekabi vai piekabi",
+    "solo_semi": "bez piekabes vai ar puspiekabi",
+    "trailer": "ar piekabi"
+   },
+   "foot": "Tas ir spēkā, ja nav zīmes. Ja zīme norāda mazāku ātrumu, spēkā ir zīme.",
+   "reg": {
+    "flanders": "Flandrija",
+    "brussels": "Brisele",
+    "wallonia": "Valonija",
+    "england": "Anglija",
+    "scotland": "Skotija",
+    "wales": "Velsa",
+    "northern_ireland": "Ziemeļīrija"
+   }
+  },
+  "et": {
+   "title": "Veokite suurim lubatud kiirus",
+   "col": [
+    "Kiirtee",
+    "Maantee eraldatud sõidusuundadega",
+    "Väljaspool asulat",
+    "Asulas"
+   ],
+   "veh": {
+    "solo": "ilma haagiseta",
+    "combi": "pool- või täishaagisega",
+    "solo_semi": "ilma haagiseta või poolhaagisega",
+    "trailer": "haagisega"
+   },
+   "foot": "Kehtib, kui märki ei ole. Kui märk näitab väiksemat kiirust, kehtib märk.",
+   "reg": {
+    "flanders": "Flandria",
+    "brussels": "Brüssel",
+    "wallonia": "Valloonia",
+    "england": "Inglismaa",
+    "scotland": "Šotimaa",
+    "wales": "Wales",
+    "northern_ireland": "Põhja-Iirimaa"
+   }
+  },
+  "cs": {
+   "title": "Nejvyšší rychlost pro kamiony",
+   "col": [
+    "Dálnice",
+    "Silnice pro motorová vozidla nebo oddělené směry",
+    "Mimo obec",
+    "V obci"
+   ],
+   "veh": {
+    "solo": "bez přívěsu",
+    "combi": "s návěsem nebo přívěsem",
+    "solo_semi": "bez přívěsu nebo s návěsem",
+    "trailer": "s přívěsem"
+   },
+   "foot": "Platí, pokud zde není značka. Když značka ukazuje nižší rychlost, platí značka.",
+   "reg": {
+    "flanders": "Flandry",
+    "brussels": "Brusel",
+    "wallonia": "Valonsko",
+    "england": "Anglie",
+    "scotland": "Skotsko",
+    "wales": "Wales",
+    "northern_ireland": "Severní Irsko"
+   }
+  },
+  "hu": {
+   "title": "Tehergépkocsik megengedett sebessége",
+   "col": [
+    "Autópálya",
+    "Autóút vagy osztott pályás út",
+    "Lakott területen kívül",
+    "Lakott terület"
+   ],
+   "veh": {
+    "solo": "pótkocsi nélkül",
+    "combi": "félpótkocsival vagy pótkocsival",
+    "solo_semi": "pótkocsi nélkül vagy félpótkocsival",
+    "trailer": "pótkocsival"
+   },
+   "foot": "Akkor érvényes, ha nincs tábla. Ha a tábla alacsonyabb sebességet mutat, a tábla érvényes.",
+   "reg": {
+    "flanders": "Flandria",
+    "brussels": "Brüsszel",
+    "wallonia": "Vallónia",
+    "england": "Anglia",
+    "scotland": "Skócia",
+    "wales": "Wales",
+    "northern_ireland": "Észak-Írország"
+   }
+  },
+  "ro": {
+   "title": "Viteza maximă pentru camioane",
+   "col": [
+    "Autostradă",
+    "Drum expres sau cu sensuri separate",
+    "În afara localității",
+    "În localitate"
+   ],
+   "veh": {
+    "solo": "fără remorcă",
+    "combi": "cu semiremorcă sau remorcă",
+    "solo_semi": "fără remorcă sau cu semiremorcă",
+    "trailer": "cu remorcă"
+   },
+   "foot": "Valabil dacă nu există indicator. Dacă un indicator arată o viteză mai mică, se aplică indicatorul.",
+   "reg": {
+    "flanders": "Flandra",
+    "brussels": "Bruxelles",
+    "wallonia": "Valonia",
+    "england": "Anglia",
+    "scotland": "Scoția",
+    "wales": "Țara Galilor",
+    "northern_ireland": "Irlanda de Nord"
+   }
+  },
+  "bg": {
+   "title": "Максимална скорост за камиони",
+   "col": [
+    "Автомагистрала",
+    "Скоростен път или разделени платна",
+    "Извън населено място",
+    "В населено място"
+   ],
+   "veh": {
+    "solo": "без ремарке",
+    "combi": "с полуремарке или ремарке",
+    "solo_semi": "без ремарке или с полуремарке",
+    "trailer": "с ремарке"
+   },
+   "foot": "Важи, когато няма знак. Ако знак показва по-ниска скорост, важи знакът.",
+   "reg": {
+    "flanders": "Фландрия",
+    "brussels": "Брюксел",
+    "wallonia": "Валония",
+    "england": "Англия",
+    "scotland": "Шотландия",
+    "wales": "Уелс",
+    "northern_ireland": "Северна Ирландия"
+   }
+  }
+ },
+ "countries": {
+  "NL": {
+   "name": {
+    "nl": "Nederland",
+    "en": "Netherlands",
+    "de": "Niederlande",
+    "pl": "Holandia",
+    "fr": "Pays-Bas",
+    "lt": "Nyderlandai",
+    "lv": "Nīderlande",
+    "et": "Holland",
+    "cs": "Nizozemsko",
+    "hu": "Hollandia",
+    "ro": "Țările de Jos",
+    "bg": "Нидерландия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://wetten.overheid.nl/BWBR0004825/2026-07-01#HoofdstukII_Paragraaf8_Artikel22"
+   ]
+  },
+  "DE": {
+   "name": {
+    "nl": "Duitsland",
+    "en": "Germany",
+    "de": "Deutschland",
+    "pl": "Niemcy",
+    "fr": "Allemagne",
+    "lt": "Vokietija",
+    "lv": "Vācija",
+    "et": "Saksamaa",
+    "cs": "Německo",
+    "hu": "Németország",
+    "ro": "Germania",
+    "bg": "Германия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 60,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 60,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 60,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 60,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "De 60 km/u geldt niet op wegen met gescheiden rijbanen of met minstens twee rijstroken per richting.",
+    "en": "The 60 km/h limit does not apply on roads with separated carriageways or with at least two lanes in each direction.",
+    "de": "Die 60 km/h gelten nicht auf Straßen mit getrennten Fahrbahnen oder mit mindestens zwei Fahrstreifen je Richtung.",
+    "pl": "Limit 60 km/h nie obowiązuje na drogach z oddzielnymi jezdniami ani na drogach z co najmniej dwoma pasami w każdym kierunku.",
+    "fr": "La limite de 60 km/h ne s’applique pas sur les routes à chaussées séparées ou à au moins deux voies par sens.",
+    "lt": "60 km/h riba negalioja keliuose su atskirtomis važiuojamosiomis dalimis arba bent dviem eismo juostomis kiekviena kryptimi.",
+    "lv": "60 km/h ierobežojums neattiecas uz ceļiem ar atdalītām brauktuvēm vai vismaz divām joslām katrā virzienā.",
+    "et": "60 km/h piirang ei kehti eraldatud sõidusuundadega teedel ega teedel, kus on vähemalt kaks rada kummaski suunas.",
+    "cs": "Limit 60 km/h neplatí na silnicích s oddělenými směry nebo s alespoň dvěma pruhy v každém směru.",
+    "hu": "A 60 km/h nem érvényes az osztott pályás utakon és az irányonként legalább két sávos utakon.",
+    "ro": "Limita de 60 km/h nu se aplică pe drumurile cu sensuri separate sau cu cel puțin două benzi pe sens.",
+    "bg": "Ограничението от 60 km/h не важи по пътища с разделени платна или с поне две ленти във всяка посока."
+   },
+   "sources": [
+    "https://www.gesetze-im-internet.de/stvo_2013/__3.html",
+    "https://www.gesetze-im-internet.de/stvo_2013/__18.html"
+   ]
+  },
+  "BE": {
+   "name": {
+    "nl": "België",
+    "en": "Belgium",
+    "de": "Belgien",
+    "pl": "Belgia",
+    "fr": "Belgique",
+    "lt": "Belgija",
+    "lv": "Beļģija",
+    "et": "Belgia",
+    "cs": "Belgie",
+    "hu": "Belgium",
+    "ro": "Belgia",
+    "bg": "Белгия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": "flanders",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 50
+     }
+    },
+    {
+     "region": "flanders",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 60,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 60,
+      "urban": 50
+     }
+    },
+    {
+     "region": "brussels",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 30
+     }
+    },
+    {
+     "region": "brussels",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 60,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 60,
+      "urban": 30
+     }
+    },
+    {
+     "region": "wallonia",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     }
+    },
+    {
+     "region": "wallonia",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 60,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 60,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.codedelaroute.be/fr/reglementation/1975120109~hra8v386pu",
+    "https://www.codedelaroute.be/fr/download/drpqtvbz1c"
+   ]
+  },
+  "FR": {
+   "name": {
+    "nl": "Frankrijk",
+    "en": "France",
+    "de": "Frankreich",
+    "pl": "Francja",
+    "fr": "France",
+    "lt": "Prancūzija",
+    "lv": "Francija",
+    "et": "Prantsusmaa",
+    "cs": "Francie",
+    "hu": "Franciaország",
+    "ro": "Franța",
+    "bg": "Франция"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 12,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 12,
+     "up_to_t": null,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 12,
+     "up_to_t": null,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 60,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 60,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Boven 12 t met oplegger of aanhanger: 80 km/u op voorrangswegen, 60 km/u op andere wegen.",
+    "en": "Above 12 t with semi-trailer or trailer: 80 km/h on priority roads, 60 km/h on other roads.",
+    "de": "Über 12 t mit Auflieger oder Anhänger: 80 km/h auf Vorfahrtstraßen, 60 km/h auf anderen Straßen.",
+    "pl": "Powyżej 12 t z naczepą lub przyczepą: 80 km/h na drogach z pierwszeństwem, 60 km/h na pozostałych.",
+    "fr": "Au-dessus de 12 t avec semi-remorque ou remorque : 80 km/h sur les routes à caractère prioritaire, 60 km/h sur les autres routes.",
+    "lt": "Virš 12 t su puspriekabe arba priekaba: 80 km/h pagrindiniuose (pirmumo) keliuose, 60 km/h kituose keliuose.",
+    "lv": "Virs 12 t ar puspiekabi vai piekabi: 80 km/h uz galvenajiem ceļiem, 60 km/h uz citiem ceļiem.",
+    "et": "Üle 12 t pool- või täishaagisega: peateedel 80 km/h, muudel teedel 60 km/h.",
+    "cs": "Nad 12 t s návěsem nebo přívěsem: 80 km/h na hlavních silnicích, 60 km/h na ostatních.",
+    "hu": "12 t felett félpótkocsival vagy pótkocsival: 80 km/h a főútvonalakon (elsőbbséggel rendelkező utakon), 60 km/h a többi úton.",
+    "ro": "Peste 12 t cu semiremorcă sau remorcă: 80 km/h pe drumurile cu prioritate, 60 km/h pe celelalte drumuri.",
+    "bg": "Над 12 т с полуремарке или ремарке: 80 km/h по пътища с предимство, 60 km/h по останалите пътища."
+   },
+   "sources": [
+    "https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r413-8-du-code-de-la-route.pdf"
+   ]
+  },
+  "AT": {
+   "name": {
+    "nl": "Oostenrijk",
+    "en": "Austria",
+    "de": "Österreich",
+    "pl": "Austria",
+    "fr": "Autriche",
+    "lt": "Austrija",
+    "lv": "Austrija",
+    "et": "Austria",
+    "cs": "Rakousko",
+    "hu": "Ausztria",
+    "ro": "Austria",
+    "bg": "Австрия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Boven 7,5 t geldt van 22 tot 5 uur hoogstens 60 km/u, behalve op wegen waar ’s nachts een hogere snelheid is toegestaan.",
+    "en": "Above 7.5 t the limit is 60 km/h from 22:00 to 05:00, except on roads where a higher night speed is allowed.",
+    "de": "Über 7,5 t gelten von 22 bis 5 Uhr höchstens 60 km/h, außer auf Straßen, auf denen nachts mehr erlaubt ist.",
+    "pl": "Powyżej 7,5 t od 22:00 do 5:00 maks. 60 km/h, z wyjątkiem dróg, na których w nocy dozwolona jest wyższa prędkość.",
+    "fr": "Au-dessus de 7,5 t : 60 km/h maximum de 22 h à 5 h, sauf sur les routes où une vitesse plus élevée est autorisée la nuit.",
+    "lt": "Virš 7,5 t nuo 22 iki 5 val. ne daugiau kaip 60 km/h, išskyrus kelius, kuriuose naktį leidžiama važiuoti greičiau.",
+    "lv": "Virs 7,5 t no plkst. 22 līdz 5 ne vairāk kā 60 km/h, izņemot ceļus, kur naktī atļauts lielāks ātrums.",
+    "et": "Üle 7,5 t veokitele kella 22–5 kuni 60 km/h, välja arvatud teedel, kus öösel on lubatud suurem kiirus.",
+    "cs": "Nad 7,5 t platí od 22 do 5 hodin nejvýše 60 km/h, kromě silnic, kde je v noci povolena vyšší rychlost.",
+    "hu": "7,5 t felett 22 és 5 óra között legfeljebb 60 km/h, kivéve azokat az utakat, ahol éjjel nagyobb sebesség megengedett.",
+    "ro": "Peste 7,5 t, între orele 22 și 5, cel mult 60 km/h, cu excepția drumurilor unde noaptea este permisă o viteză mai mare.",
+    "bg": "Над 7,5 т от 22 до 5 ч. най-много 60 km/h, освен по пътища, където през нощта е разрешена по-висока скорост."
+   },
+   "sources": [
+    "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/10/Seite.063300.html",
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276972/NOR40276972.html"
+   ]
+  },
+  "LU": {
+   "name": {
+    "nl": "Luxemburg",
+    "en": "Luxembourg",
+    "de": "Luxemburg",
+    "pl": "Luksemburg",
+    "fr": "Luxembourg",
+    "lt": "Liuksemburgas",
+    "lv": "Luksemburga",
+    "et": "Luksemburg",
+    "cs": "Lucembursko",
+    "hu": "Luxemburg",
+    "ro": "Luxemburg",
+    "bg": "Люксембург"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 75,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 75,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/luxembourg/index_fr.htm",
+    "https://transports.public.lu/dam-assets/circulation-routiere/pdf-VITESSE.pdf"
+   ]
+  },
+  "CH": {
+   "name": {
+    "nl": "Zwitserland",
+    "en": "Switzerland",
+    "de": "Schweiz",
+    "pl": "Szwajcaria",
+    "fr": "Suisse",
+    "lt": "Šveicarija",
+    "lv": "Šveice",
+    "et": "Šveits",
+    "cs": "Švýcarsko",
+    "hu": "Svájc",
+    "ro": "Elveția",
+    "bg": "Швейцария"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.lexfind.ch/tolv/260244/de"
+   ]
+  },
+  "IT": {
+   "name": {
+    "nl": "Italië",
+    "en": "Italy",
+    "de": "Italien",
+    "pl": "Włochy",
+    "fr": "Italie",
+    "lt": "Italija",
+    "lv": "Itālija",
+    "et": "Itaalia",
+    "cs": "Itálie",
+    "hu": "Olaszország",
+    "ro": "Italia",
+    "bg": "Италия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 12,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 100,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 100,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 12,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 12,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.brocardi.it/codice-della-strada/titolo-v/art142.html"
+   ]
+  },
+  "ES": {
+   "name": {
+    "nl": "Spanje",
+    "en": "Spain",
+    "de": "Spanien",
+    "pl": "Hiszpania",
+    "fr": "Espagne",
+    "lt": "Ispanija",
+    "lv": "Spānija",
+    "et": "Hispaania",
+    "cs": "Španělsko",
+    "hu": "Spanyolország",
+    "ro": "Spania",
+    "bg": "Испания"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "In de bebouwde kom 30 km/u op straten met één rijstrook per richting. Met gevaarlijke stoffen buiten de bebouwde kom 10 km/u langzamer.",
+    "en": "In built-up areas 30 km/h on streets with one lane in each direction. With dangerous goods 10 km/h less outside built-up areas.",
+    "de": "Innerorts 30 km/h auf Straßen mit einem Fahrstreifen je Richtung. Mit Gefahrgut außerorts 10 km/h weniger.",
+    "pl": "W obszarze zabudowanym 30 km/h na ulicach z jednym pasem w każdym kierunku. Z towarami niebezpiecznymi poza obszarem zabudowanym o 10 km/h mniej.",
+    "fr": "En agglomération, 30 km/h dans les rues à une voie par sens. Avec des matières dangereuses, 10 km/h de moins hors agglomération.",
+    "lt": "Gyvenvietėse 30 km/h gatvėse su viena eismo juosta kiekviena kryptimi. Su pavojingais kroviniais ne gyvenvietėje 10 km/h mažiau.",
+    "lv": "Apdzīvotās vietās 30 km/h ielās ar vienu joslu katrā virzienā. Ar bīstamām kravām ārpus apdzīvotām vietām par 10 km/h mazāk.",
+    "et": "Asulas 30 km/h tänavatel, kus on üks rada kummaski suunas. Ohtliku veosega väljaspool asulat 10 km/h vähem.",
+    "cs": "V obci 30 km/h v ulicích s jedním pruhem v každém směru. S nebezpečným nákladem mimo obec o 10 km/h méně.",
+    "hu": "Lakott területen 30 km/h az irányonként egysávos utcákban. Veszélyes áruval lakott területen kívül 10 km/h-val kevesebb.",
+    "ro": "În localitate 30 km/h pe străzile cu o bandă pe sens. Cu mărfuri periculoase, în afara localității cu 10 km/h mai puțin.",
+    "bg": "В населено място 30 km/h по улици с една лента във всяка посока. С опасни товари извън населено място с 10 km/h по-малко."
+   },
+   "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514"
+   ]
+  },
+  "PT": {
+   "name": {
+    "nl": "Portugal",
+    "en": "Portugal",
+    "de": "Portugal",
+    "pl": "Portugalia",
+    "fr": "Portugal",
+    "lt": "Portugalija",
+    "lv": "Portugāle",
+    "et": "Portugal",
+    "cs": "Portugalsko",
+    "hu": "Portugália",
+    "ro": "Portugalia",
+    "bg": "Португалия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "solo",
+      "semi_trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 40
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 40
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://ansr.pt/sites/default/files/noticias-docs/Lei%20n.%C2%BA%2072-2013%20-%20Altera%20e%20Republica%20o%20C%C3%B3digo%20da%20Estrada.pdf"
+   ]
+  },
+  "DK": {
+   "name": {
+    "nl": "Denemarken",
+    "en": "Denmark",
+    "de": "Dänemark",
+    "pl": "Dania",
+    "fr": "Danemark",
+    "lt": "Danija",
+    "lv": "Dānija",
+    "et": "Taani",
+    "cs": "Dánsko",
+    "hu": "Dánia",
+    "ro": "Danemarca",
+    "bg": "Дания"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.lovguiden.dk/loven/f%C3%A6rdselsloven/43"
+   ]
+  },
+  "PL": {
+   "name": {
+    "nl": "Polen",
+    "en": "Poland",
+    "de": "Polen",
+    "pl": "Polska",
+    "fr": "Pologne",
+    "lt": "Lenkija",
+    "lv": "Polija",
+    "et": "Poola",
+    "cs": "Polsko",
+    "hu": "Lengyelország",
+    "ro": "Polonia",
+    "bg": "Полша"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://api.sejm.gov.pl/eli/acts/DU/1997/602/text/U/D19970602Lj.pdf"
+   ]
+  },
+  "CZ": {
+   "name": {
+    "nl": "Tsjechië",
+    "en": "Czechia",
+    "de": "Tschechien",
+    "pl": "Czechy",
+    "fr": "Tchéquie",
+    "lt": "Čekija",
+    "lv": "Čehija",
+    "et": "Tšehhi",
+    "cs": "Česko",
+    "hu": "Csehország",
+    "ro": "Cehia",
+    "bg": "Чехия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.pracepropravniky.cz/zakony/o-provozu-na-pozemnich-komunikacich/paragraf-18/"
+   ]
+  },
+  "SE": {
+   "name": {
+    "nl": "Zweden",
+    "en": "Sweden",
+    "de": "Schweden",
+    "pl": "Szwecja",
+    "fr": "Suède",
+    "lt": "Švedija",
+    "lv": "Zviedrija",
+    "et": "Rootsi",
+    "cs": "Švédsko",
+    "hu": "Svédország",
+    "ro": "Suedia",
+    "bg": "Швеция"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://data.riksdagen.se/dokument/sfs-1998-1276.html"
+   ]
+  },
+  "NO": {
+   "name": {
+    "nl": "Noorwegen",
+    "en": "Norway",
+    "de": "Norwegen",
+    "pl": "Norwegia",
+    "fr": "Norvège",
+    "lt": "Norvegija",
+    "lv": "Norvēģija",
+    "et": "Norra",
+    "cs": "Norsko",
+    "hu": "Norvégia",
+    "ro": "Norvegia",
+    "bg": "Норвегия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.vegvesen.no/globalassets/kjoretoy/yrkestransport/truckersguide/donnadiesel_truckersguide_2021-web-en.pdf"
+   ]
+  },
+  "GB": {
+   "name": {
+    "nl": "Verenigd Koninkrijk",
+    "en": "United Kingdom",
+    "de": "Vereinigtes Königreich",
+    "pl": "Wielka Brytania",
+    "fr": "Royaume-Uni",
+    "lt": "Jungtinė Karalystė",
+    "lv": "Apvienotā Karaliste",
+    "et": "Ühendkuningriik",
+    "cs": "Spojené království",
+    "hu": "Egyesült Királyság",
+    "ro": "Regatul Unit",
+    "bg": "Обединено кралство"
+   },
+   "unit": "mph",
+   "rules": [
+    {
+     "region": "england",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 70,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 112,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "england",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "england",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "wales",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 70,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 20
+     },
+     "limits_kmh": {
+      "motorway": 112,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 32
+     }
+    },
+    {
+     "region": "wales",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 20
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 32
+     }
+    },
+    {
+     "region": "wales",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 20
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 32
+     }
+    },
+    {
+     "region": "scotland",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 70,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 112,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "scotland",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "scotland",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": "2027-03-31",
+     "limits": {
+      "motorway": 60,
+      "expressway": 50,
+      "rural": 40,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 80,
+      "rural": 64,
+      "urban": 48
+     }
+    },
+    {
+     "region": "scotland",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": "2027-04-01",
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "northern_ireland",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 70,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 112,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "northern_ireland",
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 60,
+      "rural": 50,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 96,
+      "rural": 80,
+      "urban": 48
+     }
+    },
+    {
+     "region": "northern_ireland",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 60,
+      "expressway": 50,
+      "rural": 40,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 96,
+      "expressway": 80,
+      "rural": 64,
+      "urban": 48
+     }
+    }
+   ],
+   "note": {
+    "nl": "In mijl per uur: 40 mph = 64, 50 mph = 80 en 60 mph = 96 km/u.",
+    "en": "In miles per hour: 40 mph = 64, 50 mph = 80 and 60 mph = 96 km/h.",
+    "de": "In Meilen pro Stunde: 40 mph = 64, 50 mph = 80 und 60 mph = 96 km/h.",
+    "pl": "W milach na godzinę: 40 mph = 64, 50 mph = 80, a 60 mph = 96 km/h.",
+    "fr": "En miles par heure : 40 mph = 64, 50 mph = 80 et 60 mph = 96 km/h.",
+    "lt": "Myliomis per valandą: 40 mph = 64, 50 mph = 80, 60 mph = 96 km/h.",
+    "lv": "Jūdzēs stundā: 40 mph = 64, 50 mph = 80, 60 mph = 96 km/h.",
+    "et": "Miilides tunnis: 40 mph = 64, 50 mph = 80 ja 60 mph = 96 km/h.",
+    "cs": "V mílích za hodinu: 40 mph = 64, 50 mph = 80 a 60 mph = 96 km/h.",
+    "hu": "Mérföld/órában: 40 mph = 64, 50 mph = 80 és 60 mph = 96 km/h.",
+    "ro": "În mile pe oră: 40 mph = 64, 50 mph = 80 și 60 mph = 96 km/h.",
+    "bg": "В мили в час: 40 mph = 64, 50 mph = 80 и 60 mph = 96 km/h."
+   },
+   "sources": [
+    "https://www.gov.uk/speed-limits",
+    "https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them",
+    "https://www.legislation.gov.uk/ssi/2026/366/made"
+   ]
+  },
+  "LT": {
+   "name": {
+    "nl": "Litouwen",
+    "en": "Lithuania",
+    "de": "Litauen",
+    "pl": "Litwa",
+    "fr": "Lituanie",
+    "lt": "Lietuva",
+    "lv": "Lietuva",
+    "et": "Leedu",
+    "cs": "Litva",
+    "hu": "Litvánia",
+    "ro": "Lituania",
+    "bg": "Литва"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Op wegen zonder asfalt of beton 70 km/u.",
+    "en": "70 km/h on roads without asphalt or concrete.",
+    "de": "Auf Straßen ohne Asphalt oder Beton 70 km/h.",
+    "pl": "Na drogach bez asfaltu lub betonu 70 km/h.",
+    "fr": "70 km/h sur les routes sans asphalte ni béton.",
+    "lt": "Keliuose be asfalto ar betono dangos 70 km/h.",
+    "lv": "Uz ceļiem bez asfalta vai betona seguma 70 km/h.",
+    "et": "Asfalt- või betoonkatteta teedel 70 km/h.",
+    "cs": "Na silnicích bez asfaltu nebo betonu 70 km/h.",
+    "hu": "Aszfalt vagy beton nélküli utakon 70 km/h.",
+    "ro": "Pe drumurile fără asfalt sau beton 70 km/h.",
+    "bg": "По пътища без асфалт или бетон 70 km/h."
+   },
+   "sources": [
+    "https://reidasofficial.lt/keliu-eismo-taisykles/vaziavimo-greitis"
+   ]
+  },
+  "LV": {
+   "name": {
+    "nl": "Letland",
+    "en": "Latvia",
+    "de": "Lettland",
+    "pl": "Łotwa",
+    "fr": "Lettonie",
+    "lt": "Latvija",
+    "lv": "Latvija",
+    "et": "Läti",
+    "cs": "Lotyšsko",
+    "hu": "Lettország",
+    "ro": "Letonia",
+    "bg": "Латвия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": null,
+      "expressway": 120,
+      "rural": 90,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": null,
+      "expressway": 120,
+      "rural": 90,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": null,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": null,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Op grindwegen 80 km/u. De 120 km/u is van 1 december tot 1 maart 100 km/u.",
+    "en": "80 km/h on gravel roads. The 120 km/h limit is 100 km/h from 1 December to 1 March.",
+    "de": "Auf Schotterstraßen 80 km/h. Statt 120 km/h gelten vom 1. Dezember bis 1. März 100 km/h.",
+    "pl": "Na drogach żwirowych 80 km/h. Zamiast 120 km/h od 1 grudnia do 1 marca obowiązuje 100 km/h.",
+    "fr": "80 km/h sur les routes en gravier. La limite de 120 km/h passe à 100 km/h du 1er décembre au 1er mars.",
+    "lt": "Žvyrkeliuose 80 km/h. Vietoj 120 km/h nuo gruodžio 1 d. iki kovo 1 d. galioja 100 km/h.",
+    "lv": "Uz grants ceļiem 80 km/h. 120 km/h vietā no 1. decembra līdz 1. martam ir 100 km/h.",
+    "et": "Kruusateedel 80 km/h. 120 km/h asemel kehtib 1. detsembrist 1. märtsini 100 km/h.",
+    "cs": "Na štěrkových silnicích 80 km/h. Místo 120 km/h platí od 1. prosince do 1. března 100 km/h.",
+    "hu": "Kavicsos utakon 80 km/h. A 120 km/h helyett december 1. és március 1. között 100 km/h érvényes.",
+    "ro": "Pe drumurile cu pietriș 80 km/h. În loc de 120 km/h, între 1 decembrie și 1 martie limita este de 100 km/h.",
+    "bg": "По чакълести пътища 80 km/h. Вместо 120 km/h от 1 декември до 1 март важи 100 km/h."
+   },
+   "sources": [
+    "https://m.likumi.lv/doc.php?id=274865"
+   ]
+  },
+  "EE": {
+   "name": {
+    "nl": "Estland",
+    "en": "Estonia",
+    "de": "Estland",
+    "pl": "Estonia",
+    "fr": "Estonie",
+    "lt": "Estija",
+    "lv": "Igaunija",
+    "et": "Eesti",
+    "cs": "Estonsko",
+    "hu": "Észtország",
+    "ro": "Estonia",
+    "bg": "Естония"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": null,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": null,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/estonia/index_et.htm"
+   ]
+  },
+  "FI": {
+   "name": {
+    "nl": "Finland",
+    "en": "Finland",
+    "de": "Finnland",
+    "pl": "Finlandia",
+    "fr": "Finlande",
+    "lt": "Suomija",
+    "lv": "Somija",
+    "et": "Soome",
+    "cs": "Finsko",
+    "hu": "Finnország",
+    "ro": "Finlanda",
+    "bg": "Финландия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm",
+    "https://data.finlex.fi/api/media/statute/49525/mainPdf/main.pdf"
+   ]
+  },
+  "SK": {
+   "name": {
+    "nl": "Slowakije",
+    "en": "Slovakia",
+    "de": "Slowakei",
+    "pl": "Słowacja",
+    "fr": "Slovaquie",
+    "lt": "Slovakija",
+    "lv": "Slovākija",
+    "et": "Slovakkia",
+    "cs": "Slovensko",
+    "hu": "Szlovákia",
+    "ro": "Slovacia",
+    "bg": "Словакия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 90,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://static.slov-lex.sk/pdf/SK/ZZ/2009/8/ZZ_2009_8_20260101.pdf"
+   ]
+  }
+ }
+}

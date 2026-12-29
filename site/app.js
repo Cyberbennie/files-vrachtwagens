@@ -235,6 +235,26 @@ async function loadParks(){
 // Frankrijk > 7,5 t (weekend/feestdagen en extra zaterdagen), Oostenrijk > 7,5 t (weekend/feestdagen, nacht, doseren Kufstein),
 // Luxemburg > 7,5 t (doorgaand), Zwitserland > 3,5 t (nacht, zon- en feestdagen), Italië > 7,5 t, Spanje > 7,5 t (per weg)
 // en Portugal (binnenring VCI van Porto, en gevaarlijke stoffen). Denemarken, Zweden, Noorwegen en het Verenigd Koninkrijk hebben geen rijverbod: daar alleen de andere regels, als het land gekozen is
+// Wettelijke maximumsnelheden voor vrachtwagens van het gekozen land (snelheid.json, vaste gegevens; gemaakt met scripts/snelheid/maak-snelheid.js)
+let SPEED = null, speedOpen = true;
+function loadSpeed(){ if (!SPEED) fetch('snelheid.json').then(r => r.ok ? r.json() : null).then(j => { SPEED = j; if (j) showBan(); }).catch(() => {}); }
+loadSpeed(); setInterval(loadSpeed, 60e3); // lukte het niet, dan elke minuut opnieuw
+function speedTable(){
+  const land = cc === 'WAL' ? 'BE' : cc, C = SPEED && SPEED.countries[land];
+  if (!C) return '';
+  const L = SPEED.labels[lang] || SPEED.labels.en, num = n => n.toLocaleString(T.locale), today = new Date().toLocaleDateString('sv-SE', tz);
+  const rows = C.rules.filter(r => (!r.valid_from || today >= r.valid_from) && (!r.valid_until || today <= r.valid_until) && (land !== 'BE' || (r.region === 'wallonia') === (cc === 'WAL')));
+  const veh = v => !v ? '' : ' ' + L.veh[v.length === 1 ? v[0] : v.includes('solo') ? 'solo_semi' : 'combi'];
+  const cols = Object.keys(rows[0].limits).map((k, i) => [k, L.col[i]]).filter(([k]) => rows.some(r => r.limits[k] !== null));
+  let reg = null, body = '';
+  for (const r of rows) {
+    if (r.region && r.region !== reg) body += `<tr><th colspan="${cols.length + 1}" scope="rowgroup" class="reg">${esc(L.reg[reg = r.region])}</th></tr>`;
+    body += `<tr><th scope="row"><span class="t">${esc(r.up_to_t ? num(r.over_t) + '–' + num(r.up_to_t) : '> ' + num(r.over_t))} t</span>${esc(veh(r.vehicles))}</th>${cols.map(([k]) => `<td>${r.limits[k] === null ? '–' : r.limits[k]}</td>`).join('')}</tr>`;
+  }
+  const note = C.note && (C.note[lang] || C.note.en);
+  return `<details class="exc" data-c="SPD"${speedOpen ? ' open' : ''}><summary>${esc(L.title)} (${esc(C.unit === 'mph' ? 'mph' : T.kmh)})</summary><table class="spd"><thead><tr><td></td>${cols.map(([, t]) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>` +
+    `${note ? esc(note) + ' ' : ''}${esc(L.foot)} ${C.sources.map((u, i, all) => { const h = x => new URL(x).hostname.replace(/^www\./, ''), n = all.filter(x => h(x) === h(u)); return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h(u) + (n.length > 1 ? ' ' + (n.indexOf(u) + 1) : ''))} ↗</a>`; }).join(' · ')}</details>`;
+}
 let excOpen = false, excOpenCH = false, excOpenIT = false, excOpenES = false, listOpenES = false, listOpenPT = false, listOpenDK = false, excOpenPL = false, listOpenPL = false, excOpenCZ = false, listOpenCZ = false, listOpenSE = false, listOpenNO = false, listOpenGB = false, listOpenLT = false, listOpenLV = false, listOpenEE = false, listOpenFI = false, excOpenSK = false, listOpenSK = false;
 function showBan(){
   const el = document.getElementById('ban');
@@ -472,9 +492,10 @@ function showBan(){
   const TOL = {NL:['https://www.vrachtwagenheffing.nl/', 'vrachtwagenheffing.nl'], DE:['https://www.toll-collect.de/', 'toll-collect.de'], BE:['https://www.viapass.be/', 'viapass.be'], FR:['https://www.autoroutes.fr/', 'autoroutes.fr'], AT:['https://www.go-maut.at/', 'go-maut.at'], LU:['https://www.eurovignettes.eu/', 'eurovignettes.eu'], CH:['https://www.bazg.admin.ch/de/schwerverkehrsabgabe-lsva', 'bazg.admin.ch'], IT:['https://www.autostrade.it/', 'autostrade.it'], ES:['https://www.transportes.gob.es/', 'transportes.gob.es'], PT:['https://www.portugaltolls.com/', 'portugaltolls.com']};
   const tolCC = cc === 'WAL' ? 'BE' : cc;
   if (T.tol && T.pl && TOL[tolCC]) lines.push(`<b>${esc(T.pl.tollT)}</b> ${esc(T.tol[tolCC])} <a href="${TOL[tolCC][0]}" target="_blank" rel="noopener">${esc(TOL[tolCC][1])} ↗</a>`);
-  if (!lines.length) { el.hidden = true; return; }
-  el.innerHTML = lines.join('<br>') + luExc + chExc + itExc + esExc + ptExc + dkExc + plExc + czExc + seExc + noExc + gbExc + ltExc + lvExc + eeExc + fiExc + skExc;
-  for (const d of el.querySelectorAll('details.exc')) d.addEventListener('toggle', () => { if (d.dataset.c === 'CH') excOpenCH = d.open; else if (d.dataset.c === 'IT') excOpenIT = d.open; else if (d.dataset.c === 'ES') excOpenES = d.open; else if (d.dataset.c === 'ESL') listOpenES = d.open; else if (d.dataset.c === 'PT') listOpenPT = d.open; else if (d.dataset.c === 'DK') listOpenDK = d.open; else if (d.dataset.c === 'PL') excOpenPL = d.open; else if (d.dataset.c === 'PLL') listOpenPL = d.open; else if (d.dataset.c === 'CZ') excOpenCZ = d.open; else if (d.dataset.c === 'CZL') listOpenCZ = d.open; else if (d.dataset.c === 'SE') listOpenSE = d.open; else if (d.dataset.c === 'NO') listOpenNO = d.open; else if (d.dataset.c === 'GB') listOpenGB = d.open; else if (d.dataset.c === 'LT') listOpenLT = d.open; else if (d.dataset.c === 'LV') listOpenLV = d.open; else if (d.dataset.c === 'EE') listOpenEE = d.open; else if (d.dataset.c === 'FI') listOpenFI = d.open; else if (d.dataset.c === 'SK') excOpenSK = d.open; else if (d.dataset.c === 'SKL') listOpenSK = d.open; else excOpen = d.open; });
+  const speed = speedTable();
+  if (!lines.length && !speed) { el.hidden = true; return; }
+  el.innerHTML = lines.join('<br>') + speed + luExc + chExc + itExc + esExc + ptExc + dkExc + plExc + czExc + seExc + noExc + gbExc + ltExc + lvExc + eeExc + fiExc + skExc;
+  for (const d of el.querySelectorAll('details.exc')) d.addEventListener('toggle', () => { if (d.dataset.c === 'SPD') speedOpen = d.open; else if (d.dataset.c === 'CH') excOpenCH = d.open; else if (d.dataset.c === 'IT') excOpenIT = d.open; else if (d.dataset.c === 'ES') excOpenES = d.open; else if (d.dataset.c === 'ESL') listOpenES = d.open; else if (d.dataset.c === 'PT') listOpenPT = d.open; else if (d.dataset.c === 'DK') listOpenDK = d.open; else if (d.dataset.c === 'PL') excOpenPL = d.open; else if (d.dataset.c === 'PLL') listOpenPL = d.open; else if (d.dataset.c === 'CZ') excOpenCZ = d.open; else if (d.dataset.c === 'CZL') listOpenCZ = d.open; else if (d.dataset.c === 'SE') listOpenSE = d.open; else if (d.dataset.c === 'NO') listOpenNO = d.open; else if (d.dataset.c === 'GB') listOpenGB = d.open; else if (d.dataset.c === 'LT') listOpenLT = d.open; else if (d.dataset.c === 'LV') listOpenLV = d.open; else if (d.dataset.c === 'EE') listOpenEE = d.open; else if (d.dataset.c === 'FI') listOpenFI = d.open; else if (d.dataset.c === 'SK') excOpenSK = d.open; else if (d.dataset.c === 'SKL') listOpenSK = d.open; else excOpen = d.open; });
   el.classList.toggle('on', on);
   el.hidden = false;
 }

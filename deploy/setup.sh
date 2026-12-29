@@ -74,6 +74,7 @@ $SITES {
 	encode gzip
 	header Cache-Control "no-cache"
 	header /tol.json Access-Control-Allow-Origin "*"
+	header /snelheid.json Access-Control-Allow-Origin "*"
 }
 CADDY
 systemctl restart caddy

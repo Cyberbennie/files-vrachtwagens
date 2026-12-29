@@ -1,0 +1,69 @@
+// Wettelijke maximumsnelheden voor vrachtwagens boven 3,5 t, per land. maak-snelheid.js maakt hier site/snelheid.json van.
+// Alleen algemene limieten: wat geldt als er geen bord staat. Datum van nakijken: CHECKED.
+// rij(vanTon, totEnMetTon, voertuig, [snelweg, autoweg, buiten de bebouwde kom, bebouwde kom], extra)
+//   gewicht:  boven vanTon, tot en met totEnMetTon (null = geen bovengrens)
+//   voertuig: ALLE | SOLO (zonder aanhanger) | COMBI (oplegger of aanhanger) | SOLO_OPL (zonder aanhanger of met oplegger) | AANH (met aanhanger)
+//   autoweg:  autoweg of weg met gescheiden rijbanen. null = bestaat niet in dat land
+//   extra:    region, from, until (jjjj-mm-dd, beide inclusief)
+const CHECKED = "2026-12-29";
+const ALLE = null, SOLO = ["solo"], COMBI = ["semi_trailer", "trailer"], SOLO_OPL = ["solo", "semi_trailer"], AANH = ["trailer"];
+const rij = (min, max, vehicles, v, x = {}) => ({ min, max, vehicles, v, region: x.region || null, from: x.from || null, until: x.until || null });
+
+const uk = (region, urban, zwaar) => [rij(3.5, 7.5, SOLO, [70, 60, 50, urban], { region }), rij(3.5, 7.5, COMBI, [60, 60, 50, urban], { region }), ...zwaar];
+
+const LANDEN = {
+  // RVV 1990 art. 20 en 22
+  NL: { src: ["https://wetten.overheid.nl/BWBR0004825/2026-07-01#HoofdstukII_Paragraaf8_Artikel22"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
+  // StVO § 3 lid 3 en § 18 lid 5
+  DE: { src: ["https://www.gesetze-im-internet.de/stvo_2013/__3.html", "https://www.gesetze-im-internet.de/stvo_2013/__18.html"], note: "DE",
+    rows: [rij(3.5, 7.5, SOLO, [80, 80, 80, 50]), rij(3.5, 7.5, COMBI, [80, 80, 60, 50]), rij(7.5, null, ALLE, [80, 80, 60, 50])] },
+  // KB 1-12-1975 art. 11. Nieuwe wegcodes per gewest: gepland voor 1 januari 2028 (in Vlaanderen vervalt dan de 60 boven 7,5 t)
+  BE: { src: ["https://www.codedelaroute.be/fr/reglementation/1975120109~hra8v386pu", "https://www.codedelaroute.be/fr/download/drpqtvbz1c"],
+    rows: [["flanders", 70, 50], ["brussels", 70, 30], ["wallonia", 90, 50]].flatMap(([region, licht, kom]) =>
+      [rij(3.5, 7.5, ALLE, [90, 90, licht, kom], { region }), rij(7.5, null, ALLE, [90, 90, 60, kom], { region })]) },
+  // Code de la route R413-8
+  FR: { src: ["https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r413-8-du-code-de-la-route.pdf"], note: "FR",
+    rows: [rij(3.5, 12, ALLE, [90, 90, 80, 50]), rij(12, null, SOLO, [90, 80, 80, 50]), rij(12, null, COMBI, [90, 80, 60, 50])] },
+  // KDV 1967 § 58; 's nachts StVO § 42 lid 8
+  AT: { src: ["https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/10/Seite.063300.html", "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276972/NOR40276972.html"], note: "AT",
+    rows: [rij(3.5, null, ALLE, [80, 80, 70, 50])] },
+  LU: { src: ["https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/luxembourg/index_fr.htm", "https://transports.public.lu/dam-assets/circulation-routiere/pdf-VITESSE.pdf"], rows: [rij(3.5, null, ALLE, [90, 90, 75, 50])] },
+  // VRV art. 4a en 5
+  CH: { src: ["https://www.lexfind.ch/tolv/260244/de"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
+  // Codice della strada art. 142 lid 3, e, g en h
+  IT: { src: ["https://www.brocardi.it/codice-della-strada/titolo-v/art142.html"],
+    rows: [rij(3.5, 12, SOLO, [100, 80, 80, 50]), rij(3.5, 12, COMBI, [80, 70, 70, 50]), rij(12, null, ALLE, [80, 70, 70, 50])] },
+  // Reglamento General de Circulación art. 48 en 50
+  ES: { src: ["https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514"], note: "ES", rows: [rij(3.5, null, ALLE, [90, 90, 80, 50])] },
+  // Código da Estrada art. 27
+  PT: { src: ["https://ansr.pt/sites/default/files/noticias-docs/Lei%20n.%C2%BA%2072-2013%20-%20Altera%20e%20Republica%20o%20C%C3%B3digo%20da%20Estrada.pdf"],
+    rows: [rij(3.5, null, SOLO_OPL, [90, 80, 80, 50]), rij(3.5, null, AANH, [80, 70, 70, 40])] },
+  // Færdselsloven § 43 lid 2
+  DK: { src: ["https://www.lovguiden.dk/loven/f%C3%A6rdselsloven/43"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
+  // Prawo o ruchu drogowym art. 20
+  PL: { src: ["https://api.sejm.gov.pl/eli/acts/DU/1997/602/text/U/D19970602Lj.pdf"], rows: [rij(3.5, null, ALLE, [80, 80, 70, 50])] },
+  // Zákon 361/2000 § 18
+  CZ: { src: ["https://www.pracepropravniky.cz/zakony/o-provozu-na-pozemnich-komunikacich/paragraf-18/"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
+  // Trafikförordning (1998:1276) 4 kap. 20 §
+  SE: { src: ["https://data.riksdagen.se/dokument/sfs-1998-1276.html"], rows: [rij(3.5, null, SOLO, [90, 90, 80, 50]), rij(3.5, null, COMBI, [80, 80, 80, 50])] },
+  // Trafikkregler § 13 nr. 4
+  NO: { src: ["https://www.vegvesen.no/globalassets/kjoretoy/yrkestransport/truckersguide/donnadiesel_truckersguide_2021-web-en.pdf"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
+  // In mph. Schotland: SSI 2026/366, vanaf 1 april 2027
+  GB: { unit: "mph", src: ["https://www.gov.uk/speed-limits", "https://www.nidirect.gov.uk/articles/speed-limits-and-penalties-breaking-them", "https://www.legislation.gov.uk/ssi/2026/366/made"], note: "GB",
+    rows: [
+      ...uk("england", 30, [rij(7.5, null, ALLE, [60, 60, 50, 30], { region: "england" })]),
+      ...uk("wales", 20, [rij(7.5, null, ALLE, [60, 60, 50, 20], { region: "wales" })]),
+      ...uk("scotland", 30, [rij(7.5, null, ALLE, [60, 50, 40, 30], { region: "scotland", until: "2027-03-31" }), rij(7.5, null, ALLE, [60, 60, 50, 30], { region: "scotland", from: "2027-04-01" })]),
+      ...uk("northern_ireland", 30, [rij(7.5, null, ALLE, [60, 50, 40, 30], { region: "northern_ireland" })]),
+    ] },
+  // Kelių eismo taisyklės 131
+  LT: { src: ["https://reidasofficial.lt/keliu-eismo-taisykles/vaziavimo-greitis"], note: "LT", rows: [rij(3.5, null, ALLE, [90, 80, 80, 50])] },
+  // Ceļu satiksmes noteikumi 101 en 103. Autoweg = ātrgaitas ceļš (bord 552)
+  LV: { src: ["https://m.likumi.lv/doc.php?id=274865"], note: "LV", rows: [rij(3.5, 7.5, ALLE, [null, 120, 90, 50]), rij(7.5, null, ALLE, [null, 90, 90, 50])] },
+  EE: { src: ["https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/estonia/index_et.htm"], rows: [rij(3.5, null, ALLE, [null, 90, 90, 50])] },
+  // Tieliikennelaki 729/2018 § 99 en bijlage 5
+  FI: { src: ["https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm", "https://data.finlex.fi/api/media/statute/49525/mainPdf/main.pdf"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
+  // Zákon 8/2009 § 16
+  SK: { src: ["https://static.slov-lex.sk/pdf/SK/ZZ/2009/8/ZZ_2009_8_20260101.pdf"], rows: [rij(3.5, null, ALLE, [90, 90, 90, 50])] },
+};
+module.exports = { LANDEN, CHECKED };

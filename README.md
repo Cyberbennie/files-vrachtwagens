@@ -81,6 +81,18 @@ Aanpassen: feiten in `scripts/tol/landen.js`, tekst in `site/i18n.js` (`tol`, of
 
 Websites op een ander domein mogen het bestand pas lezen als de webserver dat toestaat. Nieuwe servers krijgen dat via `setup.sh`; op een bestaande server eenmalig: `sudo bash /opt/files-vrachtwagens/deploy/tol.sh`. Zonder die stap werkt ook `https://raw.githubusercontent.com/Cyberbennie/files-vrachtwagens/main/site/tol.json`.
 
+## Maximumsnelheden per land (ook voor andere apps)
+`https://trucktrafficinfo.com/snelheid.json` geeft per land de wettelijke maximumsnelheid voor vrachtwagens **boven 3,5 t**: wat geldt als er geen bord staat. De site toont dit als tabel zodra je een land kiest. Het zijn vaste gegevens; er staat niet per weg in wat het bord zegt.
+- `countries.<land>.rules`: voor één vrachtwagen op één dag past per `region` precies één regel (`region` is alleen gevuld bij BE en GB).
+  - `over_t` / `up_to_t`: boven ... ton, tot en met ... ton (`null` = geen bovengrens). `vehicles`: `solo`, `semi_trailer`, `trailer`; `null` = alle.
+  - `valid_from` / `valid_until`: beide dagen tellen mee, `null` = geen grens.
+  - `limits_kmh`: `motorway` (snelweg), `expressway` (autoweg of gescheiden rijbanen), `rural` (andere wegen buiten de bebouwde kom), `urban` (bebouwde kom). `null` = die wegsoort is er niet. `limits` is hetzelfde in de eenheid van het land (`unit`, in GB mph).
+- `note.<taal>`: uitzonderingen die niet in de getallen zitten, zoals 60 km/u 's nachts in Oostenrijk. `labels` bevat de woorden in 12 talen, `sources` de bronnen, `checked` de dag van nakijken.
+
+Aanpassen: getallen in `scripts/snelheid/landen.js`, tekst in `scripts/snelheid/teksten.js`, daarna `node scripts/snelheid/maak-snelheid.js`. Test: `node --test scripts/snelheid/test.js`. **Nakijken**: België (nieuwe wegcodes, gepland voor 1 januari 2028) en Oostenrijk (plan om de 60 km/u 's nachts te verhogen). Schotland gaat op 1 april 2027 vanzelf over op de nieuwe limieten. Voor LU, EE en FI komen de getallen van de EU-site Your Europe, voor LT van een verkeersschool; de wetstekst zelf is daar niet gelezen.
+
+Lezen vanaf een ander domein: zie hierboven bij tol (`deploy/tol.sh` zet beide bestanden open).
+
 ## Tolbestand voor de routeplanner (data-tol.json)
 `site/data-tol.json` geeft de tolwegen en tarieven van Nederland, België, Luxemburg en Duitsland voor de routeplanner op konvoi.trucktrafficinfo.com. `scripts/tol/build.js` maakt het op de server, naast de andere databestanden, en schrijft alleen als er iets veranderd is. De site zelf gebruikt het niet. De gegevens staan in `scripts/tol/planner.js` en `scripts/tol/be-tarieven.js`; daar staan ook de bronnen.
 - Voor één vrachtwagen op één dag in één regio past één regel. CO2-klasse 2 tot en met 4 staat voor BE en DE alleen bij Euro 6, omdat die daarbuiten niet voorkomt.
