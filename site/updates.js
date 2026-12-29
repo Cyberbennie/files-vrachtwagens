@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-29c', d: '2026-12-29',
+  nl: 'Hongarije erbij: het rijverbod voor vrachtwagens met de nieuwe tijden sinds 24 december 2026, de tol (HU-GO), de maximumsnelheid, het inhaalverbod, regels voor Budapest en 76 vrachtwagenparkings. Live files zijn er nog niet.',
+  en: 'Hungary added: the truck driving ban with the new hours since 24 December 2026, toll (HU-GO), speed limits, the overtaking ban, rules for Budapest and 76 truck parking areas. No live traffic jams yet.',
+  de: 'Ungarn neu dabei: das Lkw-Fahrverbot mit den neuen Zeiten seit 24. Dezember 2026, die Maut (HU-GO), die Höchstgeschwindigkeit, das Überholverbot, Regeln für Budapest und 76 Lkw-Parkplätze. Live-Staus gibt es noch nicht.',
+  pl: 'Dodano Węgry: zakaz ruchu ciężarówek z nowymi godzinami od 24 grudnia 2026, opłaty (HU-GO), dopuszczalną prędkość, zakaz wyprzedzania, przepisy dla Budapesztu i 76 parkingów dla ciężarówek. Korków na żywo jeszcze nie ma.',
+  fr: 'Hongrie ajoutée : l’interdiction de circuler pour PL avec les nouveaux horaires depuis le 24 décembre 2026, le péage (HU-GO), les vitesses maximales, l’interdiction de dépasser, les règles pour Budapest et 76 parkings PL. Pas encore de bouchons en direct.',
+  lt: 'Pridėta Vengrija: draudimas sunkvežimiams su naujais laikais nuo 2026 m. gruodžio 24 d., kelių mokestis (HU-GO), leistinas greitis, draudimas lenkti, Budapešto taisyklės ir 76 sunkvežimių aikštelės. Tiesioginių spūsčių dar nėra.',
+  lv: 'Pievienota Ungārija: kravas auto braukšanas aizliegums ar jaunajiem laikiem kopš 2026. gada 24. decembra, ceļa maksa (HU-GO), maksimālais ātrums, apdzīšanas aizliegums, Budapeštas noteikumi un 76 kravas auto stāvvietas. Tiešraides sastrēgumu vēl nav.',
+  et: 'Lisatud Ungari: veokite sõidukeeld uute aegadega alates 24. detsembrist 2026, teemaks (HU-GO), suurim lubatud kiirus, möödasõidukeeld, Budapesti reeglid ja 76 veokiparklat. Reaalajas ummikuid veel pole.',
+  cs: 'Přibylo Maďarsko: zákaz jízdy kamionů s novými časy od 24. prosince 2026, mýto (HU-GO), nejvyšší rychlost, zákaz předjíždění, pravidla pro Budapešť a 76 parkovišť pro kamiony. Živé kolony zatím nejsou.',
+  hu: 'Új ország: Magyarország. Kamionstop a 2026. december 24. óta érvényes új időpontokkal, útdíj (HU-GO), megengedett sebesség, előzési tilalom, budapesti szabályok és 76 kamionparkoló. Élő dugók még nincsenek.',
+  ro: 'Ungaria adăugată: interdicția pentru camioane cu noile ore din 24 decembrie 2026, taxa (HU-GO), viteza maximă, interdicția de depășire, regulile pentru Budapesta și 76 de parcări pentru camioane. Încă nu există ambuteiaje în timp real.',
+  bg: 'Добавена е Унгария: забраната за камиони с новите часове от 24 декември 2026 г., пътната такса (HU-GO), максималната скорост, забраната за изпреварване, правилата за Будапеща и 76 паркинга за камиони. Все още няма задръствания в реално време.' },
 { id: '2026-12-29b', d: '2026-12-29',
   nl: 'Slovenië erbij: het rijverbod voor vrachtwagens, de tol (DarsGo), de maximumsnelheid, het inhaalverbod, winterregels en 11 vrachtwagenparkings. Live files zijn er nog niet.',
   en: 'Slovenia added: the truck driving ban, toll (DarsGo), speed limits, the overtaking ban, winter rules and 11 truck parking areas. No live traffic jams yet.',

@@ -22,9 +22,10 @@ let D = {gen:'', files:[], inc:[]};
 // FI uit data-fi.json (Fintraffic, Digitraffic: open, geen sleutel; files berekend uit meetpunten); geen rijverbod, wel vaste regels in T.fi
 // SK uit data-sk.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban
 // SI uit data-si.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban (next is hier een lijst)
-const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}, AT: {url:'data-at.json', d:null}, LU: {url:'data-lu.json', d:null}, CH: {url:'data-ch.json', d:null}, IT: {url:'data-it.json', d:null}, ES: {url:'data-es.json', d:null}, PT: {url:'data-pt.json', d:null}, DK: {url:'data-dk.json', d:null}, PL: {url:'data-pl.json', d:null}, CZ: {url:'data-cz.json', d:null}, SE: {url:'data-se.json', d:null}, NO: {url:'data-no.json', d:null}, GB: {url:'data-gb.json', d:null}, LT: {url:'data-lt.json', d:null}, LV: {url:'data-lv.json', d:null}, EE: {url:'data-ee.json', d:null}, FI: {url:'data-fi.json', d:null}, SK: {url:'data-sk.json', d:null}, SI: {url:'data-si.json', d:null}};
+// HU uit data-hu.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban, zelfde vorm als SI (w: niet voor internationaal vervoer met Euro 6)
+const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}, AT: {url:'data-at.json', d:null}, LU: {url:'data-lu.json', d:null}, CH: {url:'data-ch.json', d:null}, IT: {url:'data-it.json', d:null}, ES: {url:'data-es.json', d:null}, PT: {url:'data-pt.json', d:null}, DK: {url:'data-dk.json', d:null}, PL: {url:'data-pl.json', d:null}, CZ: {url:'data-cz.json', d:null}, SE: {url:'data-se.json', d:null}, NO: {url:'data-no.json', d:null}, GB: {url:'data-gb.json', d:null}, LT: {url:'data-lt.json', d:null}, LV: {url:'data-lv.json', d:null}, EE: {url:'data-ee.json', d:null}, FI: {url:'data-fi.json', d:null}, SK: {url:'data-sk.json', d:null}, SI: {url:'data-si.json', d:null}, HU: {url:'data-hu.json', d:null}};
 // vaste lijsten met vrachtwagenparkings die niet in het land-bestand zitten (één keer laden): [lat, lon, naam, weg, plaatsen, beveiligd]
-const PARKS = {FR: 'parkings-fr.json', PT: 'parkings-pt.json', DK: 'parkings-dk.json', PL: 'parkings-pl.json', CZ: 'parkings-cz.json', SE: 'parkings-se.json', NO: 'parkings-no.json', GB: 'parkings-gb.json', LT: 'parkings-lt.json', LV: 'parkings-lv.json', EE: 'parkings-ee.json', FI: 'parkings-fi.json', SK: 'parkings-sk.json', SI: 'parkings-si.json'};
+const PARKS = {FR: 'parkings-fr.json', PT: 'parkings-pt.json', DK: 'parkings-dk.json', PL: 'parkings-pl.json', CZ: 'parkings-cz.json', SE: 'parkings-se.json', NO: 'parkings-no.json', GB: 'parkings-gb.json', LT: 'parkings-lt.json', LV: 'parkings-lv.json', EE: 'parkings-ee.json', FI: 'parkings-fi.json', SK: 'parkings-sk.json', SI: 'parkings-si.json', HU: 'parkings-hu.json'};
 let extraParks = [];
 const CCS = ['all', ...Object.keys(SRC)];
 let cc = 'all';
@@ -79,7 +80,7 @@ groups = {
 ['inc','dicht','lorry'].forEach(g => groups[g].forEach((x,i) => x.k = g+i));
 const nFiles = groups.files.length;
 // Portugal, Tsjechië, Slowakije en Slovenië hebben geen live bron, Denemarken, Zweden, Letland, Estland en Engeland soms niet: "0 files" zou lijken alsof er geen files zijn
-document.getElementById('title').innerHTML = cc === 'PT' || cc === 'CZ' || cc === 'SK' || cc === 'SI' || ((cc === 'DK' || cc === 'SE' || cc === 'LV' || cc === 'EE' || cc === 'FI') && SRC[cc].d && SRC[cc].d.static) || (cc === 'GB' && !gbLive()[0]) ? esc(T.cc[cc]) : T.title(nFiles, groups.inc.length);
+document.getElementById('title').innerHTML = cc === 'PT' || cc === 'CZ' || cc === 'SK' || cc === 'SI' || cc === 'HU' || ((cc === 'DK' || cc === 'SE' || cc === 'LV' || cc === 'EE' || cc === 'FI') && SRC[cc].d && SRC[cc].d.static) || (cc === 'GB' && !gbLive()[0]) ? esc(T.cc[cc]) : T.title(nFiles, groups.inc.length);
 for (const g in groups) document.getElementById('c-'+g).textContent = groups[g].length;
 age();
 }
@@ -97,12 +98,12 @@ function age(){
     if (!first || d.gen < first) first = d.gen;
     parts.push(`${esc(T.cc[c])}: <strong>${esc(fmtT(d.gen))}</strong> (${esc(min <= 1 ? T.now : T.ago(min))})${min > 30 ? ` <span class="tag">${esc(T.old)}</span>` : ''}`);
   }
-  if (!parts.length) { el.innerHTML = `${esc(cc === 'AT' ? T.at.noLive : cc === 'CH' ? T.ch.noLive : cc === 'IT' ? T.it.noLive : cc === 'ES' ? T.es.noLive : cc === 'PT' ? T.pt.noLive : cc === 'PL' ? T.pl.noLive : cc === 'CZ' ? T.cz.noLive : cc === 'DK' ? T.dk.noLive : cc === 'SE' ? T.se.noLive : cc === 'NO' ? T.no.noLive : cc === 'GB' ? T.gb.noLive : cc === 'LT' ? T.lt.noLive : cc === 'LV' ? T.lv.noLive : cc === 'EE' ? T.ee.noLive : cc === 'FI' ? T.fi.noLive : cc === 'SK' ? T.sk.noLive : cc === 'SI' ? T.si.noLive : T.noLiveWAL)}`; return; }
+  if (!parts.length) { el.innerHTML = `${esc(cc === 'AT' ? T.at.noLive : cc === 'CH' ? T.ch.noLive : cc === 'IT' ? T.it.noLive : cc === 'ES' ? T.es.noLive : cc === 'PT' ? T.pt.noLive : cc === 'PL' ? T.pl.noLive : cc === 'CZ' ? T.cz.noLive : cc === 'DK' ? T.dk.noLive : cc === 'SE' ? T.se.noLive : cc === 'NO' ? T.no.noLive : cc === 'GB' ? T.gb.noLive : cc === 'LT' ? T.lt.noLive : cc === 'LV' ? T.lv.noLive : cc === 'EE' ? T.ee.noLive : cc === 'FI' ? T.fi.noLive : cc === 'SK' ? T.sk.noLive : cc === 'SI' ? T.si.noLive : cc === 'HU' ? T.hu.noLive : T.noLiveWAL)}`; return; }
   el.innerHTML = `${esc(T.stand)} ${esc(fmtD(first || D.gen))} · ${parts.join(' · ')} · ${esc(T.counts(groups.lorry.filter(x => !x.info).length, groups.dicht.length))}`;
 }
 
 // map
-const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], LU: [[49.44,5.73],[50.19,6.53]], CH: [[45.82,5.96],[47.81,10.49]], IT: [[36.6,6.6],[47.1,18.55]], ES: [[35.9,-9.4],[43.9,4.4]], PT: [[36.95,-9.55],[42.16,-6.18]], DK: [[54.5,8.0],[57.8,12.75]], PL: [[49.0,14.1],[54.9,24.2]], CZ: [[48.55,12.09],[51.06,18.86]], SE: [[55.3,10.9],[69.1,24.2]], NO: [[57.9,4.6],[71.2,31.1]], GB: [[49.9,-8.2],[59.3,1.8]], LT: [[53.88,20.95],[56.46,26.85]], LV: [[55.67,20.95],[58.09,28.25]], EE: [[57.5,21.75],[59.7,28.22]], FI: [[59.7,19.3],[70.1,31.6]], SK: [[47.73,16.83],[49.61,22.57]], SI: [[45.42,13.36],[46.88,16.6]], all: [[35.9,-9.55],[71.2,31.1]]};
+const BOUNDS = {NL: [[50.75,3.36],[53.55,7.23]], DE: [[47.27,5.87],[55.06,15.04]], BE: [[50.68,2.54],[51.51,5.92]], WAL: [[49.49,2.84],[50.82,6.41]], FR: [[42.3,-4.8],[51.1,8.3]], AT: [[46.37,9.53],[49.02,17.16]], LU: [[49.44,5.73],[50.19,6.53]], CH: [[45.82,5.96],[47.81,10.49]], IT: [[36.6,6.6],[47.1,18.55]], ES: [[35.9,-9.4],[43.9,4.4]], PT: [[36.95,-9.55],[42.16,-6.18]], DK: [[54.5,8.0],[57.8,12.75]], PL: [[49.0,14.1],[54.9,24.2]], CZ: [[48.55,12.09],[51.06,18.86]], SE: [[55.3,10.9],[69.1,24.2]], NO: [[57.9,4.6],[71.2,31.1]], GB: [[49.9,-8.2],[59.3,1.8]], LT: [[53.88,20.95],[56.46,26.85]], LV: [[55.67,20.95],[58.09,28.25]], EE: [[57.5,21.75],[59.7,28.22]], FI: [[59.7,19.3],[70.1,31.6]], SK: [[47.73,16.83],[49.61,22.57]], SI: [[45.42,13.36],[46.88,16.6]], HU: [[45.73,16.11],[48.59,22.9]], all: [[35.9,-9.55],[71.2,31.1]]};
 const map = L.map('map', {preferCanvas:true, zoomSnap:0.25, attributionControl:true}).fitBounds(BOUNDS.NL);
 map.attributionControl.setPrefix('');
 // bronnen in de hoek van de kaart; alleen die van het gekozen land (zie showSources)
@@ -123,6 +124,7 @@ const ATTR = {
   CZ: 'Overture Maps Foundation',
   SK: 'Overture Maps Foundation',
   SI: 'Overture Maps Foundation',
+  HU: 'Overture Maps Foundation',
   SE: 'Trafikverket · Overture Maps Foundation',
   NO: 'Statens vegvesen',
   GB: 'Powered by National Highways\' Transport Data Feeds · Traffic Wales · TrafficwatchNI · Overture Maps Foundation',
@@ -140,7 +142,7 @@ const dark = document.documentElement.dataset.theme === 'dark' || (document.docu
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, className: dark ? 'tiles dark' : 'tiles', attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 
 // Landen waarvan we gegevens hebben: lichtblauw op de kaart. Land erbij? Zet de landcode hier (bestand staat in landen/).
-const COUNTRIES = ['NL', 'DE', 'BE', 'FR', 'AT', 'LU', 'CH', 'IT', 'ES', 'PT', 'DK', 'PL', 'CZ', 'SE', 'NO', 'GB', 'LT', 'LV', 'EE', 'FI', 'SK', 'SI'];
+const COUNTRIES = ['NL', 'DE', 'BE', 'FR', 'AT', 'LU', 'CH', 'IT', 'ES', 'PT', 'DK', 'PL', 'CZ', 'SE', 'NO', 'GB', 'LT', 'LV', 'EE', 'FI', 'SK', 'SI', 'HU'];
 map.createPane('landen').style.zIndex = 250;
 for (const c of COUNTRIES) fetch('landen/' + c + '.json').then(r => r.ok ? r.json() : null).then(rings => {
   if (rings) L.polygon(rings, {pane:'landen', interactive:false, color:'#1565c0', weight:1, opacity:.6, fillColor:'#1e88e5', fillOpacity: dark ? .18 : .14}).addTo(map);
@@ -220,9 +222,9 @@ function addInc(x, grp){
 function addParking(pk){
   const lv = pk.live, ta = T.at && T.at.park;
   const liveTxt = lv && ta ? `<br><strong${lv.full || lv.closed ? ` style="color:${RED}"` : ''}>${esc(lv.closed ? ta.closed : [lv.full ? ta.full : '', lv.free != null ? ta.free(lv.free, lv.tot || pk.pl) : ''].filter(Boolean).join(' · '))}</strong><br><span class="m">${esc(ta.at(fmtT(lv.t)))}</span>` : `<br><span class="m">${esc(T.park.noLive)}</span>`;
-  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(pk.cc === 'PT' || pk.cc === 'DK' || pk.cc === 'CZ' || pk.cc === 'SE' || pk.cc === 'GB' || pk.cc === 'LT' || pk.cc === 'LV' || pk.cc === 'EE' || pk.cc === 'FI' || pk.cc === 'SK' || pk.cc === 'SI' ? T.pt.park : pk.cc === 'NO' ? T.no.park : T.park.title)}${pk.pl ? '<br>' + esc(T.park.pl(pk.pl)) : ''}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}${liveTxt}`;
+  const html = `<b>${roadTag(pk.road)}${esc(pk.name)}</b><br>${esc(pk.cc === 'PT' || pk.cc === 'DK' || pk.cc === 'CZ' || pk.cc === 'SE' || pk.cc === 'GB' || pk.cc === 'LT' || pk.cc === 'LV' || pk.cc === 'EE' || pk.cc === 'FI' || pk.cc === 'SK' || pk.cc === 'SI' || pk.cc === 'HU' ? T.pt.park : pk.cc === 'NO' ? T.no.park : T.park.title)}${pk.pl ? '<br>' + esc(T.park.pl(pk.pl)) : ''}${pk.vl ? ' · ' + esc(T.park.vl(pk.vl)) : ''}${pk.guarded ? '<br>' + esc(T.park.guarded) : ''}${liveTxt}`;
   // Frankrijk (~1.400), Oostenrijk (~240) en Zwitserland (~200 parkings): daarom lichte rondjes (canvas) in plaats van P-plaatjes; vol of dicht = rood
-  if (pk.cc === 'FR' || pk.cc === 'AT' || pk.cc === 'LU' || pk.cc === 'CH' || pk.cc === 'IT' || pk.cc === 'PT' || pk.cc === 'DK' || pk.cc === 'PL' || pk.cc === 'CZ' || pk.cc === 'SE' || pk.cc === 'NO' || pk.cc === 'GB' || pk.cc === 'LT' || pk.cc === 'LV' || pk.cc === 'EE' || pk.cc === 'FI' || pk.cc === 'SK' || pk.cc === 'SI') L.circleMarker(pk.p, {radius: lv ? 6 : 5, color: col('--bg'), weight:1.5, fillColor: lv && (lv.full || lv.closed) ? RED : '#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
+  if (pk.cc === 'FR' || pk.cc === 'AT' || pk.cc === 'LU' || pk.cc === 'CH' || pk.cc === 'IT' || pk.cc === 'PT' || pk.cc === 'DK' || pk.cc === 'PL' || pk.cc === 'CZ' || pk.cc === 'SE' || pk.cc === 'NO' || pk.cc === 'GB' || pk.cc === 'LT' || pk.cc === 'LV' || pk.cc === 'EE' || pk.cc === 'FI' || pk.cc === 'SK' || pk.cc === 'SI' || pk.cc === 'HU') L.circleMarker(pk.p, {radius: lv ? 6 : 5, color: col('--bg'), weight:1.5, fillColor: lv && (lv.full || lv.closed) ? RED : '#1565c0', fillOpacity:1}).bindPopup(html).addTo(layer);
   else L.marker(pk.p, {icon: L.divIcon({className:'pk', html:'P', iconSize:[20,20]}), title: pk.name, keyboard:false}).bindPopup(html).addTo(layer);
 }
 async function loadParks(){
@@ -257,7 +259,7 @@ function speedTable(){
   return `<details class="exc" data-c="SPD"${speedOpen ? ' open' : ''}><summary>${esc(L.title)} (${esc(C.unit === 'mph' ? 'mph' : T.kmh)})</summary><table class="spd"><thead><tr><td></td>${cols.map(([, t]) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>` +
     `${note ? esc(note) + ' ' : ''}${esc(L.foot)} ${C.sources.map((u, i, all) => { const h = x => new URL(x).hostname.replace(/^www\./, ''), n = all.filter(x => h(x) === h(u)); return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h(u) + (n.length > 1 ? ' ' + (n.indexOf(u) + 1) : ''))} ↗</a>`; }).join(' · ')}</details>`;
 }
-let excOpen = false, excOpenCH = false, excOpenIT = false, excOpenES = false, listOpenES = false, listOpenPT = false, listOpenDK = false, excOpenPL = false, listOpenPL = false, excOpenCZ = false, listOpenCZ = false, listOpenSE = false, listOpenNO = false, listOpenGB = false, listOpenLT = false, listOpenLV = false, listOpenEE = false, listOpenFI = false, excOpenSK = false, listOpenSK = false, excOpenSI = false, listOpenSI = false;
+let excOpen = false, excOpenCH = false, excOpenIT = false, excOpenES = false, listOpenES = false, listOpenPT = false, listOpenDK = false, excOpenPL = false, listOpenPL = false, excOpenCZ = false, listOpenCZ = false, listOpenSE = false, listOpenNO = false, listOpenGB = false, listOpenLT = false, listOpenLV = false, listOpenEE = false, listOpenFI = false, excOpenSK = false, listOpenSK = false, excOpenSI = false, listOpenSI = false, excOpenHU = false, listOpenHU = false;
 function showBan(){
   const el = document.getElementById('ban');
   const day = iso => new Date(iso).toLocaleString(T.locale, {...tz, weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
@@ -506,14 +508,30 @@ function showBan(){
         `<details class="exc" data-c="SIL"${listOpenSI ? ' open' : ''}><summary>${esc(X.sum)}</summary><ul>${X.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` + [a('https://www.darsgo.si/', 'darsgo.si'), a('https://pisrs.si/pregledPredpisa?id=ZAKO5793', 'ZPrCP'), a('https://promet.si/en/preparations-for-winter-conditions-', 'promet.si')].join(' · ') + '</details>';
     }
   }
+  // Hongarije: zon- en feestdagen, en zaterdag in juli en augustus; in de winter niet voor internationaal vervoer met Euro 6 (p.w)
+  const huB = SRC.HU.d && SRC.HU.d.ban;
+  let huExc = '';
+  if (huB && T.hu && T.pl && T.lu && (cc === 'all' || cc === 'HU')) {
+    const B = T.lu.ban, X = T.hu, a = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${esc(txt)} ↗</a>`;
+    const kind = p => { const k = [p.k === 'hol' ? B.hol : p.k === 'sat' ? X.sat : '', p.w ? X.win : ''].filter(Boolean).join('; '); return k ? ' (' + k + ')' : ''; };
+    const parts = (huB.now || []).map(p => `<strong>${esc(B.now(day(p.en)))}</strong>${esc(kind(p))}`);
+    for (const p of huB.next || []) parts.push(esc(B.next(day(p.st), day(p.en)) + kind(p)));
+    lines.push(`<b>${esc(X.title)}</b> ${parts.join(' · ')}`);
+    on = on || !!(huB.now && huB.now.length);
+    if (cc === 'HU') {
+      lines.push(esc(X.scope), `<b>${esc(T.pl.tollT)}</b> ${esc(X.toll)}`);
+      huExc = `<details class="exc" data-c="HU"${excOpenHU ? ' open' : ''}><summary>${esc(T.lu.exc.sum)}</summary><ul>${X.exc.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` + a('https://njt.jog.gov.hu/jogszabaly/2008-190-20-22', '190/2008. Korm. rendelet') + '</details>' +
+        `<details class="exc" data-c="HUL"${listOpenHU ? ' open' : ''}><summary>${esc(X.sum)}</summary><ul>${X.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` + [a('https://hu-go.hu/', 'hu-go.hu'), a('https://njt.jog.gov.hu/jogszabaly/1975-1-20-24', 'KRESZ'), a('https://www.budapestkozut.hu/teherforgalom/korlatozott-ovezetek/mik-a-korlatozott-ovezetek/', 'budapestkozut.hu'), a('https://bireg.gov.hu/info/en/index.html', 'bireg.gov.hu')].join(' · ') + '</details>';
+    }
+  }
   // Tol in de landen zonder eigen blok met tol hierboven (T.tol; vaste tekst zonder prijzen, ook in tol.json voor andere apps)
   const TOL = {NL:['https://www.vrachtwagenheffing.nl/', 'vrachtwagenheffing.nl'], DE:['https://www.toll-collect.de/', 'toll-collect.de'], BE:['https://www.viapass.be/', 'viapass.be'], FR:['https://www.autoroutes.fr/', 'autoroutes.fr'], AT:['https://www.go-maut.at/', 'go-maut.at'], LU:['https://www.eurovignettes.eu/', 'eurovignettes.eu'], CH:['https://www.bazg.admin.ch/de/schwerverkehrsabgabe-lsva', 'bazg.admin.ch'], IT:['https://www.autostrade.it/', 'autostrade.it'], ES:['https://www.transportes.gob.es/', 'transportes.gob.es'], PT:['https://www.portugaltolls.com/', 'portugaltolls.com']};
   const tolCC = cc === 'WAL' ? 'BE' : cc;
   if (T.tol && T.pl && TOL[tolCC]) lines.push(`<b>${esc(T.pl.tollT)}</b> ${esc(T.tol[tolCC])} <a href="${TOL[tolCC][0]}" target="_blank" rel="noopener">${esc(TOL[tolCC][1])} ↗</a>`);
   const speed = speedTable();
   if (!lines.length && !speed) { el.hidden = true; return; }
-  el.innerHTML = lines.join('<br>') + speed + luExc + chExc + itExc + esExc + ptExc + dkExc + plExc + czExc + seExc + noExc + gbExc + ltExc + lvExc + eeExc + fiExc + skExc + siExc;
-  for (const d of el.querySelectorAll('details.exc')) d.addEventListener('toggle', () => { if (d.dataset.c === 'SPD') speedOpen = d.open; else if (d.dataset.c === 'CH') excOpenCH = d.open; else if (d.dataset.c === 'IT') excOpenIT = d.open; else if (d.dataset.c === 'ES') excOpenES = d.open; else if (d.dataset.c === 'ESL') listOpenES = d.open; else if (d.dataset.c === 'PT') listOpenPT = d.open; else if (d.dataset.c === 'DK') listOpenDK = d.open; else if (d.dataset.c === 'PL') excOpenPL = d.open; else if (d.dataset.c === 'PLL') listOpenPL = d.open; else if (d.dataset.c === 'CZ') excOpenCZ = d.open; else if (d.dataset.c === 'CZL') listOpenCZ = d.open; else if (d.dataset.c === 'SE') listOpenSE = d.open; else if (d.dataset.c === 'NO') listOpenNO = d.open; else if (d.dataset.c === 'GB') listOpenGB = d.open; else if (d.dataset.c === 'LT') listOpenLT = d.open; else if (d.dataset.c === 'LV') listOpenLV = d.open; else if (d.dataset.c === 'EE') listOpenEE = d.open; else if (d.dataset.c === 'FI') listOpenFI = d.open; else if (d.dataset.c === 'SK') excOpenSK = d.open; else if (d.dataset.c === 'SKL') listOpenSK = d.open; else if (d.dataset.c === 'SI') excOpenSI = d.open; else if (d.dataset.c === 'SIL') listOpenSI = d.open; else excOpen = d.open; });
+  el.innerHTML = lines.join('<br>') + speed + luExc + chExc + itExc + esExc + ptExc + dkExc + plExc + czExc + seExc + noExc + gbExc + ltExc + lvExc + eeExc + fiExc + skExc + siExc + huExc;
+  for (const d of el.querySelectorAll('details.exc')) d.addEventListener('toggle', () => { if (d.dataset.c === 'SPD') speedOpen = d.open; else if (d.dataset.c === 'CH') excOpenCH = d.open; else if (d.dataset.c === 'IT') excOpenIT = d.open; else if (d.dataset.c === 'ES') excOpenES = d.open; else if (d.dataset.c === 'ESL') listOpenES = d.open; else if (d.dataset.c === 'PT') listOpenPT = d.open; else if (d.dataset.c === 'DK') listOpenDK = d.open; else if (d.dataset.c === 'PL') excOpenPL = d.open; else if (d.dataset.c === 'PLL') listOpenPL = d.open; else if (d.dataset.c === 'CZ') excOpenCZ = d.open; else if (d.dataset.c === 'CZL') listOpenCZ = d.open; else if (d.dataset.c === 'SE') listOpenSE = d.open; else if (d.dataset.c === 'NO') listOpenNO = d.open; else if (d.dataset.c === 'GB') listOpenGB = d.open; else if (d.dataset.c === 'LT') listOpenLT = d.open; else if (d.dataset.c === 'LV') listOpenLV = d.open; else if (d.dataset.c === 'EE') listOpenEE = d.open; else if (d.dataset.c === 'FI') listOpenFI = d.open; else if (d.dataset.c === 'SK') excOpenSK = d.open; else if (d.dataset.c === 'SKL') listOpenSK = d.open; else if (d.dataset.c === 'SI') excOpenSI = d.open; else if (d.dataset.c === 'SIL') listOpenSI = d.open; else if (d.dataset.c === 'HU') excOpenHU = d.open; else if (d.dataset.c === 'HUL') listOpenHU = d.open; else excOpen = d.open; });
   el.classList.toggle('on', on);
   el.hidden = false;
 }
@@ -544,7 +562,7 @@ function render(){
   // vrachtwagenparkings (Wallonië, Frankrijk) op de kaart bij het tabblad Vrachtwagen
   if (tab === 'lorry') for (const pk of (D.parkings || []).concat(extraParks)) if (cc === 'all' || cc === pk.cc) addParking(pk);
   showBan();
-  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(tab !== 'lorry' && cc === 'WAL' ? T.noLiveWAL : tab !== 'lorry' && cc === 'AT' && SRC.AT.d && SRC.AT.d.static ? T.at.noLive : tab !== 'lorry' && cc === 'CH' && SRC.CH.d && SRC.CH.d.static ? T.ch.noLive : tab !== 'lorry' && cc === 'IT' && SRC.IT.d && SRC.IT.d.static ? T.it.noLive : tab !== 'lorry' && cc === 'ES' && SRC.ES.d && SRC.ES.d.static ? T.es.noLive : tab !== 'lorry' && cc === 'PT' ? T.pt.noLive : tab !== 'lorry' && cc === 'CZ' ? T.cz.noLive : tab !== 'lorry' && cc === 'SK' ? T.sk.noLive : tab !== 'lorry' && cc === 'SI' ? T.si.noLive : tab !== 'lorry' && cc === 'DK' && SRC.DK.d && SRC.DK.d.static ? T.dk.noLive : tab !== 'lorry' && cc === 'SE' && SRC.SE.d && SRC.SE.d.static ? T.se.noLive : tab !== 'lorry' && cc === 'GB' && SRC.GB.d && SRC.GB.d.static ? T.gb.noLive : T.empty)}</p>`;
+  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(tab !== 'lorry' && cc === 'WAL' ? T.noLiveWAL : tab !== 'lorry' && cc === 'AT' && SRC.AT.d && SRC.AT.d.static ? T.at.noLive : tab !== 'lorry' && cc === 'CH' && SRC.CH.d && SRC.CH.d.static ? T.ch.noLive : tab !== 'lorry' && cc === 'IT' && SRC.IT.d && SRC.IT.d.static ? T.it.noLive : tab !== 'lorry' && cc === 'ES' && SRC.ES.d && SRC.ES.d.static ? T.es.noLive : tab !== 'lorry' && cc === 'PT' ? T.pt.noLive : tab !== 'lorry' && cc === 'CZ' ? T.cz.noLive : tab !== 'lorry' && cc === 'SK' ? T.sk.noLive : tab !== 'lorry' && cc === 'SI' ? T.si.noLive : tab !== 'lorry' && cc === 'HU' ? T.hu.noLive : tab !== 'lorry' && cc === 'DK' && SRC.DK.d && SRC.DK.d.static ? T.dk.noLive : tab !== 'lorry' && cc === 'SE' && SRC.SE.d && SRC.SE.d.static ? T.se.noLive : tab !== 'lorry' && cc === 'GB' && SRC.GB.d && SRC.GB.d.static ? T.gb.noLive : T.empty)}</p>`;
   const s = document.getElementById('sum');
   if (tab === 'files') s.textContent = items.length && items.every(f => f.nd) ? T.newest : T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
   else s.textContent = T.newest;
@@ -672,6 +690,7 @@ function showSources(){
     ['FI', `${esc(T.cc.FI)}: Source: ${a('https://www.digitraffic.fi/en/', 'Fintraffic / digitraffic.fi')}, license ${a('https://creativecommons.org/licenses/by/4.0/', 'CC 4.0 BY')} · ${a('https://www.finlex.fi/fi/lainsaadanto/2018/729', 'Tieliikennelaki 729/2018')} (Finlex) · ${a('https://hel.fi/en/business-and-work/apply-for-permits-and-facilities/special-heavy-traffic-permit-for-helsinki-city-centre', 'hel.fi')} · ${a('https://tulli.fi/en/-/border-crossing-points-on-the-eastern-border-to-remain-closed-until-further-notice', 'tulli.fi')} · ${a('https://dhl-freight-connections.com/en/business/truck-driving-bans-easter-2026/', 'DHL Freight')} · ${a('https://www.freightlink.co.uk/knowledge/country-guides/finland', 'Freightlink')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['SK', `${esc(T.cc.SK)}: ${a('https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/8/', 'Zákon č. 8/2009 Z. z.')}, ${a('https://www.epi.sk/zz/2026-131/znenie-20260901', 'Zákon č. 131/2026 Z. z.')} · ${a('https://www.emyto.sk/en/changes-1-january-2027', 'emyto.sk')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['SI', `${esc(T.cc.SI)}: ${a('https://promet.si/en/general-limitations', 'promet.si')} · ${a('https://tax-fin-lex.si/dokument/podrobnosti/391503ad-886a-4f27-8119-3f0daca48afa', 'Odredba o omejitvi prometa')} · ${a('https://pisrs.si/pregledPredpisa?id=ZAKO5793', 'ZPrCP (PISRS)')} · ${a('https://www.darsgo.si/', 'DarsGo')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
+    ['HU', `${esc(T.cc.HU)}: ${a('https://njt.jog.gov.hu/jogszabaly/2008-190-20-22', '190/2008. (VII. 29.) Korm. rendelet')}, ${a('https://njt.jog.gov.hu/jogszabaly/1975-1-20-24', 'KRESZ')}, ${a('https://njt.hu/jogszabaly/2013-67-00-00', '2013. évi LXVII. törvény')} (Nemzeti Jogszabálytár) · ${a('https://hu-go.hu/', 'HU-GO')} · ${a('https://bireg.gov.hu/info/en/index.html', 'BIREG')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['BE', `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`],
     ['', `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`]
   ].filter(([c]) => !c || inSel(c)).map(([, x]) => `<li>${x}</li>`).join('');
@@ -714,6 +733,7 @@ function applyLang(){
   document.getElementById('note-fi').textContent = T.noteFI || '';
   document.getElementById('note-sk').textContent = T.noteSK || '';
   document.getElementById('note-si').textContent = T.noteSI || '';
+  document.getElementById('note-hu').textContent = T.noteHU || '';
   document.getElementById('note').textContent = T.note;
   document.getElementById('how').textContent = T.how;
   document.getElementById('how-list').innerHTML = T.howList.map(x => `<li>${x}</li>`).join('');
