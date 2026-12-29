@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-29b', d: '2026-12-29',
+  nl: 'Slovenië erbij: het rijverbod voor vrachtwagens, de tol (DarsGo), de maximumsnelheid, het inhaalverbod, winterregels en 11 vrachtwagenparkings. Live files zijn er nog niet.',
+  en: 'Slovenia added: the truck driving ban, toll (DarsGo), speed limits, the overtaking ban, winter rules and 11 truck parking areas. No live traffic jams yet.',
+  de: 'Slowenien neu dabei: das Lkw-Fahrverbot, die Maut (DarsGo), die Höchstgeschwindigkeit, das Überholverbot, Winterregeln und 11 Lkw-Parkplätze. Live-Staus gibt es noch nicht.',
+  pl: 'Dodano Słowenię: zakaz ruchu ciężarówek, opłaty (DarsGo), dopuszczalną prędkość, zakaz wyprzedzania, przepisy zimowe i 11 parkingów dla ciężarówek. Korków na żywo jeszcze nie ma.',
+  fr: 'Slovénie ajoutée : l’interdiction de circuler pour PL, le péage (DarsGo), les vitesses maximales, l’interdiction de dépasser, les règles d’hiver et 11 parkings PL. Pas encore de bouchons en direct.',
+  lt: 'Pridėta Slovėnija: draudimas sunkvežimiams, kelių mokestis (DarsGo), leistinas greitis, draudimas lenkti, žiemos taisyklės ir 11 sunkvežimių aikštelių. Tiesioginių spūsčių dar nėra.',
+  lv: 'Pievienota Slovēnija: kravas auto braukšanas aizliegums, ceļa maksa (DarsGo), maksimālais ātrums, apdzīšanas aizliegums, ziemas noteikumi un 11 kravas auto stāvvietas. Tiešraides sastrēgumu vēl nav.',
+  et: 'Lisatud Sloveenia: veokite sõidukeeld, teemaks (DarsGo), suurim lubatud kiirus, möödasõidukeeld, talvereeglid ja 11 veokiparklat. Reaalajas ummikuid veel pole.',
+  cs: 'Přibylo Slovinsko: zákaz jízdy kamionů, mýto (DarsGo), nejvyšší rychlost, zákaz předjíždění, zimní pravidla a 11 parkovišť pro kamiony. Živé kolony zatím nejsou.',
+  hu: 'Új ország: Szlovénia. Kamionstop, útdíj (DarsGo), megengedett sebesség, előzési tilalom, téli szabályok és 11 kamionparkoló. Élő dugók még nincsenek.',
+  ro: 'Slovenia adăugată: interdicția pentru camioane, taxa (DarsGo), viteza maximă, interdicția de depășire, regulile de iarnă și 11 parcări pentru camioane. Încă nu există ambuteiaje în timp real.',
+  bg: 'Добавена е Словения: забраната за камиони, пътната такса (DarsGo), максималната скорост, забраната за изпреварване, зимните правила и 11 паркинга за камиони. Все още няма задръствания в реално време.' },
 { id: '2026-12-29a', d: '2026-12-29',
   nl: 'Bij elk land staat nu de maximumsnelheid voor vrachtwagens boven 3,5 t: op de snelweg, op autowegen, buiten en binnen de bebouwde kom. Kies een land om de tabel te zien.',
   en: 'Every country now shows the speed limits for trucks above 3.5 t: on motorways, on expressways, outside and inside built-up areas. Choose a country to see the table.',

@@ -1168,6 +1168,71 @@
    "sources": [
     "https://www.emyto.sk/en/changes-1-january-2027"
    ]
+  },
+  "SI": {
+   "name": {
+    "nl": "Slovenië",
+    "en": "Slovenia",
+    "de": "Slowenien",
+    "pl": "Słowenia",
+    "fr": "Slovénie",
+    "lt": "Slovėnija",
+    "lv": "Slovēnija",
+    "et": "Sloveenia",
+    "cs": "Slovinsko",
+    "hu": "Szlovénia",
+    "ro": "Slovenia",
+    "bg": "Словения"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "DarsGo",
+     "system": "per_km",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    },
+    {
+     "name": "Predor Karavanke",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": [
+      "A2"
+     ],
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "tol per kilometer boven 3,5 t, op alle snelwegen (A) en autowegen (H). Een DarsGo-kastje is verplicht: regel het vóór je de snelweg op gaat, via darsgo.si of een DarsGo-servicepunt. Een Europees tolkastje (EETS) mag ook, als je aanbieder Slovenië ondersteunt. Zet het aantal assen goed. Voor de Karawankentunnel (A2) betaal je apart. Een schonere CO2-klasse moet je zelf aanvragen.",
+    "en": "toll per kilometre above 3.5 t, on all motorways (A) and expressways (H). A DarsGo unit is mandatory: arrange it before you enter the motorway, at darsgo.si or a DarsGo service point. A European toll unit (EETS) is also accepted, if your provider covers Slovenia. Set the number of axles correctly. The Karavanke tunnel (A2) is charged separately. You have to apply for a cleaner CO2 class yourself.",
+    "de": "Maut pro Kilometer über 3,5 t, auf allen Autobahnen (A) und Schnellstraßen (H). Ein DarsGo-Gerät ist Pflicht: vor der Auffahrt besorgen, über darsgo.si oder an einer DarsGo-Servicestelle. Ein europäisches Mautgerät (EETS) geht auch, wenn Ihr Anbieter Slowenien abdeckt. Die Achszahl richtig einstellen. Der Karawankentunnel (A2) kostet extra. Eine sauberere CO2-Klasse müssen Sie selbst beantragen.",
+    "pl": "opłata za kilometr powyżej 3,5 t, na wszystkich autostradach (A) i drogach ekspresowych (H). Urządzenie DarsGo jest obowiązkowe: załatw je przed wjazdem na autostradę, na darsgo.si lub w punkcie DarsGo. Można też używać europejskiego urządzenia (EETS), jeśli Twój dostawca obsługuje Słowenię. Ustaw właściwą liczbę osi. Za tunel Karawanki (A2) płaci się osobno. O czystszą klasę CO2 trzeba wystąpić samemu.",
+    "fr": "péage au kilomètre au-dessus de 3,5 t, sur toutes les autoroutes (A) et voies rapides (H). Un boîtier DarsGo est obligatoire : procurez-vous-le avant d’entrer sur l’autoroute, sur darsgo.si ou dans un point DarsGo. Un boîtier européen (EETS) est aussi accepté si votre prestataire couvre la Slovénie. Réglez bien le nombre d’essieux. Le tunnel des Karavanke (A2) se paie à part. Une classe CO2 plus propre doit être demandée par vous-même.",
+    "lt": "mokestis už kilometrą virš 3,5 t visose automagistralėse (A) ir greitkeliuose (H). DarsGo įrenginys privalomas: įsigykite jį prieš įvažiuodami į automagistralę, darsgo.si arba DarsGo aptarnavimo vietoje. Tinka ir europinis įrenginys (EETS), jei jūsų teikėjas aptarnauja Slovėniją. Teisingai nustatykite ašių skaičių. Už Karavankų tunelį (A2) mokama atskirai. Dėl švaresnės CO2 klasės turite kreiptis patys.",
+    "lv": "maksa par kilometru virs 3,5 t uz visām automaģistrālēm (A) un ātrgaitas ceļiem (H). DarsGo iekārta ir obligāta: iegādājieties to pirms uzbraukšanas uz automaģistrāles, vietnē darsgo.si vai DarsGo apkalpošanas punktā. Der arī Eiropas iekārta (EETS), ja jūsu pakalpojuma sniedzējs aptver Slovēniju. Pareizi iestatiet asu skaitu. Par Karavanku tuneli (A2) jāmaksā atsevišķi. Tīrāka CO2 klase jāpiesaka pašam.",
+    "et": "kilomeetripõhine teemaks üle 3,5 t kõigil kiirteedel (A) ja kiirmaanteedel (H). DarsGo seade on kohustuslik: hangi see enne kiirteele sõitmist lehelt darsgo.si või DarsGo teeninduspunktist. Sobib ka Euroopa seade (EETS), kui sinu teenusepakkuja katab Sloveeniat. Sea telgede arv õigesti. Karavanke tunneli (A2) eest makstakse eraldi. Puhtamat CO2-klassi pead ise taotlema.",
+    "cs": "mýto za kilometr nad 3,5 t na všech dálnicích (A) a rychlostních silnicích (H). Jednotka DarsGo je povinná: pořiďte si ji před vjezdem na dálnici, na darsgo.si nebo na servisním místě DarsGo. Lze použít i evropskou jednotku (EETS), pokud váš poskytovatel Slovinsko pokrývá. Nastavte správný počet náprav. Tunel Karavanky (A2) se platí zvlášť. O čistší třídu CO2 si musíte požádat sami.",
+    "hu": "kilométeralapú útdíj 3,5 t felett minden autópályán (A) és gyorsforgalmi úton (H). A DarsGo egység kötelező: szerezze be, mielőtt felhajt az autópályára, a darsgo.si oldalon vagy egy DarsGo ügyfélponton. Európai egység (EETS) is jó, ha a szolgáltatója lefedi Szlovéniát. Állítsa be helyesen a tengelyszámot. A Karavanka-alagútért (A2) külön kell fizetni. A tisztább CO2-osztályt önnek kell kérnie.",
+    "ro": "taxă pe kilometru peste 3,5 t, pe toate autostrăzile (A) și drumurile expres (H). Dispozitivul DarsGo este obligatoriu: ia-l înainte de a intra pe autostradă, pe darsgo.si sau la un punct DarsGo. Este acceptat și un dispozitiv european (EETS), dacă furnizorul tău acoperă Slovenia. Setează corect numărul de axe. Tunelul Karavanke (A2) se plătește separat. O clasă CO2 mai curată trebuie cerută de tine.",
+    "bg": "такса на километър над 3,5 т по всички автомагистрали (A) и скоростни пътища (H). Устройството DarsGo е задължително: вземете го, преди да влезете на магистралата, от darsgo.si или в пункт на DarsGo. Може и европейско устройство (EETS), ако доставчикът ви покрива Словения. Настройте правилно броя на осите. Тунелът Караванке (A2) се плаща отделно. За по-чист клас CO2 трябва сами да подадете заявление."
+   },
+   "official_site": "https://www.darsgo.si/",
+   "sources": [
+    "https://www.gov.si/en/topics/tolls/",
+    "https://tax-fin-lex.si/Dokument/Podrobnosti/3e2e1614-9fef-4622-802a-185dfd132794",
+    "https://www.wko.at/transport/lkw-maut-slowenien"
+   ]
   }
  }
 }

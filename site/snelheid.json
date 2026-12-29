@@ -1906,6 +1906,87 @@
    "sources": [
     "https://static.slov-lex.sk/pdf/SK/ZZ/2009/8/ZZ_2009_8_20260101.pdf"
    ]
+  },
+  "SI": {
+   "name": {
+    "nl": "Slovenië",
+    "en": "Slovenia",
+    "de": "Slowenien",
+    "pl": "Słowenia",
+    "fr": "Slovénie",
+    "lt": "Slovėnija",
+    "lv": "Slovēnija",
+    "et": "Sloveenia",
+    "cs": "Slovinsko",
+    "hu": "Szlovénia",
+    "ro": "Slovenia",
+    "bg": "Словения"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 80,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Zonder aanhanger 90 km/u op snelwegen en autowegen, maar alleen als dat in de voertuigpapieren staat. Met sneeuwkettingen of bij minder dan 50 m zicht hoogstens 50 km/u.",
+    "en": "Without a trailer 90 km/h on motorways and expressways, but only if the vehicle papers say so. With snow chains or visibility below 50 m at most 50 km/h.",
+    "de": "Ohne Anhänger 90 km/h auf Autobahnen und Schnellstraßen, aber nur, wenn das in den Fahrzeugpapieren steht. Mit Schneeketten oder bei weniger als 50 m Sicht höchstens 50 km/h.",
+    "pl": "Bez przyczepy 90 km/h na autostradach i drogach ekspresowych, ale tylko jeśli jest to wpisane w dokumentach pojazdu. Z łańcuchami lub przy widoczności poniżej 50 m najwyżej 50 km/h.",
+    "fr": "Sans remorque, 90 km/h sur autoroutes et voies rapides, mais seulement si les papiers du véhicule l’indiquent. Avec des chaînes ou une visibilité de moins de 50 m, 50 km/h au maximum.",
+    "lt": "Be priekabos automagistralėse ir greitkeliuose 90 km/h, bet tik jei tai įrašyta transporto priemonės dokumentuose. Su sniego grandinėmis arba kai matomumas mažesnis nei 50 m – ne daugiau kaip 50 km/h.",
+    "lv": "Bez piekabes uz automaģistrālēm un ātrgaitas ceļiem 90 km/h, bet tikai, ja tas ierakstīts transportlīdzekļa dokumentos. Ar sniega ķēdēm vai redzamībā zem 50 m ne vairāk kā 50 km/h.",
+    "et": "Ilma haagiseta kiirteel ja kiirmaanteel 90 km/h, kuid ainult siis, kui see on sõiduki dokumentides kirjas. Lumekettidega või alla 50 m nähtavuse korral kuni 50 km/h.",
+    "cs": "Bez přívěsu 90 km/h na dálnicích a rychlostních silnicích, ale jen pokud je to zapsáno v dokladech vozidla. Se sněhovými řetězy nebo při viditelnosti pod 50 m nejvýše 50 km/h.",
+    "hu": "Pótkocsi nélkül autópályán és gyorsforgalmi úton 90 km/h, de csak ha ez szerepel a jármű okmányaiban. Hólánccal vagy 50 m alatti látótávolságnál legfeljebb 50 km/h.",
+    "ro": "Fără remorcă 90 km/h pe autostrăzi și drumuri expres, dar numai dacă scrie în actele vehiculului. Cu lanțuri sau la vizibilitate sub 50 m cel mult 50 km/h.",
+    "bg": "Без ремарке 90 km/h по автомагистрали и скоростни пътища, но само ако това е вписано в документите на превозното средство. С вериги или при видимост под 50 м най-много 50 km/h."
+   },
+   "sources": [
+    "https://pisrs.si/pregledPredpisa?id=ZAKO5793"
+   ]
   }
  }
 }

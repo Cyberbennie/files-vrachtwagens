@@ -70,5 +70,7 @@ const LANDEN = {
   FI: { src: ["https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/finland/index_en.htm", "https://data.finlex.fi/api/media/statute/49525/mainPdf/main.pdf"], rows: [rij(3.5, null, ALLE, [80, 80, 80, 50])] },
   // Zákon 8/2009 § 16
   SK: { src: ["https://static.slov-lex.sk/pdf/SK/ZZ/2009/8/ZZ_2009_8_20260101.pdf"], rows: [rij(3.5, null, ALLE, [90, 90, 90, 50])] },
+  // ZPrCP art. 46 t/m 48. Zonder aanhanger 90 op snelweg en autoweg als dat in de voertuigpapieren staat (note)
+  SI: { src: ["https://pisrs.si/pregledPredpisa?id=ZAKO5793"], note: "SI", rows: [rij(3.5, null, SOLO, [80, 80, 80, 50]), rij(3.5, null, COMBI, [80, 80, 70, 50])] },
 };
 module.exports = { LANDEN, CHECKED };

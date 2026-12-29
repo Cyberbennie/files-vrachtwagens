@@ -66,5 +66,8 @@ const LANDEN = {
   FI: { site: null, src: [], rules: [] },
   SK: { site: "https://www.emyto.sk/", src: ["https://www.emyto.sk/en/changes-1-january-2027"],
     rules: [rule("per_km", "main_roads", over(3.5), "required", { name: "e-myto" })] },
+  // Karawankentunnel (A2): aparte tol, zie tekst
+  SI: { site: "https://www.darsgo.si/", src: ["https://www.gov.si/en/topics/tolls/", "https://tax-fin-lex.si/Dokument/Podrobnosti/3e2e1614-9fef-4622-802a-185dfd132794", "https://www.wko.at/transport/lkw-maut-slowenien"],
+    rules: [rule("per_km", "motorways", over(3.5), "required", { name: "DarsGo" }), rule("per_section", "listed_roads", over(3.5), "required", { name: "Predor Karavanke", roads: ["A2"] })] },
 };
 module.exports = { LANDEN, CHECKED };
