@@ -11,7 +11,7 @@ test("elk land op de site staat erin", () => {
   assert.deepStrictEqual(Object.keys(C).sort(), op.sort());
 });
 test("precies één regel per vrachtwagen, dag en regio", () => {
-  for (const cc in C) for (const regio of new Set(C[cc].rules.map(r => r.region))) for (const dag of ["2026-12-29", "2027-03-31", "2027-04-01"])
+  for (const cc in C) for (const regio of new Set(C[cc].rules.map(r => r.region))) for (const dag of ["2026-12-29", "2027-03-31", "2027-04-01", "2027-06-01", "2027-12-31", "2028-01-01"])
     for (const ton of [3.51, 7.5, 7.51, 12, 12.1, 40]) for (const v of ["solo", "semi_trailer", "trailer"])
       assert.strictEqual(zoek(cc, regio, dag, ton, v).length, 1, [cc, regio, dag, ton, v].join(" "));
 });
@@ -24,6 +24,10 @@ test("bekende limieten kloppen", () => {
   assert.deepStrictEqual(v("NL", null, "2026-12-29", 40, "semi_trailer"), [80, 80, 80, 50]);
   assert.deepStrictEqual(v("DE", null, "2026-12-29", 40, "semi_trailer"), [80, 80, 60, 50]);
   assert.deepStrictEqual(v("BE", "flanders", "2026-12-29", 40, "semi_trailer"), [90, 90, 60, 50]);
+  assert.deepStrictEqual(v("BE", "flanders", "2027-12-31", 40, "semi_trailer"), [90, 90, 60, 50]);
+  assert.deepStrictEqual(v("BE", "flanders", "2028-01-01", 40, "semi_trailer"), [90, 90, 70, 50]);
+  assert.deepStrictEqual(v("BE", "brussels", "2028-01-01", 40, "semi_trailer"), [90, 90, 60, 30]);
+  assert.deepStrictEqual(v("BE", "wallonia", "2028-01-01", 40, "semi_trailer"), [90, 90, 60, 50]);
   assert.deepStrictEqual(v("SE", null, "2026-12-29", 40, "semi_trailer"), [80, 80, 80, 50]);
   assert.deepStrictEqual(v("GB", "scotland", "2027-03-31", 40, "semi_trailer"), [60, 50, 40, 30]);
   assert.deepStrictEqual(v("GB", "scotland", "2027-04-01", 40, "semi_trailer"), [60, 60, 50, 30]);

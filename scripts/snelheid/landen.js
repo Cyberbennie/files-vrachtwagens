@@ -9,6 +9,7 @@ const CHECKED = "2026-12-29";
 const ALLE = null, SOLO = ["solo"], COMBI = ["semi_trailer", "trailer"], SOLO_OPL = ["solo", "semi_trailer"], AANH = ["trailer"];
 const rij = (min, max, vehicles, v, x = {}) => ({ min, max, vehicles, v, region: x.region || null, from: x.from || null, until: x.until || null });
 
+const WEGCODE_BE = "2028-01-01", dagVoor = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
 const uk = (region, urban, zwaar) => [rij(3.5, 7.5, SOLO, [70, 60, 50, urban], { region }), rij(3.5, 7.5, COMBI, [60, 60, 50, urban], { region }), ...zwaar];
 
 const LANDEN = {
@@ -17,10 +18,14 @@ const LANDEN = {
   // StVO § 3 lid 3 en § 18 lid 5
   DE: { src: ["https://www.gesetze-im-internet.de/stvo_2013/__3.html", "https://www.gesetze-im-internet.de/stvo_2013/__18.html"], note: "DE",
     rows: [rij(3.5, 7.5, SOLO, [80, 80, 80, 50]), rij(3.5, 7.5, COMBI, [80, 80, 60, 50]), rij(7.5, null, ALLE, [80, 80, 60, 50])] },
-  // KB 1-12-1975 art. 11. Nieuwe wegcodes per gewest: gepland voor 1 januari 2028 (in Vlaanderen vervalt dan de 60 boven 7,5 t)
-  BE: { src: ["https://www.codedelaroute.be/fr/reglementation/1975120109~hra8v386pu", "https://www.codedelaroute.be/fr/download/drpqtvbz1c"],
+  // KB 1-12-1975 art. 11. Nieuwe wegcodes per gewest vanaf 1 januari 2028 (WEGCODE_BE; eerst 1 september 2026, daarna 1 juni 2027). Voor vrachtwagens verandert dan alleen Vlaanderen:
+  // geen aparte 60 meer boven 7,5 t, dus 70 (Vlaams verkeersreglement art. 8 en 12). Brussel (art. 7 en 8) en Wallonië (art. 6 en 7) houden dezelfde limieten.
+  // Uitstel: wegcode.be, 9 december 2026. In de besluiten zelf staat nog 1 juni 2027; schuift de datum weer, pas dan WEGCODE_BE aan.
+  BE: { src: ["https://www.codedelaroute.be/fr/reglementation/1975120109~hra8v386pu", "https://www.codedelaroute.be/fr/download/drpqtvbz1c", "https://codex.vlaanderen.be/PrintDocument.ashx?id=1040219", "https://www.wegcode.be/nl/nieuws/inwerkingtreding-code-van-de-openbare-weg-uitgesteld-naar-1-januari-2028~rwhv37f9tm"],
     rows: [["flanders", 70, 50], ["brussels", 70, 30], ["wallonia", 90, 50]].flatMap(([region, licht, kom]) =>
-      [rij(3.5, 7.5, ALLE, [90, 90, licht, kom], { region }), rij(7.5, null, ALLE, [90, 90, 60, kom], { region })]) },
+      [rij(3.5, 7.5, ALLE, [90, 90, licht, kom], { region }), ...(region === "flanders"
+        ? [rij(7.5, null, ALLE, [90, 90, 60, kom], { region, until: dagVoor(WEGCODE_BE) }), rij(7.5, null, ALLE, [90, 90, 70, kom], { region, from: WEGCODE_BE })]
+        : [rij(7.5, null, ALLE, [90, 90, 60, kom], { region })])]) },
   // Code de la route R413-8
   FR: { src: ["https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r413-8-du-code-de-la-route.pdf"], note: "FR",
     rows: [rij(3.5, 12, ALLE, [90, 90, 80, 50]), rij(12, null, SOLO, [90, 80, 80, 50]), rij(12, null, COMBI, [90, 80, 60, 50])] },

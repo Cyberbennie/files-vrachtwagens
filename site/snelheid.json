@@ -507,7 +507,7 @@
      "up_to_t": null,
      "vehicles": null,
      "valid_from": null,
-     "valid_until": null,
+     "valid_until": "2027-12-31",
      "limits": {
       "motorway": 90,
       "expressway": 90,
@@ -518,6 +518,26 @@
       "motorway": 90,
       "expressway": 90,
       "rural": 60,
+      "urban": 50
+     }
+    },
+    {
+     "region": "flanders",
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": "2028-01-01",
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 70,
       "urban": 50
      }
     },
@@ -605,7 +625,9 @@
    "note": null,
    "sources": [
     "https://www.codedelaroute.be/fr/reglementation/1975120109~hra8v386pu",
-    "https://www.codedelaroute.be/fr/download/drpqtvbz1c"
+    "https://www.codedelaroute.be/fr/download/drpqtvbz1c",
+    "https://codex.vlaanderen.be/PrintDocument.ashx?id=1040219",
+    "https://www.wegcode.be/nl/nieuws/inwerkingtreding-code-van-de-openbare-weg-uitgesteld-naar-1-januari-2028~rwhv37f9tm"
    ]
   },
   "FR": {
