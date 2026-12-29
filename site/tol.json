@@ -1233,6 +1233,57 @@
     "https://tax-fin-lex.si/Dokument/Podrobnosti/3e2e1614-9fef-4622-802a-185dfd132794",
     "https://www.wko.at/transport/lkw-maut-slowenien"
    ]
+  },
+  "HU": {
+   "name": {
+    "nl": "Hongarije",
+    "en": "Hungary",
+    "de": "Ungarn",
+    "pl": "Węgry",
+    "fr": "Hongrie",
+    "lt": "Vengrija",
+    "lv": "Ungārija",
+    "et": "Ungari",
+    "cs": "Maďarsko",
+    "hu": "Magyarország",
+    "ro": "Ungaria",
+    "bg": "Унгария"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "HU-GO",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "tol per kilometer boven 3,5 t (HU-GO), op snelwegen, autowegen en veel hoofdwegen. Betaal vóór je de tolweg op gaat: met een tolkastje en een HU-GO-account, of met een routeticket voor één rit. Een routeticket geldt 300 minuten vanaf de aankoop en je kunt het niet meer wijzigen. Een Europees tolkastje (EETS) kan ook, als je aanbieder Hongarije ondersteunt. Zet het aantal assen goed.",
+    "en": "toll per kilometre above 3.5 t (HU-GO), on motorways, expressways and many main roads. Pay before you enter the toll road: with a toll unit and a HU-GO account, or with a route ticket for one trip. A route ticket is valid for 300 minutes from purchase and cannot be changed. A European toll unit (EETS) is also possible, if your provider covers Hungary. Set the number of axles correctly.",
+    "de": "Maut pro Kilometer über 3,5 t (HU-GO), auf Autobahnen, Schnellstraßen und vielen Hauptstraßen. Vor der Auffahrt bezahlen: mit Mautgerät und HU-GO-Konto oder mit einem Streckenticket für eine Fahrt. Ein Streckenticket gilt 300 Minuten ab Kauf und kann nicht geändert werden. Ein europäisches Mautgerät (EETS) geht auch, wenn Ihr Anbieter Ungarn abdeckt. Die Achszahl richtig einstellen.",
+    "pl": "opłata za kilometr powyżej 3,5 t (HU-GO), na autostradach, drogach ekspresowych i wielu drogach głównych. Zapłać przed wjazdem na drogę płatną: urządzeniem i kontem HU-GO albo biletem na trasę na jeden przejazd. Bilet jest ważny 300 minut od zakupu i nie można go zmienić. Możliwe jest też urządzenie europejskie (EETS), jeśli dostawca obsługuje Węgry. Ustaw właściwą liczbę osi.",
+    "fr": "péage au kilomètre au-dessus de 3,5 t (HU-GO), sur les autoroutes, les voies rapides et beaucoup de routes principales. Payez avant d’entrer sur la route à péage : avec un boîtier et un compte HU-GO, ou avec un ticket de trajet pour un seul voyage. Le ticket est valable 300 minutes après l’achat et ne peut pas être modifié. Un boîtier européen (EETS) est aussi possible si votre fournisseur couvre la Hongrie. Réglez bien le nombre d’essieux.",
+    "lt": "mokestis už kilometrą virš 3,5 t (HU-GO) automagistralėse, greitkeliuose ir daugelyje pagrindinių kelių. Sumokėkite prieš įvažiuodami į mokamą kelią: su įrenginiu ir HU-GO paskyra arba su maršruto bilietu vienai kelionei. Bilietas galioja 300 minučių nuo pirkimo ir jo pakeisti negalima. Tinka ir europinis įrenginys (EETS), jei jūsų teikėjas aptarnauja Vengriją. Teisingai nustatykite ašių skaičių.",
+    "lv": "maksa par kilometru virs 3,5 t (HU-GO) uz automaģistrālēm, ātrgaitas ceļiem un daudziem galvenajiem ceļiem. Samaksājiet pirms uzbraukšanas uz maksas ceļa: ar iekārtu un HU-GO kontu vai ar maršruta biļeti vienam braucienam. Biļete ir derīga 300 minūtes no pirkuma un to nevar mainīt. Der arī Eiropas iekārta (EETS), ja jūsu pakalpojuma sniedzējs aptver Ungāriju. Pareizi iestatiet asu skaitu.",
+    "et": "kilomeetripõhine tasu üle 3,5 t (HU-GO) kiirteedel, kiirmaanteedel ja paljudel põhimaanteedel. Maksa enne tasulisele teele sõitmist: seadme ja HU-GO kontoga või ühe sõidu marsruudipiletiga. Pilet kehtib 300 minutit ostust ja seda ei saa muuta. Sobib ka Euroopa seade (EETS), kui sinu teenusepakkuja katab Ungarit. Sea telgede arv õigeks.",
+    "cs": "mýto za kilometr nad 3,5 t (HU-GO) na dálnicích, rychlostních silnicích a mnoha hlavních silnicích. Zaplaťte před vjezdem na placenou silnici: palubní jednotkou s účtem HU-GO, nebo trasovou jízdenkou na jednu jízdu. Jízdenka platí 300 minut od nákupu a nelze ji změnit. Možná je i evropská jednotka (EETS), pokud váš poskytovatel pokrývá Maďarsko. Nastavte správný počet náprav.",
+    "hu": "kilométeralapú útdíj 3,5 t felett (HU-GO) autópályákon, autóutakon és sok főúton. Fizessen, mielőtt a díjköteles útra hajt: fedélzeti eszközzel és HU-GO fiókkal, vagy egy útra szóló viszonylati jeggyel. A viszonylati jegy a vásárlástól 300 percig érvényes, és nem módosítható. Európai eszköz (EETS) is használható, ha a szolgáltatója lefedi Magyarországot. Állítsa be helyesen a tengelyszámot.",
+    "ro": "taxă pe kilometru peste 3,5 t (HU-GO), pe autostrăzi, drumuri expres și multe drumuri principale. Plătește înainte de a intra pe drumul cu taxă: cu un dispozitiv și un cont HU-GO sau cu un bilet de rută pentru o singură călătorie. Biletul este valabil 300 de minute de la cumpărare și nu poate fi modificat. Merge și un dispozitiv european (EETS), dacă furnizorul tău acoperă Ungaria. Setează corect numărul de axe.",
+    "bg": "такса на километър над 3,5 т (HU-GO) по автомагистрали, скоростни пътища и много главни пътища. Платете, преди да влезете на платения път: с устройство и профил в HU-GO или с маршрутен билет за едно пътуване. Билетът важи 300 минути от покупката и не може да се променя. Може и европейско устройство (EETS), ако доставчикът ви покрива Унгария. Настройте правилно броя на осите."
+   },
+   "official_site": "https://hu-go.hu/",
+   "sources": [
+    "https://njt.hu/jogszabaly/2013-67-00-00",
+    "https://www.hu-go.hu/?language=eng",
+    "https://www.utdij.hu/e-utdij/hu-go/"
+   ]
   }
  }
 }

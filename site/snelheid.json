@@ -1987,6 +1987,62 @@
    "sources": [
     "https://pisrs.si/pregledPredpisa?id=ZAKO5793"
    ]
+  },
+  "HU": {
+   "name": {
+    "nl": "Hongarije",
+    "en": "Hungary",
+    "de": "Ungarn",
+    "pl": "Węgry",
+    "fr": "Hongrie",
+    "lt": "Vengrija",
+    "lv": "Ungārija",
+    "et": "Ungari",
+    "cs": "Maďarsko",
+    "hu": "Magyarország",
+    "ro": "Ungaria",
+    "bg": "Унгария"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Met sneeuwkettingen hoogstens 50 km/u.",
+    "en": "With snow chains at most 50 km/h.",
+    "de": "Mit Schneeketten höchstens 50 km/h.",
+    "pl": "Z łańcuchami śniegowymi najwyżej 50 km/h.",
+    "fr": "Avec des chaînes, 50 km/h au maximum.",
+    "lt": "Su sniego grandinėmis ne daugiau kaip 50 km/h.",
+    "lv": "Ar sniega ķēdēm ne vairāk kā 50 km/h.",
+    "et": "Lumekettidega kuni 50 km/h.",
+    "cs": "Se sněhovými řetězy nejvýše 50 km/h.",
+    "hu": "Hólánccal legfeljebb 50 km/h.",
+    "ro": "Cu lanțuri cel mult 50 km/h.",
+    "bg": "С вериги най-много 50 km/h."
+   },
+   "sources": [
+    "https://njt.jog.gov.hu/jogszabaly/1975-1-20-24"
+   ]
   }
  }
 }

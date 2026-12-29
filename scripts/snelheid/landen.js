@@ -72,5 +72,7 @@ const LANDEN = {
   SK: { src: ["https://static.slov-lex.sk/pdf/SK/ZZ/2009/8/ZZ_2009_8_20260101.pdf"], rows: [rij(3.5, null, ALLE, [90, 90, 90, 50])] },
   // ZPrCP art. 46 t/m 48. Zonder aanhanger 90 op snelweg en autoweg als dat in de voertuigpapieren staat (note)
   SI: { src: ["https://pisrs.si/pregledPredpisa?id=ZAKO5793"], note: "SI", rows: [rij(3.5, null, SOLO, [80, 80, 80, 50]), rij(3.5, null, COMBI, [80, 80, 70, 50])] },
+  // KRESZ (1/1975) 26. § (1) b): autópálya 80, andere wegen buiten de bebouwde kom 70 (ook autóút). Het plan voor een nieuwe KRESZ met hogere limieten was op 29-12-2026 nog niet aangenomen
+  HU: { src: ["https://njt.jog.gov.hu/jogszabaly/1975-1-20-24"], note: "HU", rows: [rij(3.5, null, ALLE, [80, 70, 70, 50])] },
 };
 module.exports = { LANDEN, CHECKED };

@@ -69,5 +69,8 @@ const LANDEN = {
   // Karawankentunnel (A2): aparte tol, zie tekst
   SI: { site: "https://www.darsgo.si/", src: ["https://www.gov.si/en/topics/tolls/", "https://tax-fin-lex.si/Dokument/Podrobnosti/3e2e1614-9fef-4622-802a-185dfd132794", "https://www.wko.at/transport/lkw-maut-slowenien"],
     rules: [rule("per_km", "motorways", over(3.5), "required", { name: "DarsGo" }), rule("per_section", "listed_roads", over(3.5), "required", { name: "Predor Karavanke", roads: ["A2"] })] },
+  // Wet LXVII van 2013: 3. § en 6. § (betalen vooraf, met kastje of routeticket)
+  HU: { site: "https://hu-go.hu/", src: ["https://njt.hu/jogszabaly/2013-67-00-00", "https://www.hu-go.hu/?language=eng", "https://www.utdij.hu/e-utdij/hu-go/"],
+    rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "HU-GO" })] },
 };
 module.exports = { LANDEN, CHECKED };
