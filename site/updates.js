@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-29a', d: '2026-12-29',
+  nl: 'Bij elk land staat nu de maximumsnelheid voor vrachtwagens boven 3,5 t: op de snelweg, op autowegen, buiten en binnen de bebouwde kom. Kies een land om de tabel te zien.',
+  en: 'Every country now shows the speed limits for trucks above 3.5 t: on motorways, on expressways, outside and inside built-up areas. Choose a country to see the table.',
+  de: 'Bei jedem Land steht jetzt die Höchstgeschwindigkeit für Lkw über 3,5 t: auf Autobahnen, auf Kraftfahrstraßen, außerorts und innerorts. Wähle ein Land aus, um die Tabelle zu sehen.',
+  pl: 'Przy każdym kraju jest teraz dopuszczalna prędkość dla ciężarówek powyżej 3,5 t: na autostradach, drogach ekspresowych, poza obszarem zabudowanym i w nim. Wybierz kraj, aby zobaczyć tabelę.',
+  fr: 'Chaque pays indique maintenant la vitesse maximale des camions de plus de 3,5 t : sur autoroute, sur voie rapide, hors agglomération et en agglomération. Choisissez un pays pour voir le tableau.',
+  lt: 'Prie kiekvienos šalies dabar nurodytas didžiausias leistinas greitis sunkvežimiams virš 3,5 t: automagistralėse, greitkeliuose, ne gyvenvietėse ir gyvenvietėse. Pasirinkite šalį ir pamatysite lentelę.',
+  lv: 'Pie katras valsts tagad ir norādīts maksimālais ātrums kravas auto virs 3,5 t: uz automaģistrālēm, ātrgaitas ceļiem, ārpus apdzīvotām vietām un tajās. Izvēlieties valsti, lai redzētu tabulu.',
+  et: 'Iga riigi juures on nüüd üle 3,5 t veokite suurim lubatud kiirus: kiirteel, eraldatud sõidusuundadega maanteel, väljaspool asulat ja asulas. Vali riik, et tabelit näha.',
+  cs: 'U každé země je teď nejvyšší rychlost pro kamiony nad 3,5 t: na dálnici, na silnici pro motorová vozidla, mimo obec a v obci. Vyberte zemi a uvidíte tabulku.',
+  hu: 'Minden országnál látható a 3,5 t feletti tehergépkocsik megengedett sebessége: autópályán, autóúton, lakott területen kívül és belül. Válasszon országot a táblázathoz.',
+  ro: 'La fiecare țară apare acum viteza maximă pentru camioane de peste 3,5 t: pe autostradă, pe drum expres, în afara localității și în localitate. Alegeți o țară pentru a vedea tabelul.',
+  bg: 'При всяка държава вече е посочена максималната скорост за камиони над 3,5 т: по автомагистрали, скоростни пътища, извън и в населени места. Изберете държава, за да видите таблицата.' },
 { id: '2026-12-28b', d: '2026-12-28',
   nl: 'Bij elk land staat nu hoe de tol voor vrachtwagens werkt: vanaf welk gewicht, op welke wegen en of een tolkastje nodig is. Kies een land om het te zien. Prijzen staan er niet bij de nieuwe landen.',
   en: 'Every country now shows how truck toll works: from which weight, on which roads and whether you need a toll box. Choose a country to see it. The newly added texts have no prices.',
