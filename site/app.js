@@ -22,7 +22,7 @@ let D = {gen:'', files:[], inc:[]};
 // FI uit data-fi.json (Fintraffic, Digitraffic: open, geen sleutel; files berekend uit meetpunten); geen rijverbod, wel vaste regels in T.fi
 // SK uit data-sk.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban
 // SI uit data-si.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban (next is hier een lijst)
-// HU uit data-hu.json (static: true, nog geen live files): rijverbod > 7,5 t in .ban, zelfde vorm als SI (w: niet voor internationaal vervoer met Euro 6)
+// HU uit data-hu.json (Útinform: meldingen, alleen met een link op de server; files alleen als de bron ze meldt): rijverbod > 7,5 t in .ban, zelfde vorm als SI (w: niet voor internationaal vervoer met Euro 6)
 const SRC = {NL: {url:'data-nl.json', d:null}, DE: {url:'data-de.json', d:null}, BE: {url:'data-be.json', d:null}, WAL: {url:'data-wal.json', d:null}, FR: {url:'data-fr.json', d:null}, AT: {url:'data-at.json', d:null}, LU: {url:'data-lu.json', d:null}, CH: {url:'data-ch.json', d:null}, IT: {url:'data-it.json', d:null}, ES: {url:'data-es.json', d:null}, PT: {url:'data-pt.json', d:null}, DK: {url:'data-dk.json', d:null}, PL: {url:'data-pl.json', d:null}, CZ: {url:'data-cz.json', d:null}, SE: {url:'data-se.json', d:null}, NO: {url:'data-no.json', d:null}, GB: {url:'data-gb.json', d:null}, LT: {url:'data-lt.json', d:null}, LV: {url:'data-lv.json', d:null}, EE: {url:'data-ee.json', d:null}, FI: {url:'data-fi.json', d:null}, SK: {url:'data-sk.json', d:null}, SI: {url:'data-si.json', d:null}, HU: {url:'data-hu.json', d:null}};
 // vaste lijsten met vrachtwagenparkings die niet in het land-bestand zitten (één keer laden): [lat, lon, naam, weg, plaatsen, beveiligd]
 const PARKS = {FR: 'parkings-fr.json', PT: 'parkings-pt.json', DK: 'parkings-dk.json', PL: 'parkings-pl.json', CZ: 'parkings-cz.json', SE: 'parkings-se.json', NO: 'parkings-no.json', GB: 'parkings-gb.json', LT: 'parkings-lt.json', LV: 'parkings-lv.json', EE: 'parkings-ee.json', FI: 'parkings-fi.json', SK: 'parkings-sk.json', SI: 'parkings-si.json', HU: 'parkings-hu.json'};
@@ -79,8 +79,8 @@ groups = {
 };
 ['inc','dicht','lorry'].forEach(g => groups[g].forEach((x,i) => x.k = g+i));
 const nFiles = groups.files.length;
-// Portugal, Tsjechië, Slowakije en Slovenië hebben geen live bron, Denemarken, Zweden, Letland, Estland en Engeland soms niet: "0 files" zou lijken alsof er geen files zijn
-document.getElementById('title').innerHTML = cc === 'PT' || cc === 'CZ' || cc === 'SK' || cc === 'SI' || cc === 'HU' || ((cc === 'DK' || cc === 'SE' || cc === 'LV' || cc === 'EE' || cc === 'FI') && SRC[cc].d && SRC[cc].d.static) || (cc === 'GB' && !gbLive()[0]) ? esc(T.cc[cc]) : T.title(nFiles, groups.inc.length);
+// Portugal, Tsjechië, Slowakije en Slovenië hebben geen live bron, Denemarken, Zweden, Letland, Estland en Engeland soms niet, en Hongarije meldt files zelden of nooit: "0 files" zou lijken alsof er geen files zijn
+document.getElementById('title').innerHTML = cc === 'PT' || cc === 'CZ' || cc === 'SK' || cc === 'SI' || (cc === 'HU' && !nFiles) || ((cc === 'DK' || cc === 'SE' || cc === 'LV' || cc === 'EE' || cc === 'FI') && SRC[cc].d && SRC[cc].d.static) || (cc === 'GB' && !gbLive()[0]) ? esc(T.cc[cc]) : T.title(nFiles, groups.inc.length);
 for (const g in groups) document.getElementById('c-'+g).textContent = groups[g].length;
 age();
 }
@@ -124,7 +124,7 @@ const ATTR = {
   CZ: 'Overture Maps Foundation',
   SK: 'Overture Maps Foundation',
   SI: 'Overture Maps Foundation',
-  HU: 'Overture Maps Foundation',
+  HU: 'Magyar Közút (Útinform) · Overture Maps Foundation',
   SE: 'Trafikverket · Overture Maps Foundation',
   NO: 'Statens vegvesen',
   GB: 'Powered by National Highways\' Transport Data Feeds · Traffic Wales · TrafficwatchNI · Overture Maps Foundation',
@@ -181,6 +181,8 @@ function incHtml(x){
     (lang === 'lv' ? '' : ` <a href="https://translate.google.com/?sl=lv&amp;tl=${esc(lang)}&amp;text=${encodeURIComponent(x.det)}&amp;op=translate" target="_blank" rel="noopener">${esc(T.md.tr || 'Text übersetzen')} ↗</a>`));
   else if (x.det && x.cc === 'EE') parts.push(`<span class="m">${esc(T.ee.det)}</span> ${esc(x.det)}` +
     (lang === 'et' ? '' : ` <a href="https://translate.google.com/?sl=et&amp;tl=${esc(lang)}&amp;text=${encodeURIComponent(x.det)}&amp;op=translate" target="_blank" rel="noopener">${esc(T.md.tr || 'Text übersetzen')} ↗</a>`));
+  else if (x.det && x.cc === 'HU') parts.push(`<span class="m">${esc(T.hu.det)}</span> ${esc(x.det)}` +
+    (lang === 'hu' ? '' : ` <a href="https://translate.google.com/?sl=hu&amp;tl=${esc(lang)}&amp;text=${encodeURIComponent(x.det)}&amp;op=translate" target="_blank" rel="noopener">${esc(T.md.tr || 'Text übersetzen')} ↗</a>`));
   else if (x.det && x.cc === 'FI') parts.push(`<span class="m">${esc(T.fi.det)}</span> ${esc(x.det)}` +
     (` <a href="https://translate.google.com/?sl=fi&amp;tl=${esc(lang)}&amp;text=${encodeURIComponent(x.det)}&amp;op=translate" target="_blank" rel="noopener">${esc(T.md.tr || 'Text übersetzen')} ↗</a>`));
   else if (x.det && T.md) parts.push(`<span class="m">${esc(T.md.det)}</span> ${esc(x.det)}` +
@@ -562,7 +564,7 @@ function render(){
   // vrachtwagenparkings (Wallonië, Frankrijk) op de kaart bij het tabblad Vrachtwagen
   if (tab === 'lorry') for (const pk of (D.parkings || []).concat(extraParks)) if (cc === 'all' || cc === pk.cc) addParking(pk);
   showBan();
-  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(tab !== 'lorry' && cc === 'WAL' ? T.noLiveWAL : tab !== 'lorry' && cc === 'AT' && SRC.AT.d && SRC.AT.d.static ? T.at.noLive : tab !== 'lorry' && cc === 'CH' && SRC.CH.d && SRC.CH.d.static ? T.ch.noLive : tab !== 'lorry' && cc === 'IT' && SRC.IT.d && SRC.IT.d.static ? T.it.noLive : tab !== 'lorry' && cc === 'ES' && SRC.ES.d && SRC.ES.d.static ? T.es.noLive : tab !== 'lorry' && cc === 'PT' ? T.pt.noLive : tab !== 'lorry' && cc === 'CZ' ? T.cz.noLive : tab !== 'lorry' && cc === 'SK' ? T.sk.noLive : tab !== 'lorry' && cc === 'SI' ? T.si.noLive : tab !== 'lorry' && cc === 'HU' ? T.hu.noLive : tab !== 'lorry' && cc === 'DK' && SRC.DK.d && SRC.DK.d.static ? T.dk.noLive : tab !== 'lorry' && cc === 'SE' && SRC.SE.d && SRC.SE.d.static ? T.se.noLive : tab !== 'lorry' && cc === 'GB' && SRC.GB.d && SRC.GB.d.static ? T.gb.noLive : T.empty)}</p>`;
+  list.innerHTML = items.length ? items.map(tab === 'files' ? rowFile : rowInc).join('') : `<p class="empty">${esc(tab !== 'lorry' && cc === 'WAL' ? T.noLiveWAL : tab !== 'lorry' && cc === 'AT' && SRC.AT.d && SRC.AT.d.static ? T.at.noLive : tab !== 'lorry' && cc === 'CH' && SRC.CH.d && SRC.CH.d.static ? T.ch.noLive : tab !== 'lorry' && cc === 'IT' && SRC.IT.d && SRC.IT.d.static ? T.it.noLive : tab !== 'lorry' && cc === 'ES' && SRC.ES.d && SRC.ES.d.static ? T.es.noLive : tab !== 'lorry' && cc === 'PT' ? T.pt.noLive : tab !== 'lorry' && cc === 'CZ' ? T.cz.noLive : tab !== 'lorry' && cc === 'SK' ? T.sk.noLive : tab !== 'lorry' && cc === 'SI' ? T.si.noLive : tab !== 'lorry' && cc === 'HU' && SRC.HU.d && SRC.HU.d.static ? T.hu.noLive : tab === 'files' && cc === 'HU' && !groups.files.length ? T.hu.nof : tab !== 'lorry' && cc === 'DK' && SRC.DK.d && SRC.DK.d.static ? T.dk.noLive : tab !== 'lorry' && cc === 'SE' && SRC.SE.d && SRC.SE.d.static ? T.se.noLive : tab !== 'lorry' && cc === 'GB' && SRC.GB.d && SRC.GB.d.static ? T.gb.noLive : T.empty)}</p>`;
   const s = document.getElementById('sum');
   if (tab === 'files') s.textContent = items.length && items.every(f => f.nd) ? T.newest : T.total(Math.round(items.reduce((a,f)=>a+f.delay,0)/60));
   else s.textContent = T.newest;
@@ -690,7 +692,7 @@ function showSources(){
     ['FI', `${esc(T.cc.FI)}: Source: ${a('https://www.digitraffic.fi/en/', 'Fintraffic / digitraffic.fi')}, license ${a('https://creativecommons.org/licenses/by/4.0/', 'CC 4.0 BY')} · ${a('https://www.finlex.fi/fi/lainsaadanto/2018/729', 'Tieliikennelaki 729/2018')} (Finlex) · ${a('https://hel.fi/en/business-and-work/apply-for-permits-and-facilities/special-heavy-traffic-permit-for-helsinki-city-centre', 'hel.fi')} · ${a('https://tulli.fi/en/-/border-crossing-points-on-the-eastern-border-to-remain-closed-until-further-notice', 'tulli.fi')} · ${a('https://dhl-freight-connections.com/en/business/truck-driving-bans-easter-2026/', 'DHL Freight')} · ${a('https://www.freightlink.co.uk/knowledge/country-guides/finland', 'Freightlink')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['SK', `${esc(T.cc.SK)}: ${a('https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/8/', 'Zákon č. 8/2009 Z. z.')}, ${a('https://www.epi.sk/zz/2026-131/znenie-20260901', 'Zákon č. 131/2026 Z. z.')} · ${a('https://www.emyto.sk/en/changes-1-january-2027', 'emyto.sk')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['SI', `${esc(T.cc.SI)}: ${a('https://promet.si/en/general-limitations', 'promet.si')} · ${a('https://tax-fin-lex.si/dokument/podrobnosti/391503ad-886a-4f27-8119-3f0daca48afa', 'Odredba o omejitvi prometa')} · ${a('https://pisrs.si/pregledPredpisa?id=ZAKO5793', 'ZPrCP (PISRS)')} · ${a('https://www.darsgo.si/', 'DarsGo')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
-    ['HU', `${esc(T.cc.HU)}: ${a('https://njt.jog.gov.hu/jogszabaly/2008-190-20-22', '190/2008. (VII. 29.) Korm. rendelet')}, ${a('https://njt.jog.gov.hu/jogszabaly/1975-1-20-24', 'KRESZ')}, ${a('https://njt.hu/jogszabaly/2013-67-00-00', '2013. évi LXVII. törvény')} (Nemzeti Jogszabálytár) · ${a('https://hu-go.hu/', 'HU-GO')} · ${a('https://bireg.gov.hu/info/en/index.html', 'BIREG')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
+    ['HU', `${esc(T.cc.HU)}: ${a('https://napportal.kozut.hu/', 'Magyar Közút – Útinform')} (DATEX II) · ${a('https://njt.jog.gov.hu/jogszabaly/2008-190-20-22', '190/2008. (VII. 29.) Korm. rendelet')}, ${a('https://njt.jog.gov.hu/jogszabaly/1975-1-20-24', 'KRESZ')}, ${a('https://njt.hu/jogszabaly/2013-67-00-00', '2013. évi LXVII. törvény')} (Nemzeti Jogszabálytár) · ${a('https://hu-go.hu/', 'HU-GO')} · ${a('https://bireg.gov.hu/info/en/index.html', 'BIREG')} · &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} (ODbL), ${a('https://overturemaps.org/', 'Overture Maps Foundation')}`],
     ['BE', `${esc(T.srcGeo)}: ${a('https://www.vlaanderen.be/datavindplaats/catalogus/referentiepunten-langs-de-genummerde-wegen', 'Agentschap Wegen en Verkeer (referentiepunten)')}, ${a('https://www.naturalearthdata.com/', 'Natural Earth')}, &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`],
     ['', `${esc(T.srcMap)}: &copy; ${a('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}`]
   ].filter(([c]) => !c || inSel(c)).map(([, x]) => `<li>${x}</li>`).join('');
