@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2026-12-30a', d: '2026-12-30',
+  nl: 'Hongarije heeft nu live meldingen van de wegbeheerder: ongevallen, afgesloten wegen, wegwerkzaamheden, obstakels en gewichtslimieten in het hele land. Files staan erbij als de bron ze meldt.',
+  en: 'Hungary now has live reports from the road authority: accidents, closed roads, roadworks, obstacles and weight limits across the country. Traffic jams appear if the source reports them.',
+  de: 'Ungarn hat jetzt Live-Meldungen der Straßenbehörde: Unfälle, gesperrte Straßen, Baustellen, Hindernisse und Gewichtsbeschränkungen im ganzen Land. Staus erscheinen, wenn die Quelle sie meldet.',
+  pl: 'Węgry mają teraz komunikaty na żywo od zarządcy dróg: wypadki, zamknięte drogi, roboty drogowe, przeszkody i ograniczenia masy w całym kraju. Korki pojawią się, jeśli zgłosi je źródło.',
+  fr: 'La Hongrie a maintenant des messages en direct du gestionnaire routier : accidents, routes fermées, travaux, obstacles et limites de poids dans tout le pays. Les bouchons apparaissent si la source les signale.',
+  lt: 'Vengrijoje dabar rodomi tiesioginiai kelių valdytojo pranešimai: avarijos, uždaryti keliai, kelio darbai, kliūtys ir svorio ribojimai visoje šalyje. Spūstys rodomos, jei apie jas praneša šaltinis.',
+  lv: 'Ungārijai tagad ir ceļu pārvaldītāja tiešraides ziņojumi: negadījumi, slēgti ceļi, ceļa darbi, šķēršļi un svara ierobežojumi visā valstī. Sastrēgumi parādās, ja avots par tiem ziņo.',
+  et: 'Ungari kohta on nüüd teehaldaja reaalajas teated: õnnetused, suletud teed, teetööd, takistused ja massipiirangud kogu riigis. Ummikuid näidatakse, kui allikas neist teatab.',
+  cs: 'Maďarsko má nyní živá hlášení od správce silnic: nehody, uzavřené silnice, práce na silnici, překážky a hmotnostní omezení v celé zemi. Kolony se zobrazí, pokud je zdroj hlásí.',
+  hu: 'Magyarországról már élő jelzések is vannak a közútkezelőtől: balesetek, lezárt utak, útépítések, akadályok és súlykorlátozások az egész országban. A dugók akkor jelennek meg, ha a forrás jelzi őket.',
+  ro: 'Ungaria are acum mesaje în timp real de la administratorul drumurilor: accidente, drumuri închise, lucrări, obstacole și limite de greutate în toată țara. Ambuteiajele apar dacă sursa le anunță.',
+  bg: 'За Унгария вече има съобщения в реално време от пътната администрация: катастрофи, затворени пътища, ремонти, препятствия и ограничения на теглото в цялата страна. Задръствания се показват, ако източникът ги съобщи.' },
 { id: '2026-12-29c', d: '2026-12-29',
   nl: 'Hongarije erbij: het rijverbod voor vrachtwagens met de nieuwe tijden sinds 24 december 2026, de tol (HU-GO), de maximumsnelheid, het inhaalverbod, regels voor Budapest en 76 vrachtwagenparkings. Live files zijn er nog niet.',
   en: 'Hungary added: the truck driving ban with the new hours since 24 December 2026, toll (HU-GO), speed limits, the overtaking ban, rules for Budapest and 76 truck parking areas. No live traffic jams yet.',

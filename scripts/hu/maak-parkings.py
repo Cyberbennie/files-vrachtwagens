@@ -1,5 +1,5 @@
 # Maakt site/parkings-hu.json: parkings in Hongarije waar vrachtwagens volgens OpenStreetMap mogen staan (hgv = yes of designated),
-# met de snelweg of autoweg (M) of hoofdweg (nummer) waar ze aan liggen. Bron: Overture Maps (open bestanden op Amazon S3), afkomstig uit
+# met de snelweg of autoweg (M) of hoofdweg (nummer) waar ze aan liggen, en scripts/hu/plaatsen.json: steden en dorpen, voor de namen bij de meldingen. Bron: Overture Maps (open bestanden op Amazon S3), afkomstig uit
 # OpenStreetMap (ODbL). Een officiële open lijst is niet gevonden.
 # Alleen nodig om de lijst te verversen. Draaien (1 à 2 minuten, geen account):
 #   pip install pyarrow shapely && python3 scripts/hu/maak-parkings.py
@@ -93,4 +93,5 @@ for o in sorted(out, key=lambda o: (-o['p'][0], o['p'][1])):
     n = o['n'] if town.lower() in o['n'].lower() else f"{o['n']} ({town})" if o['n'] else town
     res.append([round(o['p'][0], 5), round(o['p'][1], 5), n, road_at(o['p']), o['cap'], 1 if o['g'] else 0])
 json.dump({'src': 'OpenStreetMap (ODbL) via Overture Maps ' + REL.split('/')[2], 'p': res}, open(os.path.join(ROOT, 'site', 'parkings-hu.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump([[n, round(p[0], 4), round(p[1], 4), c[0]] for p, n, c in sorted(towns, key=lambda t: (t[1], t[0]))], open(os.path.join(ROOT, 'scripts', 'hu', 'plaatsen.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(lines), 'wegen,', len(towns), 'plaatsen,', len(found), 'vakken,', len(res), 'parkings,', sum(1 for r in res if r[4]), 'met aantal plaatsen,', sum(1 for r in res if r[3]), 'met weg')
