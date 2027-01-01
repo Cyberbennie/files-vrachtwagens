@@ -72,5 +72,8 @@ const LANDEN = {
   // Wet LXVII van 2013: 3. § en 6. § (betalen vooraf, met kastje of routeticket)
   HU: { site: "https://hu-go.hu/", src: ["https://njt.hu/jogszabaly/2013-67-00-00", "https://www.hu-go.hu/?language=eng", "https://www.utdij.hu/e-utdij/hu-go/"],
     rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "HU-GO" })] },
+  // Wet 226/2023 art. 12 (begin in de wet uitgesteld; volgens CNAIR en vakmedia begonnen op 1-10-2026). Kastje van een SETRo-aanbieder: gepland vanaf 15-1-2027
+  RO: { site: "https://etoll.ro/", src: ["https://legislatie.just.ro/Public/DetaliiDocument/272230", "https://www.loadhub.ro/en/tollro-guide/", "https://colegu.eu/tollro-taxa-pe-kilometru-camioane/"],
+    rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "TollRo", from: "2026-10-01" })] },
 };
 module.exports = { LANDEN, CHECKED };

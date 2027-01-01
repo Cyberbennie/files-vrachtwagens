@@ -2043,6 +2043,133 @@
    "sources": [
     "https://njt.jog.gov.hu/jogszabaly/1975-1-20-24"
    ]
+  },
+  "RO": {
+   "name": {
+    "nl": "Roemenië",
+    "en": "Romania",
+    "de": "Rumänien",
+    "pl": "Rumunia",
+    "fr": "Roumanie",
+    "lt": "Rumunija",
+    "lv": "Rumānija",
+    "et": "Rumeenia",
+    "cs": "Rumunsko",
+    "hu": "Románia",
+    "ro": "România",
+    "bg": "Румъния"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 85,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 85,
+      "rural": 70,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 75,
+      "rural": 60,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 75,
+      "rural": 60,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 110,
+      "expressway": 100,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 110,
+      "expressway": 100,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 100,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 100,
+      "expressway": 90,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Op E-wegen buiten de bebouwde kom 10 km/u meer. Een trekkend voertuig tot 7,5 t (C1) met aanhanger houdt ook boven 7,5 t totaal 80, 75 en 60 km/u (E-weg 70). Met gevaarlijke stoffen, of te zwaar of te groot: 40 km/u in de bebouwde kom en hoogstens 70 daarbuiten.",
+    "en": "On E-roads outside built-up areas 10 km/h more. A towing vehicle up to 7.5 t (C1) with a trailer stays at 80, 75 and 60 km/h (E-road 70), even if the combination is above 7.5 t. With dangerous goods, or overweight or oversized: 40 km/h in built-up areas and at most 70 outside.",
+    "de": "Auf E-Straßen außerorts 10 km/h mehr. Ein Zugfahrzeug bis 7,5 t (C1) mit Anhänger fährt auch über 7,5 t Gesamtgewicht höchstens 80, 75 und 60 km/h (E-Straße 70). Mit Gefahrgut, Übergewicht oder Übermaß: innerorts 40 km/h und außerorts höchstens 70.",
+    "pl": "Na drogach E poza obszarem zabudowanym o 10 km/h więcej. Pojazd ciągnący do 7,5 t (C1) z przyczepą jedzie najwyżej 80, 75 i 60 km/h (droga E 70), także gdy zestaw waży ponad 7,5 t. Z towarami niebezpiecznymi lub ponadnormatywnie: 40 km/h w obszarze zabudowanym i najwyżej 70 poza nim.",
+    "fr": "Sur les routes E hors agglomération, 10 km/h de plus. Un véhicule tracteur jusqu’à 7,5 t (C1) avec remorque reste à 80, 75 et 60 km/h (route E 70), même si l’ensemble dépasse 7,5 t. Avec des matières dangereuses, en surcharge ou hors gabarit : 40 km/h en agglomération et 70 au maximum ailleurs.",
+    "lt": "E keliuose ne gyvenvietėje 10 km/h daugiau. Velkantis automobilis iki 7,5 t (C1) su priekaba važiuoja ne greičiau kaip 80, 75 ir 60 km/h (E kelyje 70), net jei junginys sunkesnis nei 7,5 t. Su pavojingais kroviniais, viršijus svorį ar matmenis: gyvenvietėje 40 km/h, kitur ne daugiau kaip 70.",
+    "lv": "Uz E ceļiem ārpus apdzīvotām vietām par 10 km/h vairāk. Velkošs auto līdz 7,5 t (C1) ar piekabi brauc ne ātrāk kā 80, 75 un 60 km/h (E ceļš 70), arī ja sastāvs ir virs 7,5 t. Ar bīstamām kravām, pārsniegtu masu vai izmēriem: apdzīvotā vietā 40 km/h, citur ne vairāk kā 70.",
+    "et": "E-teedel väljaspool asulat 10 km/h rohkem. Kuni 7,5 t vedav sõiduk (C1) haagisega sõidab kuni 80, 75 ja 60 km/h (E-tee 70), ka siis, kui autorong on üle 7,5 t. Ohtliku, ülekaalulise või ülemõõdulise veosega: asulas 40 km/h ja mujal kuni 70.",
+    "cs": "Na silnicích E mimo obec o 10 km/h více. Tažné vozidlo do 7,5 t (C1) s přívěsem smí nejvýše 80, 75 a 60 km/h (silnice E 70), i když souprava váží přes 7,5 t. S nebezpečným, příliš těžkým nebo nadrozměrným nákladem: 40 km/h v obci a nejvýše 70 mimo ni.",
+    "hu": "Az E jelű utakon lakott területen kívül 10 km/h-val több. Legfeljebb 7,5 t-s vontató jármű (C1) pótkocsival 80, 75 és 60 km/h-val mehet (E út 70), akkor is, ha a szerelvény 7,5 t feletti. Veszélyes, túlsúlyos vagy túlméretes rakománnyal: lakott területen 40 km/h, azon kívül legfeljebb 70.",
+    "ro": "Pe drumurile europene (E) din afara localității, cu 10 km/h mai mult. Un vehicul trăgător de până la 7,5 t (C1) cu remorcă rămâne la 80, 75 și 60 km/h (drum E 70), chiar dacă ansamblul depășește 7,5 t. Cu mărfuri periculoase, masă sau gabarit depășit: 40 km/h în localitate și cel mult 70 în afara ei.",
+    "bg": "По пътища E извън населено място с 10 км/ч повече. Теглещ автомобил до 7,5 т (C1) с ремарке кара най-много с 80, 75 и 60 км/ч (път E 70), дори ако съставът е над 7,5 т. С опасен, твърде тежък или извънгабаритен товар: 40 км/ч в населено място и най-много 70 извън него."
+   },
+   "sources": [
+    "https://legislatie.just.ro/Public/DetaliiDocument/255405",
+    "https://colegu.eu/limite-de-viteza-romania/"
+   ]
   }
  }
 }

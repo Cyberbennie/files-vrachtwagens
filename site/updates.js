@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2027-01-01a', d: '2027-01-01',
+  nl: 'Roemenië erbij: de rijverboden voor vrachtwagens per weg (DN1, DN7, A2, DN39 en DN22C) in Roemeense tijd, de nieuwe tol per kilometer (TollRo), de maximumsnelheid, regels voor București en de winter, en 36 vrachtwagenparkings. Live files zijn er nog niet.',
+  en: 'Romania added: truck driving bans per road (DN1, DN7, A2, DN39 and DN22C) in Romanian time, the new toll per kilometre (TollRo), speed limits, rules for București and winter, and 36 truck parking areas. No live traffic jams yet.',
+  de: 'Rumänien neu dabei: die Lkw-Fahrverbote je Straße (DN1, DN7, A2, DN39 und DN22C) in rumänischer Zeit, die neue Maut pro Kilometer (TollRo), die Höchstgeschwindigkeit, Regeln für București und den Winter und 36 Lkw-Parkplätze. Live-Staus gibt es noch nicht.',
+  pl: 'Dodano Rumunię: zakazy ruchu ciężarówek na drogach DN1, DN7, A2, DN39 i DN22C (czas rumuński), nową opłatę za kilometr (TollRo), dopuszczalną prędkość, przepisy dla București i na zimę oraz 36 parkingów dla ciężarówek. Korków na żywo jeszcze nie ma.',
+  fr: 'Roumanie ajoutée : les interdictions PL par route (DN1, DN7, A2, DN39 et DN22C) en heure roumaine, le nouveau péage au kilomètre (TollRo), les vitesses maximales, les règles pour București et l’hiver, et 36 parkings PL. Pas encore de bouchons en direct.',
+  lt: 'Pridėta Rumunija: draudimai sunkvežimiams pagal kelius (DN1, DN7, A2, DN39 ir DN22C) Rumunijos laiku, naujas mokestis už kilometrą (TollRo), leistinas greitis, București ir žiemos taisyklės bei 36 sunkvežimių aikštelės. Tiesioginių spūsčių dar nėra.',
+  lv: 'Pievienota Rumānija: kravas auto aizliegumi pa ceļiem (DN1, DN7, A2, DN39 un DN22C) pēc Rumānijas laika, jaunā maksa par kilometru (TollRo), maksimālais ātrums, București un ziemas noteikumi un 36 kravas auto stāvvietas. Tiešraides sastrēgumu vēl nav.',
+  et: 'Lisatud Rumeenia: veokite sõidukeelud teede kaupa (DN1, DN7, A2, DN39 ja DN22C) Rumeenia aja järgi, uus kilomeetritasu (TollRo), suurim lubatud kiirus, București ja talve reeglid ning 36 veokiparklat. Reaalajas ummikuid veel pole.',
+  cs: 'Přibylo Rumunsko: zákazy jízdy kamionů podle silnic (DN1, DN7, A2, DN39 a DN22C) v rumunském čase, nové mýto za kilometr (TollRo), nejvyšší rychlost, pravidla pro București a zimu a 36 parkovišť pro kamiony. Živé kolony zatím nejsou.',
+  hu: 'Új ország: Románia. Utankénti kamionstop (DN1, DN7, A2, DN39 és DN22C) román idő szerint, az új kilométerdíj (TollRo), megengedett sebesség, bucureștii és téli szabályok, valamint 36 kamionparkoló. Élő dugók még nincsenek.',
+  ro: 'România adăugată: interdicțiile pentru camioane pe drumuri (DN1, DN7, A2, DN39 și DN22C) după ora României, noua taxă pe kilometru (TollRo), viteza maximă, reguli pentru București și iarnă și 36 de parcări pentru camioane. Ambuteiaje în timp real încă nu sunt.',
+  bg: 'Добавена е Румъния: забраните за камиони по пътища (DN1, DN7, A2, DN39 и DN22C) по румънско време, новата такса на километър (TollRo), максималната скорост, правила за București и зимата и 36 паркинга за камиони. Задръствания в реално време още няма.' },
 { id: '2026-12-30a', d: '2026-12-30',
   nl: 'Hongarije heeft nu live meldingen van de wegbeheerder: ongevallen, afgesloten wegen, wegwerkzaamheden, obstakels en gewichtslimieten in het hele land. Files staan erbij als de bron ze meldt.',
   en: 'Hungary now has live reports from the road authority: accidents, closed roads, roadworks, obstacles and weight limits across the country. Traffic jams appear if the source reports them.',

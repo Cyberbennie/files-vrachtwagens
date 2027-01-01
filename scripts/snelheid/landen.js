@@ -74,5 +74,9 @@ const LANDEN = {
   SI: { src: ["https://pisrs.si/pregledPredpisa?id=ZAKO5793"], note: "SI", rows: [rij(3.5, null, SOLO, [80, 80, 80, 50]), rij(3.5, null, COMBI, [80, 80, 70, 50])] },
   // KRESZ (1/1975) 26. § (1) b): autópálya 80, andere wegen buiten de bebouwde kom 70 (ook autóút). Het plan voor een nieuwe KRESZ met hogere limieten was op 29-12-2026 nog niet aangenomen
   HU: { src: ["https://njt.jog.gov.hu/jogszabaly/1975-1-20-24"], note: "HU", rows: [rij(3.5, null, ALLE, [80, 70, 70, 50])] },
+  // OUG 195/2002 art. 49 en 50 (wet 134/2022): C 110/100/90 (E-weg)/80, C1 (3,5 t tot 7,5 t) 90/85/80/70; met aanhanger of oplegger 10 km/u minder (art. 50 lid 2).
+  // "Buiten de bebouwde kom" is hier de gewone weg; op E-wegen 10 km/u meer (note). Het hangt af van de trekker, niet van het totaalgewicht (note)
+  RO: { src: ["https://legislatie.just.ro/Public/DetaliiDocument/255405", "https://colegu.eu/limite-de-viteza-romania/"], note: "RO",
+    rows: [rij(3.5, 7.5, SOLO, [90, 85, 70, 50]), rij(3.5, 7.5, COMBI, [80, 75, 60, 50]), rij(7.5, null, SOLO, [110, 100, 80, 50]), rij(7.5, null, COMBI, [100, 90, 70, 50])] },
 };
 module.exports = { LANDEN, CHECKED };
