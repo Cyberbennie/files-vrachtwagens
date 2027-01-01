@@ -2214,6 +2214,83 @@
     "https://narodne-novine.nn.hr/eli/sluzbeni/2008/67/2224",
     "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm"
    ]
+  },
+  "BG": {
+   "name": {
+    "nl": "Bulgarije",
+    "en": "Bulgaria",
+    "de": "Bulgarien",
+    "pl": "Bułgaria",
+    "fr": "Bulgarie",
+    "lt": "Bulgarija",
+    "lv": "Bulgārija",
+    "et": "Bulgaaria",
+    "cs": "Bulharsko",
+    "hu": "Bulgária",
+    "ro": "Bulgaria",
+    "bg": "България"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 100,
+      "expressway": 100,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 100,
+      "expressway": 100,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 90,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "Een trekkend voertuig tot 7,5 t (C1) met aanhanger mag ook boven 7,5 t totaal 100 op snelweg en autoweg. De EU-site noemt lagere limieten buiten de bebouwde kom (70 met aanhanger, 50 met gevaarlijke stoffen) en 40 in de bebouwde kom met gevaarlijke stoffen; in de wet vonden we die niet.",
+    "en": "A towing vehicle up to 7.5 t (C1) with a trailer may also do 100 on motorways and expressways above 7.5 t in total. The EU website gives lower limits outside built-up areas (70 with a trailer, 50 with dangerous goods) and 40 in built-up areas with dangerous goods; we did not find these in the law.",
+    "de": "Ein Zugfahrzeug bis 7,5 t (C1) mit Anhänger darf auch über 7,5 t Gesamtgewicht 100 auf Autobahn und Schnellstraße fahren. Die EU-Website nennt niedrigere Limits außerorts (70 mit Anhänger, 50 mit Gefahrgut) und innerorts 40 mit Gefahrgut; im Gesetz haben wir sie nicht gefunden.",
+    "pl": "Pojazd ciągnący do 7,5 t (C1) z przyczepą może jechać 100 na autostradzie i drodze ekspresowej także powyżej 7,5 t łącznie. Strona UE podaje niższe limity poza obszarem zabudowanym (70 z przyczepą, 50 z towarami niebezpiecznymi) i 40 w obszarze zabudowanym z towarami niebezpiecznymi; w ustawie ich nie znaleźliśmy.",
+    "fr": "Un véhicule tracteur jusqu’à 7,5 t (C1) avec remorque peut aussi rouler à 100 sur autoroute et voie rapide au-dessus de 7,5 t au total. Le site de l’UE donne des limites plus basses hors agglomération (70 avec remorque, 50 avec des matières dangereuses) et 40 en agglomération avec des matières dangereuses ; nous ne les avons pas trouvées dans la loi.",
+    "lt": "Velkantis automobilis iki 7,5 t (C1) su priekaba automagistralėje ir greitkelyje gali važiuoti 100 ir tada, kai bendra masė viršija 7,5 t. ES svetainė nurodo mažesnes ribas ne gyvenvietėje (70 su priekaba, 50 su pavojingais kroviniais) ir 40 gyvenvietėje su pavojingais kroviniais; įstatyme jų neradome.",
+    "lv": "Velkošs auto līdz 7,5 t (C1) ar piekabi uz automaģistrāles un ātrgaitas ceļa drīkst braukt 100 arī tad, ja kopējā masa ir virs 7,5 t. ES vietne min zemākus ierobežojumus ārpus apdzīvotām vietām (70 ar piekabi, 50 ar bīstamām kravām) un 40 apdzīvotā vietā ar bīstamām kravām; likumā tos neatradām.",
+    "et": "Kuni 7,5 t vedav sõiduk (C1) haagisega tohib kiirteel ja kiirmaanteel sõita 100 ka siis, kui kogumass on üle 7,5 t. ELi veebileht nimetab väljaspool asulat madalamaid piire (70 haagisega, 50 ohtliku veosega) ja asulas 40 ohtliku veosega; seadusest me neid ei leidnud.",
+    "cs": "Tažné vozidlo do 7,5 t (C1) s přívěsem smí na dálnici a rychlostní silnici jet 100 i při celkové hmotnosti nad 7,5 t. Web EU uvádí nižší limity mimo obec (70 s přívěsem, 50 s nebezpečným nákladem) a 40 v obci s nebezpečným nákladem; v zákoně jsme je nenašli.",
+    "hu": "Legfeljebb 7,5 t-s vontató jármű (C1) pótkocsival autópályán és autóúton 7,5 t össztömeg felett is mehet 100-zal. Az EU honlapja lakott területen kívül alacsonyabb határokat ír (70 pótkocsival, 50 veszélyes áruval), lakott területen pedig 40-et veszélyes áruval; a törvényben ezeket nem találtuk.",
+    "ro": "Un vehicul trăgător de până la 7,5 t (C1) cu remorcă poate merge cu 100 pe autostradă și drum expres și când ansamblul depășește 7,5 t. Site-ul UE dă limite mai mici în afara localității (70 cu remorcă, 50 cu mărfuri periculoase) și 40 în localitate cu mărfuri periculoase; nu le-am găsit în lege.",
+    "bg": "Теглещ автомобил до 7,5 т (C1) с ремарке може да кара със 100 по автомагистрала и скоростен път и при общо тегло над 7,5 т. Сайтът на ЕС посочва по-ниски ограничения извън населено място (70 с ремарке, 50 с опасен товар) и 40 в населено място с опасен товар; в закона не ги открихме."
+   },
+   "sources": [
+    "https://iisda.government.bg/adm_services/service_regulatory_file/39280_295023",
+    "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm"
+   ]
   }
  }
 }
