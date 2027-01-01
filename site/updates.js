@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2027-01-01c', d: '2027-01-01',
+  nl: 'Bulgarije erbij: de rijverboden boven 12 t rond feestdagen, de tol per kilometer (BGTOLL), de maximumsnelheid, regels voor de winter en rijstroken, en 22 vrachtwagenparkings. Live files zijn er nog niet.',
+  en: 'Bulgaria added: driving bans above 12 t around public holidays, the toll per kilometre (BGTOLL), speed limits, rules for winter and lanes, and 22 truck parking areas. No live traffic jams yet.',
+  de: 'Bulgarien neu dabei: die Fahrverbote über 12 t rund um Feiertage, die Maut pro Kilometer (BGTOLL), die Höchstgeschwindigkeit, Regeln für Winter und Fahrstreifen und 22 Lkw-Parkplätze. Live-Staus gibt es noch nicht.',
+  pl: 'Dodano Bułgarię: zakazy ruchu powyżej 12 t w okresie świąt, opłatę za kilometr (BGTOLL), dopuszczalną prędkość, zasady na zimę i dla pasów ruchu oraz 22 parkingi dla ciężarówek. Korków na żywo jeszcze nie ma.',
+  fr: 'Bulgarie ajoutée : les interdictions au-dessus de 12 t autour des jours fériés, le péage au kilomètre (BGTOLL), les vitesses maximales, les règles pour l’hiver et les voies, et 22 parkings PL. Pas encore de bouchons en direct.',
+  lt: 'Pridėta Bulgarija: draudimai virš 12 t per šventes, mokestis už kilometrą (BGTOLL), leistinas greitis, žiemos ir eismo juostų taisyklės bei 22 sunkvežimių aikštelės. Tiesioginių spūsčių dar nėra.',
+  lv: 'Pievienota Bulgārija: aizliegumi virs 12 t ap svētkiem, maksa par kilometru (BGTOLL), maksimālais ātrums, noteikumi ziemai un joslām un 22 kravas auto stāvvietas. Tiešraides sastrēgumu vēl nav.',
+  et: 'Lisatud Bulgaaria: sõidukeelud üle 12 t pühade ajal, teetasu kilomeetri eest (BGTOLL), suurim lubatud kiirus, talve ja sõiduradade reeglid ning 22 veokiparklat. Reaalajas ummikuid veel pole.',
+  cs: 'Přibylo Bulharsko: zákazy jízdy nad 12 t kolem svátků, mýto za kilometr (BGTOLL), nejvyšší rychlost, pravidla pro zimu a jízdní pruhy a 22 parkovišť pro kamiony. Živé kolony zatím nejsou.',
+  hu: 'Új ország: Bulgária. Kamionstop 12 t felett az ünnepnapok körül, kilométeralapú útdíj (BGTOLL), megengedett sebesség, téli és sávhasználati szabályok, valamint 22 kamionparkoló. Élő dugók még nincsenek.',
+  ro: 'Bulgaria adăugată: interdicțiile peste 12 t în preajma sărbătorilor, taxa pe kilometru (BGTOLL), viteza maximă, reguli pentru iarnă și benzi și 22 de parcări pentru camioane. Ambuteiaje în timp real încă nu sunt.',
+  bg: 'Добавена е България: забраните над 12 т около празници, таксата на километър (BGTOLL), максималната скорост, правила за зимата и лентите и 22 паркинга за камиони. Задръствания в реално време още няма.' },
 { id: '2027-01-01b', d: '2027-01-01',
   nl: 'Kroatië erbij: de rijverboden voor vrachtwagens aan de kust, in Istrië en op de D2, de nieuwe tol vanaf 1 maart 2027 (Crolibertas), de maximumsnelheid, regels voor winter en wind, en 24 vrachtwagenparkings. Live files zijn er nog niet.',
   en: 'Croatia added: truck driving bans on the coast, in Istria and on the D2, the new toll from 1 March 2027 (Crolibertas), speed limits, rules for winter and wind, and 24 truck parking areas. No live traffic jams yet.',

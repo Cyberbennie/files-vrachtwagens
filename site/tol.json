@@ -1397,6 +1397,55 @@
     "https://narodne-novine.nn.hr/eli/sluzbeni/2025/156/2346",
     "https://crolibertas.hr/en/toll-collection-act-adopted/"
    ]
+  },
+  "BG": {
+   "name": {
+    "nl": "Bulgarije",
+    "en": "Bulgaria",
+    "de": "Bulgarien",
+    "pl": "Bułgaria",
+    "fr": "Bulgarie",
+    "lt": "Bulgarija",
+    "lv": "Bulgārija",
+    "et": "Bulgaaria",
+    "cs": "Bulharsko",
+    "hu": "Bulgária",
+    "ro": "Bulgaria",
+    "bg": "България"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "BGTOLL",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": "2020-03-01",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "tol per kilometer boven 3,5 t (BGTOLL), op snelwegen en veel hoofdwegen. Betalen kan met een tolkastje, met een GPS-tracker van een erkende aanbieder of met een routekaart. Een routekaart koop je vooraf voor één rit, geldt 24 uur vanaf de start en je moet precies de gekozen route rijden. Geef gewicht, assen, euroklasse en CO2-klasse goed op.",
+    "en": "toll per kilometre above 3.5 t (BGTOLL), on motorways and many main roads. You can pay with a toll unit, with a GPS tracker from a recognised provider or with a route pass. You buy a route pass in advance for one trip; it is valid for 24 hours from the start and you must follow the chosen route exactly. Enter weight, axles, Euro class and CO2 class correctly.",
+    "de": "Maut pro Kilometer über 3,5 t (BGTOLL), auf Autobahnen und vielen Hauptstraßen. Bezahlen können Sie mit einem Mautgerät, mit dem GPS-Tracker eines anerkannten Anbieters oder mit einem Streckenticket. Ein Streckenticket kaufen Sie vorab für eine Fahrt; es gilt 24 Stunden ab Beginn, und Sie müssen genau die gewählte Strecke fahren. Gewicht, Achsen, Euroklasse und CO2-Klasse richtig angeben.",
+    "pl": "opłata za kilometr powyżej 3,5 t (BGTOLL), na autostradach i wielu drogach głównych. Można płacić urządzeniem pokładowym, lokalizatorem GPS uznanego dostawcy albo biletem na trasę. Bilet kupujesz z góry na jeden przejazd; jest ważny 24 godziny od rozpoczęcia i trzeba jechać dokładnie wybraną trasą. Podaj poprawnie masę, osie, klasę Euro i klasę CO2.",
+    "fr": "péage au kilomètre au-dessus de 3,5 t (BGTOLL), sur les autoroutes et beaucoup de routes principales. Vous payez avec un boîtier, avec le traceur GPS d’un fournisseur reconnu ou avec un billet de trajet. Le billet s’achète à l’avance pour un seul trajet ; il est valable 24 heures dès le départ et il faut suivre exactement l’itinéraire choisi. Indiquez correctement le poids, les essieux, la classe Euro et la classe CO2.",
+    "lt": "mokestis už kilometrą virš 3,5 t (BGTOLL) automagistralėse ir daugelyje pagrindinių kelių. Mokėti galima įrenginiu, pripažinto teikėjo GPS sekikliu arba maršruto bilietu. Maršruto bilietą perkate iš anksto vienai kelionei; jis galioja 24 valandas nuo pradžios, ir reikia važiuoti tiksliai pasirinktu maršrutu. Teisingai nurodykite masę, ašis, Euro klasę ir CO2 klasę.",
+    "lv": "maksa par kilometru virs 3,5 t (BGTOLL) uz automaģistrālēm un daudziem galvenajiem ceļiem. Maksāt var ar iekārtu, ar atzīta pakalpojuma sniedzēja GPS izsekotāju vai ar maršruta biļeti. Maršruta biļeti pērk iepriekš vienam braucienam; tā ir derīga 24 stundas no sākuma, un jābrauc precīzi pa izvēlēto maršrutu. Pareizi norādiet masu, asis, Euro klasi un CO2 klasi.",
+    "et": "tasu kilomeetri eest üle 3,5 t (BGTOLL) kiirteedel ja paljudel põhimaanteedel. Maksta saab seadmega, tunnustatud pakkuja GPS-jälgijaga või marsruudipiletiga. Marsruudipileti ostad ette üheks sõiduks; see kehtib 24 tundi algusest ja sõita tuleb täpselt valitud teekonda. Sisesta mass, teljed, Euro klass ja CO2 klass õigesti.",
+    "cs": "mýto za kilometr nad 3,5 t (BGTOLL) na dálnicích a mnoha hlavních silnicích. Platit lze palubní jednotkou, GPS trackerem uznaného poskytovatele nebo trasovou jízdenkou. Tu kupujete předem na jednu jízdu; platí 24 hodin od začátku a musíte jet přesně po zvolené trase. Zadejte správně hmotnost, nápravy, třídu Euro a třídu CO2.",
+    "hu": "kilométeralapú útdíj 3,5 t felett (BGTOLL) autópályákon és sok főúton. Fizetni fedélzeti készülékkel, elismert szolgáltató GPS-nyomkövetőjével vagy útvonaljeggyel lehet. Az útvonaljegyet előre kell megvenni egy útra; a kezdettől 24 óráig érvényes, és pontosan a választott útvonalon kell haladni. Adja meg helyesen a tömeget, a tengelyszámot, az Euro- és a CO2-osztályt.",
+    "ro": "taxă pe kilometru peste 3,5 t (BGTOLL), pe autostrăzi și pe multe drumuri principale. Poți plăti cu un dispozitiv de bord, cu un tracker GPS de la un furnizor recunoscut sau cu un bilet de traseu. Biletul se cumpără înainte, pentru un singur drum; este valabil 24 de ore de la început și trebuie să mergi exact pe traseul ales. Completează corect masa, axele, clasa Euro și clasa CO2.",
+    "bg": "такса на километър над 3,5 т (BGTOLL) по автомагистралите и много главни пътища. Плаща се с бордово устройство, с GPS тракер от одобрен доставчик или с маршрутна карта. Маршрутната карта се купува предварително за едно пътуване, важи 24 часа от началото и трябва да се движите точно по избрания маршрут. Посочете вярно масата, осите, Евро класа и CO2 класа."
+   },
+   "official_site": "https://bgtoll.bg/",
+   "sources": [
+    "https://bgtoll.bg/dokumenti/tol-taksa"
+   ]
   }
  }
 }

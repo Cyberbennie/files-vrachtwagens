@@ -80,5 +80,9 @@ const LANDEN = {
     rows: [rij(3.5, 7.5, SOLO, [90, 85, 70, 50]), rij(3.5, 7.5, COMBI, [80, 75, 60, 50]), rij(7.5, null, SOLO, [110, 100, 80, 50]), rij(7.5, null, COMBI, [100, 90, 70, 50])] },
   // Zakon o sigurnosti prometa na cestama (NN 67/2008) art. 55: boven 3,5 t (geen bus) autocesta 90, andere wegen 80 (ook brza cesta); vergeleken met de EU-site Your Europe
   HR: { src: ["https://narodne-novine.nn.hr/eli/sluzbeni/2008/67/2224", "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm"], rows: [rij(3.5, null, ALLE, [90, 80, 80, 50])] },
+  // Закон за движението по пътищата чл. 21 (laatst gewijzigd ДВ 64/2025): C1 en C1E 100/100/80/50, C en CE 90/90/80/50. De indeling gaat op rijbewijscategorie (note).
+  // De EU-site Your Europe noemt andere limieten (snelweg 100, met aanhanger 90 en 70 buiten de kom; gevaarlijke stoffen 90/50/40): wij volgen de wet en noemen de lagere in de note
+  BG: { src: ["https://iisda.government.bg/adm_services/service_regulatory_file/39280_295023", "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm"], note: "BG",
+    rows: [rij(3.5, 7.5, ALLE, [100, 100, 80, 50]), rij(7.5, null, ALLE, [90, 90, 80, 50])] },
 };
 module.exports = { LANDEN, CHECKED };
