@@ -75,5 +75,8 @@ const LANDEN = {
   // Wet 226/2023 art. 12 (begin in de wet uitgesteld; volgens CNAIR en vakmedia begonnen op 1-10-2026). Kastje van een SETRo-aanbieder: gepland vanaf 15-1-2027
   RO: { site: "https://etoll.ro/", src: ["https://legislatie.just.ro/Public/DetaliiDocument/272230", "https://www.loadhub.ro/en/tollro-guide/", "https://colegu.eu/tollro-taxa-pe-kilometru-camioane/"],
     rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "TollRo", from: "2026-10-01" })] },
+  // Zakon o naplati cestarine (NN 156/2025) art. 15, 16 en 67: tot en met 28-2-2027 tolpoorten, daarna zonder tolpoorten en met een verplicht ENC-kastje boven 3,5 t
+  HR: { site: "https://crolibertas.hr/", src: ["https://narodne-novine.nn.hr/eli/sluzbeni/2025/156/2346", "https://crolibertas.hr/en/toll-collection-act-adopted/"],
+    rules: [rule("per_section", "motorways", null, "optional", { name: "Cestarina", until: "2027-02-28" }), rule("per_section", "motorways", over(3.5), "required", { name: "Crolibertas", from: "2027-03-01" })] },
 };
 module.exports = { LANDEN, CHECKED };

@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2027-01-01b', d: '2027-01-01',
+  nl: 'Kroatië erbij: de rijverboden voor vrachtwagens aan de kust, in Istrië en op de D2, de nieuwe tol vanaf 1 maart 2027 (Crolibertas), de maximumsnelheid, regels voor winter en wind, en 24 vrachtwagenparkings. Live files zijn er nog niet.',
+  en: 'Croatia added: truck driving bans on the coast, in Istria and on the D2, the new toll from 1 March 2027 (Crolibertas), speed limits, rules for winter and wind, and 24 truck parking areas. No live traffic jams yet.',
+  de: 'Kroatien neu dabei: die Lkw-Fahrverbote an der Küste, in Istrien und auf der D2, die neue Maut ab 1. März 2027 (Crolibertas), die Höchstgeschwindigkeit, Regeln für Winter und Wind und 24 Lkw-Parkplätze. Live-Staus gibt es noch nicht.',
+  pl: 'Dodano Chorwację: zakazy ruchu ciężarówek na wybrzeżu, w Istrii i na D2, nowe opłaty od 1 marca 2027 (Crolibertas), dopuszczalną prędkość, zasady na zimę i wiatr oraz 24 parkingi dla ciężarówek. Korków na żywo jeszcze nie ma.',
+  fr: 'Croatie ajoutée : les interdictions PL sur la côte, en Istrie et sur la D2, le nouveau péage à partir du 1er mars 2027 (Crolibertas), les vitesses maximales, les règles pour l’hiver et le vent, et 24 parkings PL. Pas encore de bouchons en direct.',
+  lt: 'Pridėta Kroatija: draudimai sunkvežimiams pakrantėje, Istrijoje ir D2 kelyje, naujas mokestis nuo 2027 m. kovo 1 d. (Crolibertas), leistinas greitis, žiemos ir vėjo taisyklės bei 24 sunkvežimių aikštelės. Tiesioginių spūsčių dar nėra.',
+  lv: 'Pievienota Horvātija: kravas auto aizliegumi piekrastē, Istrijā un uz D2, jaunā ceļu maksa no 2027. gada 1. marta (Crolibertas), maksimālais ātrums, noteikumi ziemai un vējam un 24 kravas auto stāvvietas. Tiešraides sastrēgumu vēl nav.',
+  et: 'Lisatud Horvaatia: veokite sõidukeelud rannikul, Istrias ja D2-l, uus teetasu alates 1. märtsist 2027 (Crolibertas), suurim lubatud kiirus, talve ja tuule reeglid ning 24 veokiparklat. Reaalajas ummikuid veel pole.',
+  cs: 'Přibylo Chorvatsko: zákazy jízdy kamionů na pobřeží, v Istrii a na D2, nové mýto od 1. března 2027 (Crolibertas), nejvyšší rychlost, pravidla pro zimu a vítr a 24 parkovišť pro kamiony. Živé kolony zatím nejsou.',
+  hu: 'Új ország: Horvátország. Kamionstop a tengerparton, Isztrián és a D2-n, az új útdíj 2027. március 1-jétől (Crolibertas), megengedett sebesség, téli és szélre vonatkozó szabályok, valamint 24 kamionparkoló. Élő dugók még nincsenek.',
+  ro: 'Croația adăugată: interdicțiile pentru camioane pe coastă, în Istria și pe D2, noua taxă de la 1 martie 2027 (Crolibertas), viteza maximă, reguli pentru iarnă și vânt și 24 de parcări pentru camioane. Ambuteiaje în timp real încă nu sunt.',
+  bg: 'Добавена е Хърватия: забраните за камиони по крайбрежието, в Истрия и по D2, новата такса от 1 март 2027 г. (Crolibertas), максималната скорост, правила за зима и вятър и 24 паркинга за камиони. Задръствания в реално време още няма.' },
 { id: '2027-01-01a', d: '2027-01-01',
   nl: 'Roemenië erbij: de rijverboden voor vrachtwagens per weg (DN1, DN7, A2, DN39 en DN22C) in Roemeense tijd, de nieuwe tol per kilometer (TollRo), de maximumsnelheid, regels voor București en de winter, en 36 vrachtwagenparkings. Live files zijn er nog niet.',
   en: 'Romania added: truck driving bans per road (DN1, DN7, A2, DN39 and DN22C) in Romanian time, the new toll per kilometre (TollRo), speed limits, rules for București and winter, and 36 truck parking areas. No live traffic jams yet.',
