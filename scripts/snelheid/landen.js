@@ -78,5 +78,7 @@ const LANDEN = {
   // "Buiten de bebouwde kom" is hier de gewone weg; op E-wegen 10 km/u meer (note). Het hangt af van de trekker, niet van het totaalgewicht (note)
   RO: { src: ["https://legislatie.just.ro/Public/DetaliiDocument/255405", "https://colegu.eu/limite-de-viteza-romania/"], note: "RO",
     rows: [rij(3.5, 7.5, SOLO, [90, 85, 70, 50]), rij(3.5, 7.5, COMBI, [80, 75, 60, 50]), rij(7.5, null, SOLO, [110, 100, 80, 50]), rij(7.5, null, COMBI, [100, 90, 70, 50])] },
+  // Zakon o sigurnosti prometa na cestama (NN 67/2008) art. 55: boven 3,5 t (geen bus) autocesta 90, andere wegen 80 (ook brza cesta); vergeleken met de EU-site Your Europe
+  HR: { src: ["https://narodne-novine.nn.hr/eli/sluzbeni/2008/67/2224", "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm"], rows: [rij(3.5, null, ALLE, [90, 80, 80, 50])] },
 };
 module.exports = { LANDEN, CHECKED };

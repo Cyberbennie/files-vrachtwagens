@@ -2170,6 +2170,50 @@
     "https://legislatie.just.ro/Public/DetaliiDocument/255405",
     "https://colegu.eu/limite-de-viteza-romania/"
    ]
+  },
+  "HR": {
+   "name": {
+    "nl": "Kroatië",
+    "en": "Croatia",
+    "de": "Kroatien",
+    "pl": "Chorwacja",
+    "fr": "Croatie",
+    "lt": "Kroatija",
+    "lv": "Horvātija",
+    "et": "Horvaatia",
+    "cs": "Chorvatsko",
+    "hu": "Horvátország",
+    "ro": "Croația",
+    "bg": "Хърватия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://narodne-novine.nn.hr/eli/sluzbeni/2008/67/2224",
+    "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/croatia/index_en.htm"
+   ]
   }
  }
 }

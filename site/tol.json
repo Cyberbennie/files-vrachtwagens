@@ -1335,6 +1335,68 @@
     "https://www.loadhub.ro/en/tollro-guide/",
     "https://colegu.eu/tollro-taxa-pe-kilometru-camioane/"
    ]
+  },
+  "HR": {
+   "name": {
+    "nl": "Kroatië",
+    "en": "Croatia",
+    "de": "Kroatien",
+    "pl": "Chorwacja",
+    "fr": "Croatie",
+    "lt": "Kroatija",
+    "lv": "Horvātija",
+    "et": "Horvaatia",
+    "cs": "Chorvatsko",
+    "hu": "Horvátország",
+    "ro": "Croația",
+    "bg": "Хърватия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Cestarina",
+     "system": "per_section",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": "2027-02-28",
+     "status": "in_force"
+    },
+    {
+     "name": "Crolibertas",
+     "system": "per_section",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "required",
+     "valid_from": "2027-03-01",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "tol op de meeste snelwegen. Tot en met 28 februari 2027 betaal je bij de tolpoort of met een ENC-kastje. Vanaf 1 maart 2027 komt Crolibertas: geen tolpoorten meer, en boven 3,5 t is een tolkastje verplicht. Meld het voertuig en het kastje aan voordat je de snelweg op gaat, ook een kastje dat je al hebt.",
+    "en": "toll on most motorways. Until 28 February 2027 you pay at the toll booth or with an ENC unit. Crolibertas starts on 1 March 2027: no more toll booths, and a toll unit is mandatory above 3.5 t. Register the vehicle and the unit before you enter the motorway, also a unit you already have.",
+    "de": "Maut auf den meisten Autobahnen. Bis 28. Februar 2027 zahlen Sie an der Mautstelle oder mit einem ENC-Gerät. Ab 1. März 2027 kommt Crolibertas: keine Mautstellen mehr, und über 3,5 t ist ein Mautgerät Pflicht. Melden Sie Fahrzeug und Gerät vor der Auffahrt an, auch ein Gerät, das Sie schon haben.",
+    "pl": "opłata na większości autostrad. Do 28 lutego 2027 płacisz w punkcie poboru opłat lub urządzeniem ENC. Od 1 marca 2027 działa Crolibertas: bez bramek, a powyżej 3,5 t urządzenie jest obowiązkowe. Zgłoś pojazd i urządzenie przed wjazdem na autostradę, także urządzenie, które już masz.",
+    "fr": "péage sur la plupart des autoroutes. Jusqu’au 28 février 2027, vous payez à la gare de péage ou avec un boîtier ENC. Crolibertas démarre le 1er mars 2027 : plus de barrières, et un boîtier est obligatoire au-dessus de 3,5 t. Enregistrez le véhicule et le boîtier avant d’entrer sur l’autoroute, même un boîtier que vous avez déjà.",
+    "lt": "daugumoje automagistralių imamas mokestis. Iki 2027 m. vasario 28 d. mokate rinkliavos punkte arba ENC įrenginiu. Nuo 2027 m. kovo 1 d. veikia Crolibertas: punktų nebelieka, o virš 3,5 t įrenginys privalomas. Užregistruokite automobilį ir įrenginį prieš įvažiuodami į automagistralę, taip pat ir jau turimą įrenginį.",
+    "lv": "maksa uz lielākās daļas automaģistrāļu. Līdz 2027. gada 28. februārim maksājat maksas punktā vai ar ENC iekārtu. No 2027. gada 1. marta darbojas Crolibertas: punktu vairs nav, un virs 3,5 t iekārta ir obligāta. Reģistrējiet auto un iekārtu pirms uzbraukšanas uz automaģistrāles, arī tad, ja iekārta jums jau ir.",
+    "et": "tasu enamikul kiirteedel. Kuni 28. veebruarini 2027 maksad tasupunktis või ENC-seadmega. Alates 1. märtsist 2027 kehtib Crolibertas: tasupunkte enam pole ja üle 3,5 t on seade kohustuslik. Registreeri sõiduk ja seade enne kiirteele sõitmist, ka siis, kui seade on sul juba olemas.",
+    "cs": "mýto na většině dálnic. Do 28. února 2027 platíte na mýtnici nebo zařízením ENC. Od 1. března 2027 platí Crolibertas: mýtnice zmizí a nad 3,5 t je zařízení povinné. Vozidlo i zařízení zaregistrujte před vjezdem na dálnici, i když už zařízení máte.",
+    "hu": "útdíj a legtöbb autópályán. 2027. február 28-ig a fizetőkapunál vagy ENC-készülékkel lehet fizetni. 2027. március 1-jén indul a Crolibertas: nincs több fizetőkapu, és 3,5 t felett kötelező a fedélzeti készülék. A járművet és a készüléket a felhajtás előtt regisztrálja, azt is, amelyik már megvan.",
+    "ro": "taxă pe majoritatea autostrăzilor. Până la 28 februarie 2027 plătești la punctul de taxare sau cu un dispozitiv ENC. De la 1 martie 2027 începe Crolibertas: fără puncte de taxare, iar peste 3,5 t dispozitivul este obligatoriu. Înregistrează vehiculul și dispozitivul înainte de a intra pe autostradă, chiar dacă ai deja un dispozitiv.",
+    "bg": "такса по повечето автомагистрали. До 28 февруари 2027 г. плащате на пункта или с устройство ENC. От 1 март 2027 г. започва Crolibertas: няма повече пунктове, а над 3,5 т устройството е задължително. Регистрирайте камиона и устройството, преди да влезете на автомагистралата, дори ако вече имате устройство."
+   },
+   "official_site": "https://crolibertas.hr/",
+   "sources": [
+    "https://narodne-novine.nn.hr/eli/sluzbeni/2025/156/2346",
+    "https://crolibertas.hr/en/toll-collection-act-adopted/"
+   ]
   }
  }
 }
