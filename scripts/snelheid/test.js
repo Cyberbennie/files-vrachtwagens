@@ -32,6 +32,8 @@ test("bekende limieten kloppen", () => {
   assert.deepStrictEqual(v("SI", null, "2026-12-29", 40, "semi_trailer"), [80, 80, 70, 50]);
   assert.deepStrictEqual(v("SI", null, "2026-12-29", 18, "solo"), [80, 80, 80, 50]);
   assert.deepStrictEqual(v("HU", null, "2026-12-29", 40, "semi_trailer"), [80, 70, 70, 50]);
+  assert.deepStrictEqual(v("RO", null, "2026-12-29", 40, "semi_trailer"), [100, 90, 70, 50]);
+  assert.deepStrictEqual(v("RO", null, "2026-12-29", 7.5, "solo"), [90, 85, 70, 50]);
   assert.deepStrictEqual(v("GB", "scotland", "2027-03-31", 40, "semi_trailer"), [60, 50, 40, 30]);
   assert.deepStrictEqual(v("GB", "scotland", "2027-04-01", 40, "semi_trailer"), [60, 60, 50, 30]);
 });

@@ -1284,6 +1284,57 @@
     "https://www.hu-go.hu/?language=eng",
     "https://www.utdij.hu/e-utdij/hu-go/"
    ]
+  },
+  "RO": {
+   "name": {
+    "nl": "Roemenië",
+    "en": "Romania",
+    "de": "Rumänien",
+    "pl": "Rumunia",
+    "fr": "Roumanie",
+    "lt": "Rumunija",
+    "lv": "Rumānija",
+    "et": "Rumeenia",
+    "cs": "Rumunsko",
+    "hu": "Románia",
+    "ro": "România",
+    "bg": "Румъния"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "TollRo",
+     "system": "per_km",
+     "scope": "main_roads",
+     "roads": null,
+     "min_weight_t": 3.5,
+     "min_weight_included": false,
+     "device": "optional",
+     "valid_from": "2026-10-01",
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "tol per kilometer boven 3,5 t (TollRo) sinds 1 oktober 2026, op snelwegen, autowegen en nationale wegen (DN), maar niet binnen steden. De oude rovinieta geldt niet meer voor vrachtwagens. Betaal vóór je vertrekt: met een routeticket (etoll.ro, CNAIR-punten of aan de grens) of met de gratis app van CNAIR. Betalen met een tolkastje staat gepland vanaf 15 januari 2027.",
+    "en": "toll per kilometre above 3.5 t (TollRo) since 1 October 2026, on motorways, expressways and national roads (DN), but not inside cities. The old rovinieta is no longer valid for trucks. Pay before you leave: with a route ticket (etoll.ro, CNAIR points or at the border) or with the free CNAIR app. Paying with a toll unit is planned from 15 January 2027.",
+    "de": "Maut pro Kilometer über 3,5 t (TollRo) seit 1. Oktober 2026, auf Autobahnen, Schnellstraßen und Nationalstraßen (DN), aber nicht innerhalb von Städten. Die alte Rovinieta gilt für Lkw nicht mehr. Vor der Abfahrt bezahlen: mit einem Streckenticket (etoll.ro, CNAIR-Stellen oder an der Grenze) oder mit der kostenlosen App von CNAIR. Zahlen mit Mautgerät ist ab 15. Januar 2027 geplant.",
+    "pl": "opłata za kilometr powyżej 3,5 t (TollRo) od 1 października 2026, na autostradach, drogach ekspresowych i krajowych (DN), ale nie w miastach. Stara rovinieta nie obowiązuje już ciężarówek. Zapłać przed wyjazdem: biletem na trasę (etoll.ro, punkty CNAIR lub na granicy) albo w bezpłatnej aplikacji CNAIR. Płatność urządzeniem jest planowana od 15 stycznia 2027.",
+    "fr": "péage au kilomètre au-dessus de 3,5 t (TollRo) depuis le 1er octobre 2026, sur les autoroutes, voies rapides et routes nationales (DN), mais pas à l’intérieur des villes. L’ancienne rovinieta n’est plus valable pour les PL. Payez avant de partir : avec un ticket de trajet (etoll.ro, points CNAIR ou à la frontière) ou avec l’application gratuite de CNAIR. Le paiement par boîtier est prévu à partir du 15 janvier 2027.",
+    "lt": "mokestis už kilometrą virš 3,5 t (TollRo) nuo 2026 m. spalio 1 d. automagistralėse, greitkeliuose ir nacionaliniuose keliuose (DN), bet ne miestuose. Senoji rovinieta sunkvežimiams nebegalioja. Sumokėkite prieš išvykdami: maršruto bilietu (etoll.ro, CNAIR punktuose arba pasienyje) arba nemokama CNAIR programėle. Mokėti įrenginiu planuojama nuo 2027 m. sausio 15 d.",
+    "lv": "maksa par kilometru virs 3,5 t (TollRo) kopš 2026. gada 1. oktobra uz automaģistrālēm, ātrgaitas ceļiem un nacionālajiem ceļiem (DN), bet ne pilsētās. Vecā rovinieta kravas auto vairs neder. Samaksājiet pirms izbraukšanas: ar maršruta biļeti (etoll.ro, CNAIR punktos vai uz robežas) vai bezmaksas CNAIR lietotnē. Maksāt ar iekārtu plānots no 2027. gada 15. janvāra.",
+    "et": "kilomeetripõhine tasu üle 3,5 t (TollRo) alates 1. oktoobrist 2026 kiirteedel, kiirmaanteedel ja riigimaanteedel (DN), kuid mitte linnades. Vana rovinieta veokitele enam ei kehti. Maksa enne väljasõitu: marsruudipiletiga (etoll.ro, CNAIR-i punktid või piir) või CNAIR-i tasuta rakenduses. Seadmega maksmine on kavas alates 15. jaanuarist 2027.",
+    "cs": "mýto za kilometr nad 3,5 t (TollRo) od 1. října 2026 na dálnicích, rychlostních silnicích a národních silnicích (DN), ale ne uvnitř měst. Stará rovinieta už pro kamiony neplatí. Zaplaťte před odjezdem: jízdenkou na trasu (etoll.ro, místa CNAIR nebo hranice) nebo v bezplatné aplikaci CNAIR. Placení mýtnou jednotkou se plánuje od 15. ledna 2027.",
+    "hu": "kilométerdíj 3,5 t felett (TollRo) 2026. október 1. óta az autópályákon, autóutakon és országos főutakon (DN), de a városokon belül nem. A régi rovinieta teherautókra már nem érvényes. Indulás előtt fizessen: útvonaljeggyel (etoll.ro, CNAIR-pontok vagy a határ) vagy a CNAIR ingyenes alkalmazásával. A fedélzeti eszközzel való fizetést 2027. január 15-től tervezik.",
+    "ro": "taxă pe kilometru peste 3,5 t (TollRo) din 1 octombrie 2026, pe autostrăzi, drumuri expres și drumuri naționale (DN), dar nu în interiorul municipiilor. Vechea rovinietă nu mai este valabilă pentru camioane. Plătește înainte de plecare: cu un tichet de rută (etoll.ro, punctele CNAIR sau la graniță) sau cu aplicația gratuită a CNAIR. Plata cu dispozitiv la bord este planificată din 15 ianuarie 2027.",
+    "bg": "такса на километър над 3,5 т (TollRo) от 1 октомври 2026 г. по автомагистрали, скоростни и национални пътища (DN), но не и в градовете. Старата ровинета вече не важи за камиони. Платете преди тръгване: с маршрутен билет (etoll.ro, пунктове на CNAIR или на границата) или с безплатното приложение на CNAIR. Плащане с устройство се планира от 15 януари 2027 г."
+   },
+   "official_site": "https://etoll.ro/",
+   "sources": [
+    "https://legislatie.just.ro/Public/DetaliiDocument/272230",
+    "https://www.loadhub.ro/en/tollro-guide/",
+    "https://colegu.eu/tollro-taxa-pe-kilometru-camioane/"
+   ]
   }
  }
 }
