@@ -5,11 +5,11 @@
 //   wegen:   all_roads | main_roads (snelwegen en een deel van de andere wegen) | motorways | some_motorways | listed_roads (zie roads)
 //   gewicht: null = alle voertuigen, of geen grens bekend; anders [ton, true als de grens zelf meetelt]
 //   kastje:  required | optional | not_used
-//   extra:   from, until (jjjj-mm-dd, beide inclusief), status "draft" (nog niet definitief), roads, name
+//   extra:   axles (vanaf zoveel assen, aanhanger meegeteld), from, until (jjjj-mm-dd, beide inclusief), status "draft" (nog niet definitief), roads, name
 const CHECKED = "2026-12-28";
 const rule = (system, scope, w, device, x = {}) => ({
   name: x.name || null, system, scope, roads: x.roads || null,
-  min_weight_t: w ? w[0] : null, min_weight_included: w ? w[1] : null,
+  min_weight_t: w ? w[0] : null, min_weight_included: w ? w[1] : null, min_axles: x.axles || null,
   device, valid_from: x.from || null, valid_until: x.until || null, status: x.status || "in_force",
 });
 const over = t => [t, false], vanaf = t => [t, true];
@@ -84,5 +84,8 @@ const LANDEN = {
   // Tolpoorten per tolvak, ook voor auto's; het Griekse kastje (e-PASS e.a.) werkt op alle tolwegen en is niet verplicht (aodos.gr)
   GR: { site: "https://www.aodos.gr/", src: ["https://www.aodos.gr/", "https://tollguru.com/toll-info/greece"],
     rules: [rule("per_section", "motorways", null, "optional", { name: "Diodia" })] },
+  // Zakon o naknadama za korišćenje javnih dobara art. 197 en 198: categorie IV (4 of meer assen, boven 3,5 t) betaalt alleen met een TAG. De ringweg van Belgrado is alleen voor deze groep tolweg (sinds 1-4-2026)
+  RS: { site: "https://toll4all.com/", src: ["https://www.pravno-informacioni-sistem.rs/viewAct/8301fae0-6c3f-46d0-94c7-03d64234dca1", "https://www.putevi-srbije.rs/index.php/sr/vesti-korporativne/01-04-26-pocela-naplata-putarine-za-vozila-iv-kategorije-na-obilaznici-oko-beograda"],
+    rules: [rule("per_section", "motorways", null, "optional", { name: "Putarina" }), rule("per_section", "motorways", over(3.5), "required", { name: "Putarina (TAG)", axles: 4, from: "2026-01-01" })] },
 };
 module.exports = { LANDEN, CHECKED };
