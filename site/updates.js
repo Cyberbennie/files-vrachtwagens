@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2027-01-02c', d: '2027-01-02',
+  nl: 'Ierland erbij: de vergunning voor Dublin vanaf vijf assen, de Dublintunnel, tol, maximumsnelheid en 14 parkeerplaatsen. Live files zijn er niet.',
+  en: 'Ireland added: the Dublin permit from five axles, the Dublin Tunnel, toll, speed limits and 14 parking areas. Live traffic jams are not available.',
+  de: 'Irland neu dabei: die Genehmigung für Dublin ab fünf Achsen, der Dublin-Tunnel, Maut, Höchstgeschwindigkeit und 14 Parkplätze. Live-Staus gibt es nicht.',
+  pl: 'Dodano Irlandię: zezwolenie na wjazd do Dublina od pięciu osi, tunel w Dublinie, opłaty, dopuszczalna prędkość i 14 parkingów. Korków na żywo nie ma.',
+  fr: 'Irlande ajoutée : l’autorisation pour Dublin dès cinq essieux, le tunnel de Dublin, le péage, les vitesses maximales et 14 parkings. Pas de bouchons en direct.',
+  lt: 'Pridėta Airija: leidimas Dublinui nuo penkių ašių, Dublino tunelis, rinkliavos, leistinas greitis ir 14 aikštelių. Tiesioginių spūsčių nėra.',
+  lv: 'Pievienota Īrija: atļauja Dublinai no piecām asīm, Dublinas tunelis, ceļu maksa, atļautais ātrums un 14 stāvvietas. Tiešraides sastrēgumu nav.',
+  et: 'Lisatud Iirimaa: Dublini luba alates viiest teljest, Dublini tunnel, teemaks, suurim lubatud kiirus ja 14 parklat. Reaalajas ummikuid pole.',
+  cs: 'Přidáno Irsko: povolení pro Dublin od pěti náprav, Dublinský tunel, mýto, nejvyšší rychlost a 14 parkovišť. Živé kolony nejsou.',
+  hu: 'Új ország: Írország. Dublini engedély öt tengelytől, a dublini alagút, útdíj, megengedett sebesség és 14 parkoló. Élő dugók nincsenek.',
+  ro: 'Am adăugat Irlanda: autorizația pentru Dublin de la cinci axe, tunelul Dublin, taxa de drum, viteza maximă și 14 parcări. Ambuteiaje în direct nu sunt.',
+  bg: 'Добавена е Ирландия: разрешението за Дъблин от пет оси, Дъблинският тунел, пътни такси, максимална скорост и 14 паркинга. Задръствания на живо няма.' },
 { id: '2027-01-02b', d: '2027-01-02',
   nl: 'Servië erbij: tol en de TAG-plicht, maximumsnelheid, winterregels, zwakke bruggen, regels in Belgrado en 8 parkeerplaatsen. Live: werk, afsluitingen en gewichtsgrenzen van de wegbeheerder. Files meldt die bron niet.',
   en: 'Serbia added: toll and the TAG requirement, speed limits, winter rules, weak bridges, rules in Belgrade and 8 parking areas. Live: works, closures and weight limits from the road agency. That source does not report traffic jams.',

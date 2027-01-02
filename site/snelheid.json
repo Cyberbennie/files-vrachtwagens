@@ -2462,6 +2462,64 @@
     "https://www.pravno-informacioni-sistem.rs/viewAct/8b57d1e9-9b34-4fa0-9693-7ceb6da65486",
     "https://www.paragraf.rs/propisi/zakon_o_bezbednosti_saobracaja_na_putevima.html"
    ]
+  },
+  "IE": {
+   "name": {
+    "nl": "Ierland",
+    "en": "Ireland",
+    "de": "Irland",
+    "pl": "Irlandia",
+    "fr": "Irlande",
+    "lt": "Airija",
+    "lv": "Īrija",
+    "et": "Iirimaa",
+    "cs": "Irsko",
+    "hu": "Írország",
+    "ro": "Irlanda",
+    "bg": "Ирландия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    }
+   ],
+   "note": {
+    "nl": "60 km/u op kleine landwegen (L-wegen). Veel straten in steden gaan voor 1 april 2027 naar 30 km/u. Met een aanhanger tot 3,5 t ook op de snelweg hoogstens 80.",
+    "en": "60 km/h on rural local roads (L roads). Many streets in towns will go to 30 km/h before 1 April 2027. With a trailer up to 3.5 t at most 80 on motorways too.",
+    "de": "60 km/h auf kleinen Landstraßen (L-Straßen). Viele Straßen in Städten werden vor dem 1. April 2027 auf 30 km/h gesenkt. Mit Anhänger bis 3,5 t auch auf der Autobahn höchstens 80.",
+    "pl": "60 km/h na lokalnych drogach wiejskich (drogi L). Wiele ulic w miastach przed 1 kwietnia 2027 przejdzie na 30 km/h. Z przyczepą do 3,5 t także na autostradzie najwyżej 80.",
+    "fr": "60 km/h sur les petites routes de campagne (routes L). Beaucoup de rues en ville passent à 30 km/h avant le 1er avril 2027. Avec une remorque jusqu’à 3,5 t, 80 au maximum aussi sur autoroute.",
+    "lt": "60 km/h mažuose kaimo keliuose (L keliai). Daugelyje miestų gatvių iki 2027 m. balandžio 1 d. bus 30 km/h. Su priekaba iki 3,5 t ir automagistralėje ne daugiau kaip 80.",
+    "lv": "60 km/h uz maziem lauku ceļiem (L ceļi). Daudzās pilsētu ielās līdz 2027. gada 1. aprīlim būs 30 km/h. Ar piekabi līdz 3,5 t arī uz automaģistrāles ne vairāk kā 80.",
+    "et": "60 km/h väikestel maateedel (L-teed). Paljudel linnatänavatel langeb piirang enne 1. aprilli 2027 30 km/h-ni. Kuni 3,5 t haagisega ka kiirteel kuni 80.",
+    "cs": "60 km/h na malých venkovských silnicích (silnice L). Mnoho ulic ve městech přejde do 1. dubna 2027 na 30 km/h. S přívěsem do 3,5 t i na dálnici nejvýše 80.",
+    "hu": "60 km/h a kis vidéki utakon (L jelű utak). Sok városi utcában 2027. április 1. előtt 30 km/h lesz. Legfeljebb 3,5 t-s pótkocsival autópályán is legfeljebb 80.",
+    "ro": "60 km/h pe drumurile locale rurale (drumuri L). Multe străzi din orașe trec la 30 km/h înainte de 1 aprilie 2027. Cu remorcă de până la 3,5 t, cel mult 80 și pe autostradă.",
+    "bg": "60 км/ч по малките селски пътища (пътища L). Много улици в градовете преминават на 30 км/ч преди 1 април 2027 г. С ремарке до 3,5 т и по автомагистрала най-много 80."
+   },
+   "sources": [
+    "https://www.irishstatutebook.ie/eli/2022/si/255",
+    "https://www.gov.ie/en/press-release/f1751-speed-limits-on-rural-local-roads-change-from-80kmh-to-60kmh",
+    "https://www.gov.ie/ga/an-roinn-iompair/preaseisiuinti/minister-for-transport-directs-review-of-urban-speed-limits-to-enhance-road-safety"
+   ]
   }
  }
 }
