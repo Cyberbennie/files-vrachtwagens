@@ -81,5 +81,8 @@ const LANDEN = {
   // Закон за пътищата, uitleg van het Nationaal Tolbureau: per km boven 3,5 t sinds 1-3-2020, met OBU, GPS-tracker of routekaart (маршрутна карта)
   BG: { site: "https://bgtoll.bg/", src: ["https://bgtoll.bg/dokumenti/tol-taksa"],
     rules: [rule("per_km", "main_roads", over(3.5), "optional", { name: "BGTOLL", from: "2020-03-01" })] },
+  // Tolpoorten per tolvak, ook voor auto's; het Griekse kastje (e-PASS e.a.) werkt op alle tolwegen en is niet verplicht (aodos.gr)
+  GR: { site: "https://www.aodos.gr/", src: ["https://www.aodos.gr/", "https://tollguru.com/toll-info/greece"],
+    rules: [rule("per_section", "motorways", null, "optional", { name: "Diodia" })] },
 };
 module.exports = { LANDEN, CHECKED };
