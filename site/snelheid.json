@@ -2291,6 +2291,88 @@
     "https://iisda.government.bg/adm_services/service_regulatory_file/39280_295023",
     "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/bulgaria/index_en.htm"
    ]
+  },
+  "GR": {
+   "name": {
+    "nl": "Griekenland",
+    "en": "Greece",
+    "de": "Griechenland",
+    "pl": "Grecja",
+    "fr": "Grèce",
+    "lt": "Graikija",
+    "lv": "Grieķija",
+    "et": "Kreeka",
+    "cs": "Řecko",
+    "hu": "Görögország",
+    "ro": "Grecia",
+    "bg": "Гърция"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 85,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 85,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 30
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": null,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 30
+     },
+     "limits_kmh": {
+      "motorway": 80,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 30
+     }
+    }
+   ],
+   "note": {
+    "nl": "In de bebouwde kom 50 km/u op wegen met minstens twee rijstroken per richting, met een middenberm of met eenrichtingsverkeer over twee of meer rijstroken; op andere straten 30.",
+    "en": "In built-up areas 50 km/h on roads with at least two lanes in each direction, with a central reservation or with one-way traffic on two or more lanes; 30 on other streets.",
+    "de": "Innerorts 50 km/h auf Straßen mit mindestens zwei Fahrstreifen je Richtung, mit Mittelstreifen oder als Einbahnstraße mit zwei oder mehr Fahrstreifen; auf anderen Straßen 30.",
+    "pl": "W obszarze zabudowanym 50 km/h na drogach z co najmniej dwoma pasami w każdym kierunku, z pasem rozdzielającym lub jednokierunkowych z dwoma albo więcej pasami; na innych ulicach 30.",
+    "fr": "En agglomération, 50 km/h sur les routes à au moins deux voies par sens, avec terre-plein central ou à sens unique sur deux voies ou plus ; 30 dans les autres rues.",
+    "lt": "Gyvenvietėje 50 km/h keliuose su bent dviem juostomis kiekviena kryptimi, su skiriamąja juosta arba vienpusiuose su dviem ar daugiau juostų; kitose gatvėse 30.",
+    "lv": "Apdzīvotā vietā 50 km/h uz ceļiem ar vismaz divām joslām katrā virzienā, ar sadalošo joslu vai vienvirziena ceļiem ar divām vai vairāk joslām; citās ielās 30.",
+    "et": "Asulas 50 km/h teedel, kus on vähemalt kaks rada kummaski suunas, eraldusriba või ühesuunaline liiklus kahel või enamal rajal; muudel tänavatel 30.",
+    "cs": "V obci 50 km/h na silnicích s nejméně dvěma pruhy v každém směru, se středním pásem nebo jednosměrných se dvěma a více pruhy; v ostatních ulicích 30.",
+    "hu": "Lakott területen 50 km/h az irányonként legalább kétsávos, az elválasztó sávos, illetve a két- vagy többsávos egyirányú utakon; más utcákban 30.",
+    "ro": "În localitate 50 km/h pe drumurile cu cel puțin două benzi pe sens, cu zonă mediană sau cu sens unic pe două ori mai multe benzi; pe celelalte străzi 30.",
+    "bg": "В населено място 50 км/ч по пътища с поне две ленти във всяка посока, с разделителна ивица или еднопосочни с две и повече ленти; по другите улици 30."
+   },
+   "sources": [
+    "https://api.et.gr/apiLAW/1/2025/5209/pdf",
+    "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
+   ]
   }
  }
 }

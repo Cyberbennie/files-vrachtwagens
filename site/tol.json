@@ -1446,6 +1446,56 @@
    "sources": [
     "https://bgtoll.bg/dokumenti/tol-taksa"
    ]
+  },
+  "GR": {
+   "name": {
+    "nl": "Griekenland",
+    "en": "Greece",
+    "de": "Griechenland",
+    "pl": "Grecja",
+    "fr": "Grèce",
+    "lt": "Graikija",
+    "lv": "Grieķija",
+    "et": "Kreeka",
+    "cs": "Řecko",
+    "hu": "Görögország",
+    "ro": "Grecia",
+    "bg": "Гърция"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Diodia",
+     "system": "per_section",
+     "scope": "motorways",
+     "roads": null,
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "tolpoorten op de snelwegen, je betaalt per tolstation: contant, met kaart of met een Grieks tolkastje (zoals e-PASS), dat op alle tolwegen en op de brug Rio–Antirrio werkt. De klasse hangt af van de hoogte en het aantal assen. Een vignet is er niet.",
+    "en": "toll plazas on the motorways, you pay at each toll station: cash, card or a Greek toll unit (such as e-PASS), which works on all toll roads and on the Rio–Antirrio bridge. The class depends on height and number of axles. There is no vignette.",
+    "de": "Mautstellen auf den Autobahnen, bezahlt wird an jeder Station: bar, mit Karte oder mit einem griechischen Mautgerät (z. B. e-PASS), das auf allen Mautstraßen und auf der Brücke Rio–Antirrio funktioniert. Die Klasse hängt von Höhe und Achszahl ab. Eine Vignette gibt es nicht.",
+    "pl": "bramki na autostradach, płaci się na każdej stacji: gotówką, kartą lub greckim urządzeniem (np. e-PASS), które działa na wszystkich drogach płatnych i na moście Rio–Antirrio. Klasa zależy od wysokości i liczby osi. Winiety nie ma.",
+    "fr": "barrières de péage sur les autoroutes, vous payez à chaque station : en espèces, par carte ou avec un badge grec (comme e-PASS), valable sur toutes les routes à péage et sur le pont Rio–Antirrio. La classe dépend de la hauteur et du nombre d’essieux. Il n’y a pas de vignette.",
+    "lt": "rinkliavos postai automagistralėse, mokama kiekviename poste: grynaisiais, kortele arba graikišku įrenginiu (pvz., e-PASS), kuris veikia visuose mokamuose keliuose ir ant Rio–Antirrio tilto. Klasė priklauso nuo aukščio ir ašių skaičiaus. Vinjetės nėra.",
+    "lv": "maksas punkti uz automaģistrālēm, jāmaksā katrā punktā: skaidrā naudā, ar karti vai ar grieķu iekārtu (piemēram, e-PASS), kas darbojas uz visiem maksas ceļiem un uz Rio–Antirrio tilta. Klase atkarīga no augstuma un asu skaita. Vinjetes nav.",
+    "et": "maksepunktid kiirteedel, maksad igas punktis: sularahas, kaardiga või Kreeka seadmega (näiteks e-PASS), mis töötab kõigil tasulistel teedel ja Rio–Antirrio sillal. Klass sõltub kõrgusest ja telgede arvust. Vinjetti ei ole.",
+    "cs": "mýtné brány na dálnicích, platí se na každé stanici: hotově, kartou nebo řeckou jednotkou (např. e-PASS), která funguje na všech placených silnicích i na mostě Rio–Antirrio. Třída závisí na výšce a počtu náprav. Dálniční známka není.",
+    "hu": "fizetőkapuk az autópályákon, minden állomáson fizetni kell: készpénzzel, kártyával vagy görög készülékkel (pl. e-PASS), amely minden fizetős úton és a Rio–Antirrio hídon működik. Az osztály a magasságtól és a tengelyszámtól függ. Matrica nincs.",
+    "ro": "stații de taxare pe autostrăzi, se plătește la fiecare stație: numerar, card sau dispozitiv grecesc (de ex. e-PASS), care funcționează pe toate drumurile cu taxă și pe podul Rio–Antirrio. Clasa depinde de înălțime și de numărul de axe. Vinietă nu există.",
+    "bg": "пунктове за такси на магистралите, плаща се на всеки пункт: в брой, с карта или с гръцко устройство (напр. e-PASS), което работи на всички платени пътища и на моста Рио–Антирио. Класът зависи от височината и броя на осите. Винетка няма."
+   },
+   "official_site": "https://www.aodos.gr/",
+   "sources": [
+    "https://www.aodos.gr/",
+    "https://tollguru.com/toll-info/greece"
+   ]
   }
  }
 }

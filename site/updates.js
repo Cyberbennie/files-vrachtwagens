@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2027-01-02a', d: '2027-01-02',
+  nl: 'Griekenland erbij: live files op de ring van Athene, meldingen van de borden boven de A1, A3 en A5, de rijverboden boven 3,5 t, tol, maximumsnelheid en 115 parkings langs de snelweg.',
+  en: 'Greece added: live traffic jams on the Athens ring, messages from the signs above the A1, A3 and A5, the driving bans above 3.5 t, toll, speed limits and 115 parking areas along the motorway.',
+  de: 'Griechenland neu dabei: Live-Staus auf dem Ring von Athen, Meldungen von den Anzeigetafeln über der A1, A3 und A5, die Fahrverbote über 3,5 t, Maut, Höchstgeschwindigkeit und 115 Parkplätze an der Autobahn.',
+  pl: 'Dodano Grecję: korki na żywo na obwodnicy Aten, komunikaty z tablic nad A1, A3 i A5, zakazy ruchu powyżej 3,5 t, opłaty, dopuszczalną prędkość i 115 parkingów przy autostradach.',
+  fr: 'Grèce ajoutée : les bouchons en direct sur le périphérique d’Athènes, les messages des panneaux au-dessus de l’A1, de l’A3 et de l’A5, les interdictions au-dessus de 3,5 t, le péage, les vitesses maximales et 115 parkings le long de l’autoroute.',
+  lt: 'Pridėta Graikija: tiesioginės spūstys Atėnų žiede, pranešimai iš švieslenčių virš A1, A3 ir A5, draudimai virš 3,5 t, rinkliavos, leistinas greitis ir 115 aikštelių prie automagistralių.',
+  lv: 'Pievienota Grieķija: tiešraides sastrēgumi uz Atēnu apvedceļa, ziņojumi no tablo virs A1, A3 un A5, aizliegumi virs 3,5 t, ceļu maksa, maksimālais ātrums un 115 stāvvietas pie automaģistrālēm.',
+  et: 'Lisatud Kreeka: reaalajas ummikud Ateena ringteel, teated A1, A3 ja A5 tabloodelt, sõidukeelud üle 3,5 t, teemaks, suurim lubatud kiirus ja 115 parklat kiirtee ääres.',
+  cs: 'Přibylo Řecko: živé kolony na okruhu Athén, hlášení z tabulí nad A1, A3 a A5, zákazy jízdy nad 3,5 t, mýto, nejvyšší rychlost a 115 parkovišť u dálnic.',
+  hu: 'Új ország: Görögország. Élő dugók az athéni körgyűrűn, hírek az A1, A3 és A5 feletti táblákról, kamionstop 3,5 t felett, útdíj, megengedett sebesség és 115 parkoló az autópályák mentén.',
+  ro: 'Grecia adăugată: ambuteiaje în timp real pe centura Atenei, mesaje de pe panourile de pe A1, A3 și A5, interdicțiile peste 3,5 t, taxe, viteza maximă și 115 parcări de-a lungul autostrăzilor.',
+  bg: 'Добавена е Гърция: задръствания в реално време на околовръстното на Атина, съобщения от таблата над A1, A3 и A5, забраните над 3,5 т, пътни такси, максималната скорост и 115 паркинга край магистралите.' },
 { id: '2027-01-01c', d: '2027-01-01',
   nl: 'Bulgarije erbij: de rijverboden boven 12 t rond feestdagen, de tol per kilometer (BGTOLL), de maximumsnelheid, regels voor de winter en rijstroken, en 22 vrachtwagenparkings. Live files zijn er nog niet.',
   en: 'Bulgaria added: driving bans above 12 t around public holidays, the toll per kilometre (BGTOLL), speed limits, rules for winter and lanes, and 22 truck parking areas. No live traffic jams yet.',
