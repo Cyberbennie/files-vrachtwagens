@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const { computeAT } = require("./convert.js");
 const { computeLive, parkingsAT, parkingStatusAT } = require("./live.js");
+const { metCodes } = require("../codes.js");
 const ROOT = path.join(__dirname, "..", "..");
 const DEST = path.join(ROOT, "site", "data-at.json");
 const CACHE = path.join(ROOT, "cache");
@@ -96,7 +97,7 @@ async function run() {
       } catch (e) { notes.push("bezetting: " + e.message); }
     }
   }
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   if (out.dose) notes.push("volgende doseerdag " + out.dose.st.slice(0, 10));
   else notes.push("GEEN doseerdagen meer bekend (kalender Land Tirol bijwerken in scripts/at/convert.js)");

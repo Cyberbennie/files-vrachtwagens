@@ -4,6 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { computeWAL } = require("./convert.js");
+const { metCodes } = require("../codes.js");
 const GEO = "https://geoservices.wallonie.be/arcgis/rest/services/MOBILITE/";
 const Q = "/query?where=1%3D1&outFields=*&outSR=4326&f=geojson";
 const URLS = { aires: GEO + "RES_ROUTIER_REGIONAL_PMQ/MapServer/1" + Q, hiver: GEO + "PLANHIVER_TRONCONS/MapServer/0" + Q };
@@ -30,7 +31,7 @@ async function run({ force = false } = {}) {
   await Promise.all(Object.entries(URLS).map(async ([k, u]) => { R[k] = await getJSON(u); }));
   const out = computeWAL(R);
   if (out.parkings.length < 20) throw new Error("SPW: te weinig snelwegparkings (" + out.parkings.length + ")");
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   return `${out.parkings.length} parkings, ${out.inc.length} winterwegvakken${out.stats.winter ? "" : " (buiten winterperiode)"}`;
 }

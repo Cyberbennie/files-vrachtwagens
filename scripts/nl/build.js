@@ -3,6 +3,7 @@ const zlib = require("zlib");
 const fs = require("fs");
 const path = require("path");
 const { compute } = require("./compute.js");
+const { metCodes } = require("../codes.js");
 const BASE = "https://opendata.ndw.nu/";
 const FILES = { meas: "reistijden_meetgegevens.xml.gz", conf: "reistijden_configuratie_meetlocaties.xml.gz", actueel: "actueel_beeld.xml.gz", afsl: "tijdelijke_verkeersmaatregelen_afsluitingen.xml.gz" };
 const DEST = path.join(__dirname, "..", "..", "site", "data-nl.json");
@@ -22,7 +23,7 @@ async function run() {
   await Promise.all(Object.entries(FILES).map(async ([k, f]) => { T[k] = await get(f); }));
   const out = compute(T);
   if (out.stats.meas < 1000) throw new Error("te weinig reistijden (" + out.stats.meas + "), NDW-bestand lijkt kapot");
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   return `${out.files.length} files, ${out.inc.length} meldingen, stand ${out.gen}`;
 }

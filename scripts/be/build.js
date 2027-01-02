@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { computeBE } = require("./convert.js");
 const { loadIndex } = require("./wegen-vl.js");
+const { metCodes } = require("../codes.js");
 const URL = "https://www.verkeerscentrum.be/uitwisseling/datex2v3full";
 const DEST = path.join(__dirname, "..", "..", "site", "data-be.json");
 const GEO = JSON.parse(fs.readFileSync(path.join(__dirname, "geo.json"), "utf8"));
@@ -26,7 +27,7 @@ async function run() {
   const ref = await loadIndex(m => { note = " (" + m + ")"; });
   const out = computeBE(xml, Object.assign({ ref }, GEO));
   if (!out.stats.situations) throw new Error("Verkeerscentrum: geen meldingen in de feed");
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   const s = out.stats;
   const metNr = out.files.concat(out.inc).filter(x => x.road).length;

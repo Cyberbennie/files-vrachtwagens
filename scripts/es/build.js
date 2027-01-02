@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { eventsDGT, eventsSCT, eventsEUS, passesEUS, calendarES, banES } = require("./convert.js");
 const { xlsxSheets } = require("../xlsx.js");
+const { metCodes } = require("../codes.js");
 const ROOT = path.join(__dirname, "..", "..");
 const DEST = path.join(ROOT, "site", "data-es.json");
 const CACHE = path.join(ROOT, "cache");
@@ -95,7 +96,7 @@ async function run() {
   if (note) notes.push(note);
   if (!cal || cal.last - now < 5 * DAY) notes.push("LET OP: geen rijverbod-kalender van DGT voor de volgende maand gevonden");
   if (now > Date.UTC(2027, 1, 15)) notes.push("LET OP: controleer of de besluiten voor 2027 van DGT, Catalonië, Baskenland en Navarra in de BOE staan (vaste regels in scripts/es/convert.js) en pas deze datum aan");
-  fs.writeFileSync(DEST + ".tmp", JSON.stringify(out));
+  fs.writeFileSync(DEST + ".tmp", JSON.stringify(metCodes(out)));
   fs.renameSync(DEST + ".tmp", DEST);
   if (fouten.length) throw new Error([...fouten, ...notes].join(", "));
   return notes.join(", ");
