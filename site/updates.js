@@ -3,6 +3,19 @@
 // en wie de site open heeft krijgt binnen 10 minuten de melding dat er een nieuwe versie is.
 // Talen zonder eigen tekst tonen de Engelse.
 window.UPDATES = [
+{ id: '2027-01-02b', d: '2027-01-02',
+  nl: 'Servië erbij: tol en de TAG-plicht, maximumsnelheid, winterregels, zwakke bruggen, regels in Belgrado en 8 parkeerplaatsen. Live: werk, afsluitingen en gewichtsgrenzen van de wegbeheerder. Files meldt die bron niet.',
+  en: 'Serbia added: toll and the TAG requirement, speed limits, winter rules, weak bridges, rules in Belgrade and 8 parking areas. Live: works, closures and weight limits from the road agency. That source does not report traffic jams.',
+  de: 'Serbien neu dabei: Maut und TAG-Pflicht, Höchstgeschwindigkeit, Winterregeln, schwache Brücken, Regeln in Belgrad und 8 Parkplätze. Live: Arbeiten, Sperrungen und Gewichtsgrenzen der Straßenbehörde. Staus meldet diese Quelle nicht.',
+  pl: 'Dodano Serbię: opłaty i obowiązek TAG, dopuszczalna prędkość, zasady zimowe, słabe mosty, zasady w Belgradzie i 8 parkingów. Na żywo: prace, zamknięcia i limity masy od zarządcy dróg. Korków to źródło nie podaje.',
+  fr: 'Serbie ajoutée : le péage et l’obligation du TAG, les vitesses maximales, les règles d’hiver, les ponts fragiles, les règles à Belgrade et 8 parkings. En direct : travaux, fermetures et limites de poids du gestionnaire des routes. Cette source ne signale pas les bouchons.',
+  lt: 'Pridėta Serbija: rinkliavos ir TAG prievolė, leistinas greitis, žiemos taisyklės, silpni tiltai, taisyklės Belgrade ir 8 aikštelės. Tiesiogiai: kelių valdytojo skelbiami darbai, uždarymai ir svorio apribojimai. Apie spūstis šis šaltinis nepraneša.',
+  lv: 'Pievienota Serbija: ceļu maksa un TAG pienākums, atļautais ātrums, ziemas noteikumi, vāji tilti, noteikumi Belgradā un 8 stāvvietas. Tiešraidē: ceļu pārvaldītāja ziņojumi par darbiem, slēgumiem un masas ierobežojumiem. Par sastrēgumiem šis avots neziņo.',
+  et: 'Lisatud Serbia: teemaks ja TAG-kohustus, suurim lubatud kiirus, talvereeglid, nõrgad sillad, reeglid Belgradis ja 8 parklat. Reaalajas: teedeameti tööd, sulgemised ja massipiirangud. Ummikutest see allikas ei teata.',
+  cs: 'Přidáno Srbsko: mýto a povinnost TAG, nejvyšší rychlost, zimní pravidla, slabé mosty, pravidla v Bělehradě a 8 parkovišť. Živě: práce, uzavírky a hmotnostní limity od správce silnic. Kolony tento zdroj nehlásí.',
+  hu: 'Új ország: Szerbia. Útdíj és TAG-kötelezettség, megengedett sebesség, téli szabályok, gyenge hidak, belgrádi szabályok és 8 parkoló. Élőben: az útkezelő munkái, lezárásai és súlykorlátozásai. Dugókat ez a forrás nem jelez.',
+  ro: 'Am adăugat Serbia: taxa de drum și obligația TAG, viteza maximă, regulile de iarnă, podurile slabe, regulile din Belgrad și 8 parcări. În direct: lucrări, închideri și limite de masă de la administratorul drumurilor. Această sursă nu anunță ambuteiaje.',
+  bg: 'Добавена е Сърбия: пътни такси и задължението за TAG, максимална скорост, зимни правила, слаби мостове, правила в Белград и 8 паркинга. На живо: ремонти, затваряния и ограничения на масата от пътната агенция. Този източник не съобщава за задръствания.' },
 { id: '2027-01-02a', d: '2027-01-02',
   nl: 'Griekenland erbij: live files op de ring van Athene, meldingen van de borden boven de A1, A3 en A5, de rijverboden boven 3,5 t, tol, maximumsnelheid en 115 parkings langs de snelweg.',
   en: 'Greece added: live traffic jams on the Athens ring, messages from the signs above the A1, A3 and A5, the driving bans above 3.5 t, toll, speed limits and 115 parking areas along the motorway.',

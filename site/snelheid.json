@@ -2373,6 +2373,95 @@
     "https://api.et.gr/apiLAW/1/2025/5209/pdf",
     "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"
    ]
+  },
+  "RS": {
+   "name": {
+    "nl": "Servië",
+    "en": "Serbia",
+    "de": "Serbien",
+    "pl": "Serbia",
+    "fr": "Serbie",
+    "lt": "Serbija",
+    "lv": "Serbija",
+    "et": "Serbia",
+    "cs": "Srbsko",
+    "hu": "Szerbia",
+    "ro": "Serbia",
+    "bg": "Сърбия"
+   },
+   "unit": "km/h",
+   "rules": [
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "solo"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 100,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 100,
+      "expressway": 80,
+      "rural": 80,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 3.5,
+     "up_to_t": 7.5,
+     "vehicles": [
+      "semi_trailer",
+      "trailer"
+     ],
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     }
+    },
+    {
+     "region": null,
+     "over_t": 7.5,
+     "up_to_t": null,
+     "vehicles": null,
+     "valid_from": null,
+     "valid_until": null,
+     "limits": {
+      "motorway": 90,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     },
+     "limits_kmh": {
+      "motorway": 90,
+      "expressway": 70,
+      "rural": 70,
+      "urban": 50
+     }
+    }
+   ],
+   "note": null,
+   "sources": [
+    "https://www.pravno-informacioni-sistem.rs/viewAct/8b57d1e9-9b34-4fa0-9693-7ceb6da65486",
+    "https://www.paragraf.rs/propisi/zakon_o_bezbednosti_saobracaja_na_putevima.html"
+   ]
   }
  }
 }

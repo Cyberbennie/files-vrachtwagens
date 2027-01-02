@@ -87,5 +87,8 @@ const LANDEN = {
   // ν. 5209/2025 art. 24 (ΦΕΚ A' 100/13-6-2025): boven 3,5 t zonder aanhanger 85/80/80, met aanhanger of oplegger 80/70/70; binnen de bebouwde kom 30, of 50 op brede wegen (note)
   GR: { src: ["https://api.et.gr/apiLAW/1/2025/5209/pdf", "https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/greece/index_en.htm"], note: "GR",
     rows: [rij(3.5, null, SOLO, [85, 80, 80, 30]), rij(3.5, null, COMBI, [80, 70, 70, 30])] },
+  // Zakon o bezbednosti saobraćaja na putevima art. 43, 44 en 45: tot en met 7,5 t zonder aanhanger 100/80/80, boven 7,5 t of met aanhanger of oplegger 90/70/70. Op paragraf.rs is de laatste wijziging nr. 19/2025
+  RS: { src: ["https://www.pravno-informacioni-sistem.rs/viewAct/8b57d1e9-9b34-4fa0-9693-7ceb6da65486", "https://www.paragraf.rs/propisi/zakon_o_bezbednosti_saobracaja_na_putevima.html"],
+    rows: [rij(3.5, 7.5, SOLO, [100, 80, 80, 50]), rij(3.5, 7.5, COMBI, [90, 70, 70, 50]), rij(7.5, null, ALLE, [90, 70, 70, 50])] },
 };
 module.exports = { LANDEN, CHECKED };
