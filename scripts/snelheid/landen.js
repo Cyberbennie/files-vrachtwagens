@@ -90,5 +90,8 @@ const LANDEN = {
   // Zakon o bezbednosti saobraćaja na putevima art. 43, 44 en 45: tot en met 7,5 t zonder aanhanger 100/80/80, boven 7,5 t of met aanhanger of oplegger 90/70/70. Op paragraf.rs is de laatste wijziging nr. 19/2025
   RS: { src: ["https://www.pravno-informacioni-sistem.rs/viewAct/8b57d1e9-9b34-4fa0-9693-7ceb6da65486", "https://www.paragraf.rs/propisi/zakon_o_bezbednosti_saobracaja_na_putevima.html"],
     rows: [rij(3.5, 7.5, SOLO, [100, 80, 80, 50]), rij(3.5, 7.5, COMBI, [90, 70, 70, 50]), rij(7.5, null, ALLE, [90, 70, 70, 50])] },
+  // S.I. 255/2022: categorie N2 en N3 (boven 3,5 t), ook met oplegger of aanhanger O3/O4 (boven 3,5 t): snelweg 90, andere wegen 80. Lichtere aanhanger, 60 op kleine landwegen en 30 in steden: zie note
+  IE: { src: ["https://www.irishstatutebook.ie/eli/2022/si/255", "https://www.gov.ie/en/press-release/f1751-speed-limits-on-rural-local-roads-change-from-80kmh-to-60kmh", "https://www.gov.ie/ga/an-roinn-iompair/preaseisiuinti/minister-for-transport-directs-review-of-urban-speed-limits-to-enhance-road-safety"], note: "IE",
+    rows: [rij(3.5, null, ALLE, [90, 80, 80, 50])] },
 };
 module.exports = { LANDEN, CHECKED };

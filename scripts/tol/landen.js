@@ -87,5 +87,8 @@ const LANDEN = {
   // Zakon o naknadama za korišćenje javnih dobara art. 197 en 198: categorie IV (4 of meer assen, boven 3,5 t) betaalt alleen met een TAG. De ringweg van Belgrado is alleen voor deze groep tolweg (sinds 1-4-2026)
   RS: { site: "https://toll4all.com/", src: ["https://www.pravno-informacioni-sistem.rs/viewAct/8301fae0-6c3f-46d0-94c7-03d64234dca1", "https://www.putevi-srbije.rs/index.php/sr/vesti-korporativne/01-04-26-pocela-naplata-putarine-za-vozila-iv-kategorije-na-obilaznici-oko-beograda"],
     rules: [rule("per_section", "motorways", null, "optional", { name: "Putarina" }), rule("per_section", "motorways", over(3.5), "required", { name: "Putarina (TAG)", axles: 4, from: "2026-01-01" })] },
+  // Tien tolwegen per traject (tii.ie); M50 zonder tolpoorten (eFlow, betalen voor 20 uur de volgende dag); N18 = Limericktunnel. De Dublintunnel is gratis boven 3,5 t en staat daarom niet in roads
+  IE: { site: "https://www.eflow.ie/", src: ["https://www.tii.ie/en/roads-tolling/tolling-information/tolling-faqs/", "https://www.tii.ie/en/roads-tolling/tolling-information/toll-locations-and-charges/", "https://www.tii.ie/en/roads-tolling/tolling-information/toll-locations-and-charges/dublin-port-tunnel"],
+    rules: [rule("per_section", "listed_roads", null, "optional", { name: "Toll", roads: ["M1", "M3", "M4", "M6", "M7", "M8", "M50", "N18", "N25"] })] },
 };
 module.exports = { LANDEN, CHECKED };

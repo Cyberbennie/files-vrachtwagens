@@ -1597,6 +1597,68 @@
     "https://www.pravno-informacioni-sistem.rs/viewAct/8301fae0-6c3f-46d0-94c7-03d64234dca1",
     "https://www.putevi-srbije.rs/index.php/sr/vesti-korporativne/01-04-26-pocela-naplata-putarine-za-vozila-iv-kategorije-na-obilaznici-oko-beograda"
    ]
+  },
+  "IE": {
+   "name": {
+    "nl": "Ierland",
+    "en": "Ireland",
+    "de": "Irland",
+    "pl": "Irlandia",
+    "fr": "Irlande",
+    "lt": "Airija",
+    "lv": "Īrija",
+    "et": "Iirimaa",
+    "cs": "Irsko",
+    "hu": "Írország",
+    "ro": "Irlanda",
+    "bg": "Ирландия"
+   },
+   "toll_status": "toll",
+   "rules": [
+    {
+     "name": "Toll",
+     "system": "per_section",
+     "scope": "listed_roads",
+     "roads": [
+      "M1",
+      "M3",
+      "M4",
+      "M6",
+      "M7",
+      "M8",
+      "M50",
+      "N18",
+      "N25"
+     ],
+     "min_weight_t": null,
+     "min_weight_included": null,
+     "min_axles": null,
+     "device": "optional",
+     "valid_from": null,
+     "valid_until": null,
+     "status": "in_force"
+    }
+   ],
+   "text": {
+    "nl": "op tien tolwegen betaal je per traject: delen van de M1, M3, M4, M6, M7/M8, M8 en N25, de Limericktunnel, de M50 en de Dublintunnel. Boven 3,5 t is de Dublintunnel gratis. Op de M50 (tussen afrit 6 en 7) zijn geen tolpoorten: betaal vóór 20 uur de volgende dag op eflow.ie, of rij met een tolkastje. De East Link-brug in Dublin heeft ook tol.",
+    "en": "on ten toll roads you pay per section: parts of the M1, M3, M4, M6, M7/M8, M8 and N25, the Limerick Tunnel, the M50 and the Dublin Tunnel. Above 3.5 t the Dublin Tunnel is free. The M50 (between junctions 6 and 7) has no toll gates: pay before 20:00 the next day at eflow.ie, or use a toll tag. The East Link bridge in Dublin is tolled too.",
+    "de": "auf zehn Mautstraßen zahlen Sie pro Abschnitt: Teile der M1, M3, M4, M6, M7/M8, M8 und N25, der Limerick-Tunnel, die M50 und der Dublin-Tunnel. Über 3,5 t ist der Dublin-Tunnel kostenlos. Auf der M50 (zwischen Ausfahrt 6 und 7) gibt es keine Mautstellen: bis 20 Uhr am nächsten Tag auf eflow.ie zahlen oder ein Mautgerät nutzen. Auch die East-Link-Brücke in Dublin kostet Maut.",
+    "pl": "na dziesięciu płatnych drogach płacisz za odcinek: części M1, M3, M4, M6, M7/M8, M8 i N25, tunel Limerick, M50 i tunel w Dublinie. Powyżej 3,5 t tunel w Dublinie jest bezpłatny. Na M50 (między zjazdami 6 i 7) nie ma bramek: zapłać do godz. 20 następnego dnia na eflow.ie lub użyj urządzenia do opłat. Płatny jest też most East Link w Dublinie.",
+    "fr": "sur dix routes à péage, vous payez par section : des parties des M1, M3, M4, M6, M7/M8, M8 et N25, le tunnel de Limerick, la M50 et le tunnel de Dublin. Au-dessus de 3,5 t, le tunnel de Dublin est gratuit. Sur la M50 (entre les sorties 6 et 7), il n’y a pas de barrière : payez avant 20 h le lendemain sur eflow.ie, ou utilisez un badge. Le pont East Link à Dublin est aussi payant.",
+    "lt": "dešimtyje mokamų kelių mokate už atkarpą: M1, M3, M4, M6, M7/M8, M8 ir N25 dalys, Limeriko tunelis, M50 ir Dublino tunelis. Virš 3,5 t Dublino tunelis nemokamas. M50 kelyje (tarp 6 ir 7 sankryžų) vartų nėra: sumokėkite iki kitos dienos 20 val. svetainėje eflow.ie arba naudokite rinkliavos įrenginį. Mokamas ir East Link tiltas Dubline.",
+    "lv": "uz desmit maksas ceļiem maksā par posmu: daļa no M1, M3, M4, M6, M7/M8, M8 un N25, Limerikas tunelis, M50 un Dublinas tunelis. Virs 3,5 t Dublinas tunelis ir bez maksas. Uz M50 (starp 6. un 7. nobrauktuvi) vārtu nav: samaksājiet līdz nākamās dienas plkst. 20 vietnē eflow.ie vai izmantojiet maksas iekārtu. Maksas ir arī East Link tilts Dublinā.",
+    "et": "kümnel tasulisel teel maksad lõigu eest: osa teedest M1, M3, M4, M6, M7/M8, M8 ja N25, Limericki tunnel, M50 ja Dublini tunnel. Üle 3,5 t on Dublini tunnel tasuta. M50-l (ristmike 6 ja 7 vahel) väravaid pole: maksa järgmise päeva kella 20-ks lehel eflow.ie või kasuta teemaksuseadet. Tasuline on ka East Linki sild Dublinis.",
+    "cs": "na deseti placených silnicích platíte za úsek: části M1, M3, M4, M6, M7/M8, M8 a N25, tunel Limerick, M50 a Dublinský tunel. Nad 3,5 t je Dublinský tunel zdarma. Na M50 (mezi sjezdy 6 a 7) nejsou mýtnice: zaplaťte do 20 h následujícího dne na eflow.ie, nebo použijte mýtnou jednotku. Placený je i most East Link v Dublinu.",
+    "hu": "tíz fizetős úton szakaszonként fizet: az M1, M3, M4, M6, M7/M8, M8 és N25 egyes részei, a limericki alagút, az M50 és a dublini alagút. 3,5 t felett a dublini alagút ingyenes. Az M50-en (a 6-os és 7-es csomópont között) nincs díjkapu: fizessen másnap 20 óráig az eflow.ie oldalon, vagy használjon díjfizető készüléket. A dublini East Link híd is fizetős.",
+    "ro": "pe zece drumuri cu taxă plătești pe tronson: părți din M1, M3, M4, M6, M7/M8, M8 și N25, tunelul Limerick, M50 și tunelul Dublin. Peste 3,5 t tunelul Dublin este gratuit. Pe M50 (între ieșirile 6 și 7) nu există bariere: plătește până la ora 20 a zilei următoare pe eflow.ie sau folosește un dispozitiv de taxare. Și podul East Link din Dublin are taxă.",
+    "bg": "по десет платени пътя се плаща за участък: части от M1, M3, M4, M6, M7/M8, M8 и N25, тунелът Лимерик, M50 и Дъблинският тунел. Над 3,5 т Дъблинският тунел е безплатен. На M50 (между изходи 6 и 7) няма пунктове: платете до 20 ч. на следващия ден на eflow.ie или използвайте устройство за такси. Платен е и мостът East Link в Дъблин."
+   },
+   "official_site": "https://www.eflow.ie/",
+   "sources": [
+    "https://www.tii.ie/en/roads-tolling/tolling-information/tolling-faqs/",
+    "https://www.tii.ie/en/roads-tolling/tolling-information/toll-locations-and-charges/",
+    "https://www.tii.ie/en/roads-tolling/tolling-information/toll-locations-and-charges/dublin-port-tunnel"
+   ]
   }
  }
 }
